@@ -1,0 +1,773 @@
+# Tier 2 专有 DSL / 引擎脚本 / 逆向取证语法
+# 与 syntax_sig_tier1.yaml 同 schema，可合并加载；打分器规范见 tier1 文件头
+sigs:
+  - id: smali
+    family: hardware_asm
+    name: "Smali（Dalvik 汇编）"
+    born: "2008（Android SDK baksmali）"
+    purpose: "Android APK 反汇编产物，逆向分析核心"
+    risk: "MEDIUM：源码级逆向产物，本身非执行；但描述可执行逻辑"
+    ext: [smali]
+    sig:
+      pos:
+        - '^\s*\.class\s+'
+        - '^\s*\.method\s+'
+        - '^\s*\.field\s+'
+        - '^\s*\.super\s+'
+        - '^\s*\.line\s+\d+'
+        - '^\s*(const|invoke|move|return|iget|iput|sget|sput|new-instance|check-cast)\w*\s'
+      neg:
+        - '^\s*(section|global|extern)\b'
+        - '\b(eax|ebx|ecx)\b'
+        - '^\s*(module|endmodule)\b'
+      struct:
+        - "L 型类型描述（Lcom/example/Cls;）；.method/.end method 配对；寄存器 v0/p0 记号"
+    note: "这是什么：Smali——Dalvik 字节码的文本汇编形式，.class/.method/.field 指令，L 型类型描述（Lcom/example/Cls;），安卓 APK 反汇编的产物。\n历史渊源：2008 年随 Android SDK 出现，baksmali/smali 工具把 DEX 字节码转成可读文本；安卓逆向分析的事实标准中间表示。\n他为什么会在这：APK 逆向分析、恶意应用分析、脱壳后的 DEX 转储；分析安卓样本时它就是\"源码\"层。\n能否再见他曾经的模样：文本编辑器或 smali 专用工具打开；分析时看 invoke 调用链、字符串交叉引用（const-string）与加密逻辑。\n危险程度：中——描述可执行逻辑；恶意 APK 的逻辑全在这一层，是安卓取证与逆向的核心战场。"
+  - id: llvm_ir
+    family: hardware_asm
+    name: "LLVM IR"
+    born: "2003（LLVM）"
+    purpose: "编译器中间表示（逆向/混淆分析）"
+    risk: "MEDIUM：描述可执行逻辑（OLLVM 混淆对抗常用）"
+    ext: [ll, bc]
+    sig:
+      pos:
+        - '^define\s+'
+        - '^declare\s+'
+        - '^%?\w+\s*=\s*(alloca|load|store|add|sub|mul)\b'
+        - '^@\w+\s*='
+        - '^attributes\s+#\d+'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '\b(mov|push|pop|call)\b\s+[a-z]'
+      struct:
+        - "SSA 形式：% 临时变量；@ 全局符号；基本块 label: 行首"
+    note: "这是什么：LLVM IR——LLVM 编译器的中间表示，SSA 形式（% 临时变量、@ 全局符号），define/declare 函数，介于源码与机器码之间。\n历史渊源：2003 年 Chris Lattner 的硕士论文项目，2005 年起成为苹果官方工具链；如今 GCC 之外的第二大编译器体系，OLLVM/混淆器也基于它。\n他为什么会在这：逆向工程（OLLVM 混淆对抗）、编译器源码、Frida/分析工具链脚本；恶意样本混淆分析时常见。\n能否再见他曾经的模样：编辑器打开；SSA 变量流分析可还原原始逻辑，配合符号执行工具自动化。\n危险程度：中——描述可执行逻辑；OLLVM 控制流平坦化/指令替换的对抗分析都用它。"
+  - id: wat
+    family: hardware_asm
+    name: "WebAssembly WAT"
+    born: "2015（W3C）"
+    purpose: "WebAssembly 文本格式（恶意 wasm 分析）"
+    risk: "MEDIUM：描述可执行逻辑（挖矿/混淆 wasm）"
+    ext: [wat, wast]
+    sig:
+      pos:
+        - '^\(module'
+        - '^\(\s*(func|memory|table|import|export|data|elem)\b'
+        - '\b(i32\.add|i64\.load|local\.get|call)\b'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^define\s+'
+        - '^\s*(section|global)\b'
+      struct:
+        - "S-表达式嵌套；func 签名 $名(参数)(结果)；类型 i32/i64/f32/f64"
+    note: "这是什么：WebAssembly WAT——wasm 的文本格式，(module (func ...)) S 表达式，i32/i64 类型，Web 浏览器里的字节码。\n历史渊源：2015 年 W3C 启动 WebAssembly 标准，2017 年四大浏览器全部支持；让 C/C++/Rust 代码跑进浏览器，也成了恶意挖矿的新载体。\n他为什么会在这：浏览器插件、恶意挖矿脚本（CoinHive 类）、网页攻击载荷；现代浏览器恶意行为分析必见。\n能否再见他曾经的模样：编辑器打开或 wat2wasm 工具；恶意 wasm 特征：大量循环计算（挖矿）、字符串加密、反调试。\n危险程度：中高——wasm 挖矿曾泛滥（浏览器 CPU 劫持），恶意 wasm 样本分析需要先还原文本格式。"
+  - id: yara
+    family: special_text
+    name: "YARA 规则"
+    born: "2008（Victor Alvarez）"
+    purpose: "恶意样本特征匹配规则（威胁情报/取证）"
+    risk: "SAFE：检测规则本身，非执行"
+    ext: [yar, yara]
+    sig:
+      pos:
+        - '^rule\s+\w+'
+        - '^\s*strings\s*:'
+        - '^\s*condition\s*:'
+        - '^\s*\$[a-z0-9_]+\s*=\s*"'
+        - '^\s*(uint16|uint32|int8)\s*\(\s*0x'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^<?xml'
+        - '^#!'
+      struct:
+        - "rule 块：meta/strings/condition 三段；$ 字符串标识符；16 进制模式"
+    note: "这是什么：YARA 规则——恶意样本特征匹配语言，rule 块包含 strings（特征字符串）+ condition（匹配条件），威胁情报的\"指纹语言\"。\n历史渊源：2008 年 Victor Alvarez 开发（VirusTotal），如今是恶意软件分类、APT 狩猎、取证分析的行业标准规则格式。\n他为什么会在这：威胁情报报告、恶意样本库、取证工具规则；分析 YARA 规则本身（别人写的检测逻辑）或写自己的规则时出现。\n能否再见他曾经的模样：编辑器打开；规则质量看 strings 的独特性与 condition 的组合逻辑；恶意规则（误报投毒）理论上存在，审计时注意。\n危险程度：安全——检测规则本身不执行；但它是威胁情报的核心资产，泄露的规则能暴露检测能力。"
+  - id: snort_rule
+    family: special_text
+    name: "Snort/Suricata 规则"
+    born: "1998（Snort）"
+    purpose: "IDS/IPS 检测规则（流量分析）"
+    risk: "SAFE：检测规则"
+    ext: [rules, rule]
+    sig:
+      pos:
+        - '^alert\s+\S+\s+\S+\s+\S+\s+\S+'
+        - '^\s*content\s*:'
+        - '^\s*(sid|rev|msg|classtype|reference)\s*:'
+        - '^\s*(http_uri|flow|pcre)\s*:'
+      neg:
+        - '^rule\s+\w+'
+        - '^\s*(def|class)\b'
+      struct:
+        - "动作 alert/log/drop 开头；内容选项 content:；sid 唯一编号"
+    note: "这是什么：Snort/Suricata 规则——入侵检测系统（IDS）的流量匹配规则，alert 动作开头 + content 内容匹配 + sid 唯一编号。\n历史渊源：1998 年 Martin Roesch 开发 Snort，开创开源 IDS；Suricata（2010）是其后继者，规则语言兼容，如今是流量检测的事实标准。\n他为什么会在这：IDS/IPS 配置、威胁情报规则集（Emerging Threats、Suricata 社区）、流量取证分析；分析规则或部署检测时出现。\n能否再见他曾经的模样：编辑器打开；看 content/pcre 匹配项与 sid 引用编号，规则可离线测试（snort -T）。\n危险程度：安全——检测规则；但规则泄露会暴露检测能力，且错误规则可能造成误报/漏报。"
+  - id: mirc
+    family: interpreted
+    name: "mIRC 脚本"
+    born: "1995（mIRC）"
+    purpose: "IRC 客户端脚本（远控/僵尸网络常用）"
+    risk: "HIGH：可执行，恶意 IRC 机器人脚本经典载体"
+    ext: [mrc, ini]
+    sig:
+      pos:
+        - '^on\s+\d+:'
+        - '^on\s+(text|join|part|nick):'
+        - '^\s*(alias|if|elseif|else|while)\b'
+        - '^\s*\.\w+\s*[#$]'
+        - '^/sock'
+        - '^\s*;\s*'
+        - '\$[A-Za-z_]\w*'
+      neg:
+        - '^on\s+error|^#!.*'
+        - '^\s*(def|function)\s+\w+'
+      struct:
+        - "on 事件头：on 1:TEXT:词:#频道；/ 斜杠命令；$ 标识符；% 变量"
+    note: "这是什么：mIRC 脚本——IRC 客户端的脚本语言，on 事件头（on 1:TEXT:...:#频道）+ /斜杠命令 + $ 标识符 + % 变量。\n历史渊源：1995 年 Khaled Mardam-Bey 发布 mIRC，90 年代网络聊天的霸主；它的脚本系统成就了早期 IRC 机器人文化。\n他为什么会在这：IRC 僵尸网络（Agobot/GT-Bot 系）、早期恶意机器人脚本、老聊天工具配置；僵尸网络研究的历史样本。\n能否再见他曾经的模样：编辑器打开；恶意 mIRC 脚本特征：on 事件下载执行、$nick 欺骗传播、定时任务。\n危险程度：高——IRC 僵尸网络脚本（尤其 2000s 的 GT-Bot 系）是恶意软件史的重要一章，至今仍有变体。"
+  - id: hta
+    family: macro_autoexec
+    name: "HTA（HTML Application）"
+    born: "1999（IE4+）"
+    purpose: "Windows 应用/恶意载荷（双击即执行）"
+    risk: "CRITICAL：直接执行任意代码，恶意 HTA 是钓鱼入口"
+    ext: [hta]
+    sig:
+      pos:
+        - '<hta:application'
+        - '<script\s+language\s*=\s*[''\"](vbs|jscript|javascript)'
+        - '<\s*body\s+[^>]*onload'
+        - 'applicationname\s*='
+      neg:
+        - '<!DOCTYPE\s+html'
+        - '<html\s+lang'
+      struct:
+        - "hta:application 标签必需；内嵌 VBS/JScript；无完整 web 语义"
+    note: "这是什么：HTA——HTML Application，<hta:application> 标记的 HTML 文件，双击即以完整权限运行内嵌 VBScript/JScript，微软的\"网页即程序\"方案。\n历史渊源：1999 年随 IE4 出现，本是企业内部应用方案；因\"双击即执行+脚本完整权限\"，成为钓鱼邮件与恶意下载器的经典载荷。\n他为什么会在这：钓鱼邮件附件、恶意下载链、社工攻击载荷；分析恶意文档/邮件时的高频对象。\n能否再见他曾经的模样：编辑器打开看内嵌脚本；恶意 HTA 特征：创建对象（WScript.Shell/FileSystemObject）、下载执行、混淆字符串——绝不直接运行。\n危险程度：极高——双击即执行任意代码，钓鱼附件重灾区；发现即隔离，先读脚本再判断。"
+  - id: wsf
+    family: macro_autoexec
+    name: "WSF（Windows Script File）"
+    born: "1999（WSH）"
+    purpose: "Windows 脚本打包（恶意载荷）"
+    risk: "CRITICAL：WSH 直接执行"
+    ext: [wsf]
+    sig:
+      pos:
+        - '<package>'
+        - '<job\s+id='
+        - '<script\s+language\s*=\s*[''\"](VBScript|JScript)'
+        - '<reference\s+object='
+      neg:
+        - '<hta:application'
+        - '^<html'
+      struct:
+        - "package/job/script 嵌套；language 属性声明脚本语言"
+    note: "这是什么：WSF——Windows Script File，XML 格式打包多个脚本（VBScript/JScript），<package>/<job>/<script> 三层结构，WSH 直接执行。\n历史渊源：1999 年随 WSH 出现，用于组织复杂 Windows 脚本；因支持混合语言与引用组件，也被恶意软件用作打包载荷。\n他为什么会在这：Windows 脚本、恶意载荷（WSF 钓鱼附件）、老系统自动化；邮件附件分析常见。\n能否再见他曾经的模样：编辑器打开；看 job 里的 script 内容与 reference 引用的 COM 对象——恶意 WSF 常创建 Shell 对象下载执行。\n危险程度：极高——WSH 直接执行，恶意 WSF 与 HTA 齐名；分析时绝不双击。"
+  - id: vbe_enc
+    family: macro_autoexec
+    name: "VBE（加密 VBScript）"
+    born: "1999（WSH）"
+    purpose: "加密 VBScript（免杀/恶意脚本）"
+    risk: "CRITICAL：加密混淆载荷，恶意重灾区"
+    ext: [vbe, vba]
+    sig:
+      pos:
+        - '^#@~[\^A-Za-z0-9+/=\-]+~@#'
+        - '^#@~'
+        - '~@#$'
+      neg:
+        - '^\s*(Sub|Function)\b'
+        - '^\s*#\s*[A-Za-z]'
+      struct:
+        - "#@~ 加密头尾包裹；base64 风格字符集；无明文代码"
+    note: "这是什么：VBE——加密的 VBScript，#@~ 加密头尾包裹 base64 风格字符，WSH 能直接解码执行，本质是\"看不清内容的脚本\"。\n历史渊源：1999 年随 VBScript 的 Script Encoder 出现，本意是保护源码；因编码不可读，成了恶意脚本免杀与混淆的经典手段。\n他为什么会在这：恶意邮件附件、免杀载荷、混淆脚本；恶意 VBS 分析时大量遇到加密变体。\n能否再见他曾经的模样：专用解码器（如 VBE decoder）还原明文；加密头 #@~ 是识别标志，解码后按 VBScript 分析。\n危险程度：极高——加密即恶意信号，免杀混淆重灾区；发现即隔离，解码还原逻辑后再判断。"
+  - id: jscript
+    family: macro_autoexec
+    name: "JScript/.NET 混淆"
+    born: "1996（Microsoft JScript）"
+    purpose: "Windows 脚本（混淆恶意载荷）"
+    risk: "HIGH：可执行"
+    ext: [js, jse]
+    sig:
+      pos:
+        - 'WScript\.\w+'
+        - 'ActiveXObject\s*\('
+        - 'new\s+ActiveXObject'
+        - 'Shell\.Run|Scripting\.FileSystemObject'
+        - '\\x[0-9a-fA-F]{2}\\x'
+      neg:
+        - 'console\.log'
+        - 'document\.'
+        - 'window\.'
+      struct:
+        - "WSH 对象调用（WScript/ActiveXObject）；字符串常含 \\x 十六进制转义（混淆特征）"
+    note: "这是什么：JScript/.NET 混淆——微软的 ECMAScript 实现，WScript/ActiveXObject 对象调用，恶意场景中常见 \\x 十六进制转义混淆。\n历史渊源：1996 年随 IE3 发布，与 JavaScript 同源；因 WSH 环境下可操作系统对象，成为 Windows 恶意脚本的载体。\n他为什么会在这：Windows 脚本、恶意载荷（JScript 混淆样本）、浏览器攻击脚本；恶意脚本分析高频。\n能否再见他曾经的模样：编辑器打开；恶意特征：ActiveXObject(\"WScript.Shell\")、\\x 转义字符串、eval/execScript 动态执行——先解码混淆。\n危险程度：高——可执行任意代码，混淆生态成熟；JScript 恶意样本与 VBS 常混用。"
+  - id: gml
+    family: game_dsl
+    name: "GameMaker GML"
+    born: "1999（Mark Overmars）"
+    purpose: "GameMaker 游戏逻辑脚本"
+    risk: "HIGH：可执行游戏逻辑（恶意 Mod）"
+    ext: [gml, yy]
+    sig:
+      pos:
+        - '^#region|^#endregion'
+        - '\b(if|then|else|for|while|repeat|switch|case|default)\b'
+        - '\b(instance_create|instance_destroy|draw_text|room_goto|alarm\[\d+\])\b'
+        - '^///\s*'
+      neg:
+        - '^\s*(def|func|class)\b'
+        - '^\s*\[gd_'
+      struct:
+        - "变量无类型声明；// 与 /// 注释；instance_ 系列内置函数"
+    note: "这是什么：GameMaker GML——GameMaker 引擎的游戏逻辑语言，instance_create/draw_text 内置函数，// 注释，无类型变量。\n历史渊源：1999 年 Mark Overmars 发布 GameMaker（原 Game Maker）；GML 让不懂编程的人做游戏，独立游戏圈（Undertale 用它）大量使用。\n他为什么会在这：GameMaker 游戏项目、发行版资源（.yy/.gml）、独立游戏逆向；分析独立游戏外挂与 Mod 时遇到。\n能否再见他曾经的模样：编辑器打开；游戏资源可解包，GML 逻辑清晰可读；恶意 Mod 会注入事件代码。\n危险程度：中高——游戏逻辑可执行；GameMaker 游戏外挂/Mod 投毒分析时关注文件读写与网络调用。"
+  - id: renpy
+    family: game_dsl
+    name: "Ren'Py 脚本"
+    born: "2004（PyTom）"
+    purpose: "视觉小说引擎脚本（Galgame）"
+    risk: "HIGH：Python 嵌入可执行"
+    ext: [rpy]
+    sig:
+      pos:
+        - '^label\s+\w+'
+        - '^define\s+\w+\s*='
+        - '^image\s+\w+\s*='
+        - '^\s*(scene|show|hide|play|stop)\s+\w+'
+        - '^\s*(menu|jump|call|return)\s*:'
+      neg:
+        - '^\s*(def|class)\s+\w+\s*[:(]'
+        - '^#!'
+      struct:
+        - "label 段落；缩进块；scene/show 指令；# 注释"
+    note: "这是什么：Ren'Py 脚本——视觉小说引擎的脚本语言，label 段落 + scene/show 指令 + menu 选项，内嵌 Python 语法。\n历史渊源：2004 年 PyTom（Tom Rothamel）开发，\"Ren'Py = Ren'ai + Python\"（恋爱+Python）；全球视觉小说（galgame）的三大引擎之一。\n他为什么会在这：视觉小说游戏目录、Steam/itch.io 游戏资源、汉化补丁；游戏逆向与 Mod 分析常见。\n能否再见他曾经的模样：编辑器打开；Ren'Py 游戏可解包（rpa 归档），脚本逻辑直接可读；恶意 Mod 会注入 Python 代码。\n危险程度：高——内嵌 Python 可执行；视觉小说 Mod/汉化包投毒（下载执行）真实存在。"
+  - id: quakec
+    family: game_dsl
+    name: "QuakeC"
+    born: "1996（id Software）"
+    purpose: "Quake 模组脚本（初代游戏 mod 语言）"
+    risk: "MEDIUM-HIGH：可执行"
+    ext: [qc]
+    sig:
+      pos:
+        - '^\s*void\s*\(\)\s*\w+\s*=|^\s*float\s*\(\)\s*\w+\s*='
+        - '^\s*\.float\s+\w+'
+        - '^\s*\.string\s+\w+'
+        - '\b(self|other|world)\b'
+        - '^\s*//'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(public|private)\b'
+      struct:
+        - "函数原型 返回型() 函数名=；.float/.string 实体字段；self/other 语义"
+    note: "这是什么：QuakeC——Quake 的模组脚本语言，函数原型 void() 名=，实体字段 .float/.string，self/other 语义，游戏 Mod 语言的鼻祖。\n历史渊源：1996 年 John Carmack 为 Quake 设计，让玩家能改游戏逻辑（最早的 Mod 文化）；半条命等后续引擎都受其影响。\n他为什么会在这：Quake 模组源码、老游戏 Mod、考古项目；老游戏逆向与 Mod 研究。\n能否再见他曾经的模样：编辑器打开；Mod 逻辑以函数+实体字段组织，可编译回 progs.dat。\n危险程度：中——可执行游戏逻辑；老 Mod 恶意场景罕见，但共享 Mod 文件要防投毒。"
+  - id: sourcepawn
+    family: game_dsl
+    name: "SourcePawn"
+    born: "2006（SourceMod）"
+    purpose: "CS:GO/L4D 服务器插件脚本"
+    risk: "HIGH：服务器端可执行"
+    ext: [sp]
+    sig:
+      pos:
+        - '^public\s+\w+\s*\('
+        - '^\s*(RegisterPlugin|PrintToChat|GetClientName)\s*\('
+        - '^#include\s*<'
+        - '^\s*(new|decl|static)\s+\w+'
+      neg:
+        - '^\s*(def|class)\b'
+        - '\b(eax|ebx)\b'
+      struct:
+        - "public 函数回调；插件头 #include <sourcemod>；new/decl 声明"
+    note: "这是什么：SourcePawn——SourceMod 的插件脚本语言，public 函数回调 + RegisterPlugin 注册 + 服务器端逻辑。\n历史渊源：2006 年 SourceMod 团队开发（Pawn 语言的 Source 版）；CS:GO/求生之路等 V 社游戏的服务器插件标准。\n他为什么会在这：游戏服务器插件（.sp 源码/.smx 编译）、社区服管理工具；恶意插件（服务器接管、作弊）分析。\n能否再见他曾经的模样：编辑器打开；插件可反编译（smx），看公共接口与命令注册。\n危险程度：中高——服务器端执行；恶意 SourcePawn 插件可踢人/加载作弊/控制服务器。"
+  - id: jass
+    family: game_dsl
+    name: "WarCraft III JASS"
+    born: "2002（Blizzard）"
+    purpose: "WarCraft 3 地图脚本"
+    risk: "HIGH：可执行（恶意地图载荷）"
+    ext: [j, jass]
+    sig:
+      pos:
+        - '^\s*(function|endfunction)\b'
+        - '^\s*(globals|endglobals)\b'
+        - '^\s*(call|set|if|then|else|endif|loop|endloop|exitwhen)\b'
+        - '\b(UnitCreate|CreateUnit|TriggerRegister)\w*\s*\('
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^on\s+\d+:'
+      struct:
+        - "function 名 取参数 returns 型；globals/endglobals 块；call/set 语句"
+    note: "这是什么：WarCraft III JASS——魔兽争霸 3 的地图脚本语言，function/endfunction 结构，globals 全局块，call/set 语句。\n历史渊源：2002 年随 WarCraft III 发布，玩家用它写地图（Dota 的祖先就是 JASS 地图）；RTS Mod 文化的巅峰。\n他为什么会在这：War3 地图文件（.w3x 内的脚本）、老游戏逆向、RPG 地图考古；恶意地图（作弊/后门）分析。\n能否再见他曾经的模样：编辑器打开或用 MPQ 工具解包；恶意地图会注入触发器逻辑（偷内存/联机作弊）。\n危险程度：中高——地图脚本可执行；War3 恶意地图（Dota 早期就有后门地图）是游戏安全史案例。"
+  - id: galaxy
+    family: game_dsl
+    name: "StarCraft II Galaxy"
+    born: "2010（Blizzard）"
+    purpose: "星际争霸 2 地图脚本"
+    risk: "HIGH：可执行"
+    ext: [galaxy]
+    sig:
+      pos:
+        - '^\s*(function|endfunction|if|then|elseif|else|endif|while|endwhile|for|endfor)\b'
+        - '^\s*(trigger|event|action)\s*\('
+        - '\b(UnitCreate|PlayerSet|lib)\w*\s*\('
+      neg:
+        - '^\s*(def|class)\b'
+        - '^\s*(globals|endglobals)\b'
+      struct:
+        - "function/endfunction 块；trigger/event/action 三段；; 可选"
+    note: "这是什么：StarCraft II Galaxy——星际争霸 2 的地图脚本语言，function/endfunction + trigger/event/action 三段式，取代 JASS 的新代。\n历史渊源：2010 年随星际争霸 2 发布，为地图编辑器设计的强化版 JASS；RTS 地图文化的延续。\n他为什么会在这：SC2 地图文件、Mod 分析；老游戏逆向。\n能否再见他曾经的模样：编辑器打开（SC2 编辑器）或解包；恶意地图分析同 JASS。\n危险程度：中——地图脚本可执行；恶意地图（作弊）场景同 War3。"
+  - id: lsl
+    family: game_dsl
+    name: "LSL（Second Life）"
+    born: "2003（Linden Lab）"
+    purpose: "Second Life 物体脚本"
+    risk: "MEDIUM-HIGH：沙箱内执行"
+    ext: [lsl, lslp]
+    sig:
+      pos:
+        - '^\s*default\s*\{'
+        - '^\s*(state|integer|vector|rotation|key)\b'
+        - '^\s*(default|touch_start|timer|state_entry)\s*\('
+        - 'll[A-Z]\w*\s*\('
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(function|endfunction)\b'
+      struct:
+        - "state 状态机：default/touch_start 等事件；ll 前缀库函数；{ } 块"
+    note: "这是什么：LSL——Second Life 的物体脚本语言，state 状态机（default/touch_start 事件）+ ll 前缀库函数，虚拟世界内的编程。\n历史渊源：2003 年 Linden Lab 发布 Second Life，LSL 让用户给虚拟物品写行为；虚拟世界经济的编程语言先驱。\n他为什么会在这：Second Life 物品脚本、虚拟世界资源、老游戏考古；虚拟资产分析。\n能否再见他曾经的模样：编辑器打开；脚本在沙箱内运行（受限），llHTTPRequest 外联可被利用。\n危险程度：中——沙箱内执行，但 llHTTPRequest/llOwnerSay 可被恶意物品用来外联钓鱼。"
+  - id: agsscript
+    family: game_dsl
+    name: "AGS Script"
+    born: "1999（Adventure Game Studio）"
+    purpose: "AVG 冒险游戏脚本"
+    risk: "HIGH：可执行"
+    ext: [asc, ash]
+    sig:
+      pos:
+        - '^\s*(function|import)\s+\w+'
+        - '^\s*(int|String|bool)\s+\w+'
+        - '\b(Display|RunDialog|GetLocationType|SetGameOption)\s*\('
+        - '^//'
+      neg:
+        - '^\s*(def|class)\b'
+        - '^\s*(public|private)\s+'
+      struct:
+        - "function 返回型 名(参数)；import 声明；// 注释"
+    note: "这是什么：AGS Script——Adventure Game Studio 的脚本语言，function/import 结构，Display/RunDialog 内置函数，点击式冒险游戏专用。\n历史渊源：1999 年 Chris Jones 开发 AGS，让独立开发者做点击式冒险游戏（AVG）；经典作品（如《Florence》前身类）用它。\n他为什么会在这：AGS 游戏项目（.asc/.ash）、独立游戏逆向；游戏 Mod 分析。\n能否再见他曾经的模样：编辑器打开；AGS 游戏可解包，脚本逻辑清晰。\n危险程度：中——游戏逻辑可执行；Mod 投毒场景同其他引擎。"
+  - id: rgss
+    family: game_dsl
+    name: "RPG Maker RGSS"
+    born: "2005（Enterbrain）"
+    purpose: "RPG Maker 游戏脚本（Ruby 系）"
+    risk: "HIGH：Ruby 可执行"
+    ext: [rb, rgss]
+    sig:
+      pos:
+        - '^module\s+\w+'
+        - '^class\s+\w+'
+        - '^\s*(def|end)\b'
+        - '^\s*(Graphics\.|Audio\.|RPG::|Scene_|Window_|Game_)\w*'
+        - '^#\s*==='
+      neg:
+        - '^\s*(def|class)\s+\w+\s*[:(]'
+      struct:
+        - "Ruby 语法：module/class/def/end；场景 Scene_ 类；RPG:: 常量"
+    note: "这是什么：RPG Maker RGSS——RPG Maker 的游戏脚本（Ruby 语法），module/class/def/end，Scene_/Game_/Window_ 类体系，EventSystem。\n历史渊源：2005 年 Enterbrain 的 RPG Maker XP 引入 RGSS（Ruby Game Scripting System）；RPG Maker 系是独立 RPG 的最大产线。\n他为什么会在这：RPG Maker 游戏目录（Game.rgssad 归档）、独立游戏逆向、恐怖游戏考古；Mod 与汉化分析。\n能否再见他曾经的模样：编辑器打开；rgssad 归档可解包（工具成熟），Ruby 脚本直接可读。\n危险程度：中高——Ruby 可执行；RPG Maker 恶意游戏（下载执行/窃取）在独立游戏圈有案例。"
+  - id: inform7
+    family: game_dsl
+    name: "Inform 7"
+    born: "2006（Graham Nelson）"
+    purpose: "交互小说（自然语言编程）"
+    risk: "SAFE-LOW：IF 逻辑描述"
+    ext: [ni, i7x]
+    sig:
+      pos:
+        - '^\s*(Home|Volume|Book|Part|Chapter|Section)\s*[-—]'
+        - '\b(Instead of|Before|After|Every turn|When play begins)\b'
+        - '^\s*[A-Z][a-z]+ is a (room|thing|person|container)'
+        - '^Use\s+'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(SELECT|INSERT|UPDATE)\b'
+      struct:
+        - "自然语言句子；Instead/Before/After 规则；is a 类型声明"
+    note: "这是什么：Inform 7——互动小说引擎，用自然语言编程（\"The kitchen is a room\"），Instead/Before/After 规则描述游戏行为。\n历史渊源：2006 年 Graham Nelson 发布，交互小说（IF）的自然语言革命；文字冒险游戏的最高表达形式。\n他为什么会在这：交互小说项目、复古文字冒险、学术 IF 作品；文本游戏考古。\n能否再见他曾经的模样：编辑器打开；自然语言规则可读，编译产物按 Inform 6 代码分析。\n危险程度：低——IF 逻辑描述，执行面封闭；恶意场景极罕见。"
+  - id: twee
+    family: game_dsl
+    name: "Twee/Twine"
+    born: "2004（Twine）"
+    purpose: "互动小说（Twine）"
+    risk: "LOW-MEDIUM：支持 JS 嵌入"
+    ext: [tw, twee]
+    sig:
+      pos:
+        - '^::\s+\w+'
+        - '\[\[[^\]]+\]\]'
+        - '^\s*\{(?:link|if|choice|print|set|goto)\s*:'
+        - '^\s*::\s*Story'
+      neg:
+        - '^label\s+\w+'
+        - '^\s*(def|class)\b'
+      struct:
+        - ":: 标题段落；[[链接]]；{宏:参数} 花括号宏"
+    note: "这是什么：Twee/Twine——Twine 互动小说的文本格式，:: 标题段落 + [[链接]] + {宏:参数}，超文本叙事。\n历史渊源：2004 年 Twine 发布（Chris Klimas），让非程序员做交互叙事；独立叙事游戏（如《Depression Quest》）常用。\n他为什么会在这：Twine 游戏源码（.tw/.twee）、HTML 导出游戏、叙事作品考古；网页叙事游戏分析。\n能否再见他曾经的模样：编辑器打开或 Twine 编辑器；导出 HTML 内嵌 JS，恶意场景按 JS 处理。\n危险程度：低中——支持 JS 嵌入，恶意 Twine 导出（钓鱼）理论上存在，按 HTML/JS 流程分析。"
+  - id: mel
+    family: game_dsl
+    name: "MEL（Maya）"
+    born: "1998（Alias|Wavefront）"
+    purpose: "Maya 3D 动画脚本"
+    risk: "MEDIUM-HIGH：可执行（恶意场景载荷）"
+    ext: [mel]
+    sig:
+      pos:
+        - '^proc\s+\w+'
+        - '^\s*(global\s+)?proc\s+\w+\s*\([^)]*\)'
+        - '\b(select|move|rotate|scale|createNode|connectAttr|polyCube)\b'
+        - '^\s*//'
+      neg:
+        - '^\s*(def|class|function)\b'
+        - '^\s*(struct|enum)\b'
+      struct:
+        - "proc 过程定义；MEL 命令（createNode/connectAttr）；// 注释"
+    note: "这是什么：MEL——Maya 的脚本语言，proc 过程定义 + 3D 命令（createNode/connectAttr/polyCube），3D 动画自动化。\n历史渊源：1998 年随 Maya（Alias|Wavefront）发布，3D 行业的标准脚本；影视动画流水线的基石。\n他为什么会在这：3D 工程、动画脚本、恶意场景文件（3D 软件钓鱼在高端目标中存在）；影视/游戏美术资产分析。\n能否再见他曾经的模样：编辑器打开；恶意 MEL（scene 文件投毒）会执行系统命令，分析时看 system/exec。\n危险程度：中高——可执行；3D 场景文件投毒（MEL/Python）在影视行业鱼叉攻击中真实存在。"
+  - id: maxscript
+    family: game_dsl
+    name: "MaxScript"
+    born: "1996（Autodesk）"
+    purpose: "3ds Max 脚本"
+    risk: "MEDIUM-HIGH：可执行"
+    ext: [ms, mse]
+    sig:
+      pos:
+        - '^\s*(fn|rollout|struct)\s+\w+'
+        - '^\s*(\()?if\s+.*\bthen\b'
+        - '\b(createDialog|max create|mesh|addmodifier|select)\b'
+        - '^--'
+      neg:
+        - '^\s*(def|class)\b'
+        - '^proc\s+\w+'
+      struct:
+        - "fn 函数；rollout UI 定义；-- 注释"
+    note: "这是什么：MaxScript——3ds Max 的脚本语言，fn 函数 + rollout UI + 网格操作（addmodifier/mesh），3D 建模自动化。\n历史渊源：1996 年随 3D Studio MAX 发布；3D 行业的另一大脚本体系，游戏美术与建筑可视化常用。\n他为什么会在这：3D 工程脚本、场景文件、素材包；恶意场景同 MEL（场景投毒）。\n能否再见他曾经的模样：编辑器打开；看 fn 定义与外部调用，恶意脚本会执行命令或下载。\n危险程度：中高——可执行；3D 素材投毒在游戏开发供应链中有案例。"
+  - id: shaderlab
+    family: game_dsl
+    name: "Unity ShaderLab"
+    born: "2005（Unity）"
+    purpose: "Unity 着色器描述"
+    risk: "MEDIUM：着色器 + 内嵌 CG/HLSL（WebGL 滥用面）"
+    ext: [shader]
+    sig:
+      pos:
+        - '^Shader\s+\"'
+        - '^\s*Properties\s*\{'
+        - '^\s*SubShader\s*\{'
+        - '^\s*(Pass|Tags|Blend|Cull|ZWrite|CGPROGRAM|ENDCG)\s*\{?'
+        - '^\s*#pragma\s+\w+'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^#version'
+      struct:
+        - "Shader 名；Properties/SubShader/Pass 块；CGPROGRAM/ENDCG 包裹 CG"
+    note: "这是什么：Unity ShaderLab——Unity 的着色器描述语言，Shader 名 + Properties/SubShader/Pass 块 + 内嵌 CG/HLSL 代码。\n历史渊源：2005 年随 Unity 引擎发布，用声明式结构管理 GPU 着色器；Unity 游戏的美术资源核心。\n他为什么会在这：Unity 游戏资源（.shader）、Shader 素材包、Mod；Unity 游戏逆向与资源分析。\n能否再见他曾经的模样：编辑器打开；CGPROGRAM/ENDCG 内是 Cg/HLSL，可编译查看；恶意场景罕见。\n危险程度：中——着色器 + 内嵌代码；WebGL 滥用面存在（挖矿渲染），游戏 Mod 分析时留意。"
+  - id: gdshader
+    family: game_dsl
+    name: "Godot Shader（GDShader）"
+    born: "2014（Godot Engine）"
+    purpose: "Godot 2D/3D/粒子着色器"
+    risk: "MEDIUM：着色器代码；引擎沙箱内运行，恶意样本罕见但存在"
+    ext: [gdshader]
+    sig:
+      pos:
+        - '^shader_type\s+\w+'
+        - '^render_mode\s+\w+'
+        - '^\s*uniform\s+\w+'
+        - 'hint_(albedo_color|range|default_value|normal|roughness|metalness|hdr)\b'
+        - '^\s*(void\s+)?(vertex|fragment|light|sky)\s*\(\)\s*\{'
+        - '^\s*#ifdef\s+GL_'
+      neg:
+        - 'void\s+main\s*\('
+        - '^Shader\s+\"'
+        - '^\s*(def|class|import)\b'
+      struct:
+        - "shader_type 声明必需（spatial/canvas_item/particles）；render_mode 渲染状态；vertex()/fragment()/light() 函数；hint_ 参数提示"
+    note: "这是什么：Godot Shader（GDShader）——Godot 引擎的原生着色器语言，shader_type 声明类型（spatial/canvas_item/particles）+ render_mode + vertex()/fragment()/light() 函数。\n历史渊源：2014 年随 Godot 开源发布，基于 GLSL ES 方言设计，去掉外部编译依赖；开源游戏引擎里最易读的着色器格式。\n他为什么会在这：Godot 游戏项目（.gdshader 文件）、Mod、开源游戏资源；Godot 游戏逆向与 Mod 分析必见。\n能否再见他曾经的模样：文本编辑器直接打开；恶意场景罕见，但 Mod 可注入计算密集逻辑（挖矿）或读取数据，检查 uniform 与外部资源引用。\n危险程度：中——着色器在引擎沙箱内运行，恶意样本罕见；分析 Mod 时留意异常计算与纹理读取。"
+  - id: protobuf
+    family: data_exchange
+    name: "Protocol Buffers schema"
+    born: "2008（Google）"
+    purpose: "protobuf 接口定义（逆向还原协议）"
+    risk: "SAFE：schema 描述"
+    ext: [proto]
+    sig:
+      pos:
+        - '^syntax\s*=\s*[\"'']proto3'
+        - '^message\s+\w+'
+        - '^\s*(repeated|optional|required)\s+\w+'
+        - '^\s*(enum|service|rpc|import|option)\b'
+        - '^\s*(int32|int64|string|bytes|bool|double|float)\s+\w+\s*='
+      neg:
+        - '^\s*(def|class|import)\s+'
+        - '^\s*<'
+      struct:
+        - "message 块；字段 类型 名 = 编号；syntax 声明"
+    note: "这是什么：Protocol Buffers schema——Google 的序列化接口定义，syntax = \"proto3\" + message 块 + 字段编号，跨语言数据交换。\n历史渊源：2008 年 Google 开源，解决内部服务通信；如今 gRPC/微服务的标准序列化格式，几乎每个现代后端都在用。\n他为什么会在这：接口定义文件、微服务源码、逆向还原通信协议（抓包后对照 schema）；恶意软件 C2 协议也用它（免特征）。\n能否再见他曾经的模样：编辑器打开；逆向时用 protoc 编译 schema 或 tools 反推字段，对比抓包数据。\n危险程度：中——schema 本身安全，但恶意 C2 用 protobuf 编码通信可绕过字符串特征检测；逆向价值高。"
+  - id: thrift
+    family: data_exchange
+    name: "Apache Thrift"
+    born: "2007（Facebook）"
+    purpose: "跨语言 RPC 接口定义"
+    risk: "SAFE"
+    ext: [thrift]
+    sig:
+      pos:
+        - '^\s*(namespace|include|typedef|const|enum|struct|service|exception)\b'
+        - '^\s*\d+:\s*(i8|i16|i32|i64|string|double|bool|list|map|set)\b'
+        - '^\s*(service|rpc)\b'
+      neg:
+        - '^message\s+\w+'
+        - '^syntax\s*='
+      struct:
+        - "编号:类型 字段 名；service 方法声明；namespace 头"
+    note: "这是什么：Apache Thrift——跨语言 RPC 接口定义，namespace/struct/service 块 + 编号:类型 字段，Facebook 的序列化方案。\n历史渊源：2007 年 Facebook 开源，支撑其内部服务；后起公司（Uber 等）早期也用，与 protobuf 并列为两大 IDL。\n他为什么会在这：老服务端源码、RPC 接口定义；逆向老系统通信协议时遇到。\n能否再见他曾经的模样：编辑器打开；编号:类型 结构可对照抓包数据还原消息。\n危险程度：低——IDL 描述；逆向价值与 protobuf 相当。"
+  - id: graphql
+    family: query_db
+    name: "GraphQL"
+    born: "2015（Facebook）"
+    purpose: "API 查询语言（接口审计）"
+    risk: "LOW：查询文本；注入面存在"
+    ext: [graphql, gql]
+    sig:
+      pos:
+        - '^(query|mutation|subscription|fragment)\s+\w+'
+        - '^\s*type\s+\w+\s*\{'
+        - '^\s*(schema|scalar|enum|interface|union|input)\s+\w+'
+        - '\b(on\s+\w+\s*\{|@\w+)'
+      neg:
+        - '^\s*(SELECT|INSERT|UPDATE)\b'
+        - '^message\s+\w+'
+      struct:
+        - "query/mutation 操作类型；type 定义；字段: 类型"
+    note: "这是什么：GraphQL——API 查询语言，query/mutation + type 定义，客户端声明式取数，单端点查询。\n历史渊源：2015 年 Facebook 开源，2018 年成为 Linux 基金会项目；现代 API 设计的新标准，前端取数革命。\n他为什么会在这：API 文档（schema）、前端/后端源码、接口审计；Web 渗透测试（GraphQL 注入/内省攻击）常用。\n能否再见他曾经的模样：编辑器打开；内省查询（__schema）可枚举全部接口，是渗透测试的突破口。\n危险程度：中——查询文本本身不执行，但 GraphQL 注入与内省泄露在 Web 审计中是重点。"
+  - id: graphviz
+    family: document
+    name: "Graphviz DOT"
+    born: "1988（AT&T）"
+    purpose: "图描述语言（关系图/攻击链图）"
+    risk: "SAFE-LOW：纯描述"
+    ext: [dot, gv]
+    sig:
+      pos:
+        - '^\s*(digraph|graph|strict)\s+\w+\s*\{'
+        - '^\s*\w+\s*->\s*\w+'
+        - '^\s*\w+\s*--\s*\w+'
+        - '^\s*(node|edge|subgraph)\s*\['
+        - '^\s*\w+\s*\[label='
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^<\?xml'
+      struct:
+        - "digraph/graph 块；-> 有向 / -- 无向；属性 [key=value]"
+    note: "这是什么：Graphviz DOT——图描述语言，digraph/graph 块 + 节点箭头（->/--），文本描述关系图。\n历史渊源：1988 年 AT&T 实验室开发，最早的自动布局图工具；文档、攻击链图、依赖图的标准描述格式。\n他为什么会在这：安全报告（攻击链图）、架构文档、依赖分析输出；分析报告与文档时常见。\n能否再见他曾经的模样：编辑器打开或 dot 命令渲染成图；恶意场景罕见（SVG 注入边缘案例）。\n危险程度：低——纯描述；作为安全报告附件出现时是分析产物而非风险。"
+  - id: mermaid
+    family: document
+    name: "Mermaid"
+    born: "2014（Knut Sveidqvist）"
+    purpose: "Markdown 图表 DSL（文档）"
+    risk: "SAFE"
+    ext: [mmd, mermaid]
+    sig:
+      pos:
+        - '^\s*(graph|flowchart)\s+(TD|LR|RL|BT)\b'
+        - '^\s*sequenceDiagram\b'
+        - '^\s*(classDiagram|stateDiagram-v2|gantt|pie|erDiagram)\b'
+        - '-->|--'
+      neg:
+        - '^\s*(digraph|graph)\s+\w+\s*\{'
+        - '^\s*(def|class)\b'
+      struct:
+        - "graph/flowchart 方向声明；参与者/节点箭头；无花括号块"
+    note: "这是什么：Mermaid——Markdown 内的图表 DSL，graph/sequenceDiagram/classDiagram 块，文本画图。\n历史渊源：2014 年 Knut Sveidqvist 开发，2018 年被 GitHub 原生支持；开发者文档图表的事实标准。\n他为什么会在这：README、技术文档、报告（含安全报告）；分析文档时常见。\n能否再见他曾经的模样：编辑器打开或 Markdown 预览渲染；恶意场景罕见。\n危险程度：低——纯描述；Mermaid 渲染器 XSS 理论存在，但本地文档分析无风险。"
+  - id: plantuml
+    family: document
+    name: "PlantUML"
+    born: "2009"
+    purpose: "UML 图表 DSL"
+    risk: "SAFE"
+    ext: [puml, plantuml]
+    sig:
+      pos:
+        - '^@startuml'
+        - '^@enduml'
+        - '^\s*(class|interface|enum|abstract)\s+\w+'
+        - '^\s*(actor|usecase|participant|component|package)\s+\w+'
+        - '-->|<--|\.\.>'
+      neg:
+        - '^\s*(def|class|import)\b'
+      struct:
+        - "@startuml/@enduml 包裹；UML 元素声明；关系箭头"
+    note: "这是什么：PlantUML——UML 图表 DSL，@startuml/@enduml 包裹，class/sequence/component 图描述。\n历史渊源：2009 年 Arnaud Roques 开发，把 UML 图变成文本；软件设计文档的标准文本格式。\n他为什么会在这：设计文档、架构图源码、报告附件；文档分析常见。\n能否再见他曾经的模样：编辑器打开或 PlantUML 工具渲染；恶意场景罕见。\n危险程度：低——纯描述。"
+  - id: systemd_unit
+    family: config_kvp
+    name: "systemd unit"
+    born: "2010（Lennart Poettering）"
+    purpose: "Linux 服务单元配置"
+    risk: "LOW：配置；ExecStart 可指任意程序"
+    ext: [service, socket, timer, target, mount]
+    sig:
+      pos:
+        - '^\[Unit\]'
+        - '^\[Service\]'
+        - '^\[Install\]'
+        - '^\[(Socket|Timer|Mount|Path|Target|Slice)\]\s*$'
+        - '^\s*(ExecStart|ExecStartPre|ExecStop|Restart|KillMode|WorkingDirectory|EnvironmentFile|Environment|LimitNOFILE)\s*='
+        - '^\s*(Description|After|Wants|Requires|Before|Type|User|Group|RuntimeDirectory)\s*='
+        - '^\s*WantedBy\s*='
+      neg:
+        - '^\s*(var|def|func)\s+\w'
+        - '^\s*\[[A-Za-z0-9_.]+:[^]]*\]'
+      struct:
+        - "[Unit]/[Service]/[Install] 段；ExecStart 等动作键；键=值；无缩进"
+    note: "这是什么：systemd unit——Linux 服务单元配置，[Unit]/[Service]/[Install] 段 + ExecStart/After 键，定义服务如何启动。\n历史渊源：2010 年 Lennart Poettering 开发 systemd，取代 SysV init；如今主流 Linux 发行版的默认 init 系统，服务管理的标准。\n他为什么会在这：Linux 系统的 /etc/systemd/system、/lib/systemd/system 目录；恶意持久化（服务型后门）的经典位置。\n能否再见他曾经的模样：编辑器打开；恶意 unit 特征：ExecStart 指向 /tmp 或可疑路径、ExecStartPre 下载、Restart=always 保证常驻。\n危险程度：中高——服务后门/持久化重灾区；Linux 取证时 systemd 目录是必查项。"
+  - id: htaccess
+    family: config_kvp
+    name: "Apache .htaccess"
+    born: "1995（Apache）"
+    purpose: "Web 目录配置（恶意重定向常用）"
+    risk: "MEDIUM-HIGH：恶意 .htaccess 是 Web 后门/重定向载体"
+    ext: [htaccess]
+    sig:
+      pos:
+        - '^\s*(RewriteEngine|RewriteRule|RewriteCond|Redirect|RedirectMatch|AddHandler|SetHandler)\b'
+        - '^\s*(Options|Order|Allow|Deny|Require)\b'
+        - '^\s*#'
+      neg:
+        - '^\s*(server|location)\s*\{'
+        - '^\s*(def|class)\b'
+      struct:
+        - "指令行；无花括号；RewriteRule 模式 目标 [标志]"
+    note: "这是什么：Apache .htaccess——Apache 的目录级配置，RewriteRule/Redirect 指令控制 URL 行为，目录内即时生效。\n历史渊源：1995 年随 Apache 出现，让无需主配置权限即可控制目录；Web 虚拟主机的灵活配置方案。\n他为什么会在这：Web 目录、被入侵的网站文件；恶意场景：重定向劫持、配置后门（SEO 投毒/流量劫持）。\n能否再见他曾经的模样：编辑器打开；恶意 .htaccess 特征：RewriteRule 到陌生域、SetHandler 执行脚本、RewriteCond 限 UA——网站被黑的取证标志。\n危险程度：中高——Web 后门/重定向载体，被黑网站的常见驻留点；网站取证必查。"
+  - id: debian_control
+    family: config_kvp
+    name: "Debian control/RPM spec"
+    born: "1993（Debian）"
+    purpose: "软件包元数据/构建规格"
+    risk: "LOW"
+    ext: [control, spec]
+    sig:
+      pos:
+        - '^(Package|Source|Version|Section|Depends|Maintainer)\s*:'
+        - '^(Name|Summary|License|BuildRequires|%description|%files)\s*'
+        - '^%\{?_\w+\}?'
+      neg:
+        - '^\s*(def|class)\b'
+        - '^\['
+      struct:
+        - "Key: Value 头；% 宏（RPM）；无缩进块"
+    note: "这是什么：Debian control/RPM spec——软件包元数据与构建规格，Package/Version/Depends 头（control）+ %description/%files 宏（spec）。\n历史渊源：1993 年 Debian 诞生即用 control 描述包；1990s RPM 用 spec 描述构建；Linux 包管理体系的两种\"包配方\"。\n他为什么会在这：发行版打包源码、软件仓库、供应链审计；分析 Linux 软件包投毒时必见。\n能否再见他曾经的模样：编辑器打开；投毒点：%pre/%post 脚本（安装时执行）、Source URL 被改、依赖被替换。\n危险程度：中高——包脚本安装时执行，供应链投毒（恶意 deb/rpm）的修改点；审计仓库时重点看脚本段。"
+  - id: wolfram
+    family: scientific
+    name: "Wolfram Language"
+    born: "1988（Stephen Wolfram）"
+    purpose: "Mathematica/Wolfram 计算"
+    risk: "MEDIUM：可执行"
+    ext: [nb, wl, m]
+    sig:
+      pos:
+        - '^\s*In\[[0-9]+\]|^\s*Out\[[0-9]+\]'
+        - '^\s*\*\]|^\(\*'
+        - '\[[A-Za-z][A-Za-z0-9]*\['
+        - '^\s*(Plot|Integrate|D\[|Solve|NSolve|Manipulate)\s*\['
+      neg:
+        - '^\s*(def|class|function)\b'
+        - '^\s*(begin|end)\b'
+      struct:
+        - "方括号函数调用 f[args]；(* 注释 *)；In/Out 单元格"
+    note: "这是什么：Wolfram Language——Mathematica 的计算语言，方括号函数调用 f[args] + (* 注释 *) + In/Out 单元格，符号计算。\n历史渊源：1988 年 Stephen Wolfram 发布 Mathematica；Wolfram 语言是其内核，科学计算的符号计算之王。\n他为什么会在这：科研计算代码、数学文档（.nb）、学术项目；恶意场景极罕见（POC 偶见）。\n能否再见他曾经的模样：编辑器打开或 Mathematica 运行；看系统调用（Run/Import 外部文件）。\n危险程度：低——执行面局限；POC 脚本注意隔离运行。"
+  - id: autolisp
+    family: cad_engineering
+    name: "AutoLISP"
+    born: "1986（Autodesk）"
+    purpose: "AutoCAD 自动化脚本（CAD 恶意宏）"
+    risk: "MEDIUM-HIGH：可执行（CAD 病毒历史存在）"
+    ext: [lsp, mnl, vlx]
+    sig:
+      pos:
+        - '^\s*\(defun\s+'
+        - '^\s*\(setq\s+'
+        - '^\s*\(command\s*'
+        - '^\s*;'
+      neg:
+        - '^\s*\(ns\s'
+        - '^\s*\(defn?\s+'
+        - '^#!'
+      struct:
+        - "S-表达式；defun 函数定义；setq 赋值；; 行注释"
+    note: "这是什么：AutoLISP——AutoCAD 的自动化脚本，(defun 函数 + (setq 赋值 + (command 命令，CAD 图纸操作的 Lisp 方言。\n历史渊源：1986 年 Autodesk 引入（基于 XLISP），让 CAD 用户自动化绘图；AutoCAD 扩展生态的老祖宗。\n他为什么会在这：CAD 图纸、DWG 工程、设计院模板；恶意场景：CAD 病毒（ACADLSPAS 病毒史上真实存在）。\n能否再见他曾经的模样：编辑器打开；CAD 恶意脚本（LSP 病毒）会自我复制+加载执行，分析图纸文件时警惕。\n危险程度：中高——可执行；CAD LSP 病毒历史案例（2000s 的 acad.lsp 病毒），设计行业投毒真实存在。"
+  - id: postscript
+    family: document
+    name: "PostScript"
+    born: "1984（Adobe）"
+    purpose: "打印/排版语言（恶意 PS 存在）"
+    risk: "MEDIUM：可执行（PS 恶意代码历史样本）"
+    ext: [ps, eps, prn]
+    sig:
+      pos:
+        - '^%!PS'
+        - '^\s*(/Helvetica|/Times|/Courier)\s+findfont'
+        - '^\s*(showpage|newpath|moveto|lineto|stroke|fill|gsave|grestore)\b'
+        - '^%'
+      neg:
+        - '^\\documentclass'
+        - '^\s*(def|class)\b'
+      struct:
+        - "%!PS 文件头；字典定义 /name value def；PostScript 操作符栈"
+    note: "这是什么：PostScript——打印/排版语言，%!PS 头 + 字典定义 + showpage 输出，图灵完备的页面描述语言。\n历史渊源：1984 年 Adobe 发布，桌面排版革命的引擎（配合苹果 LaserWriter）；PDF 的前身，至今打印机仍兼容。\n他为什么会在这：打印文件、EPS 素材、老排版系统；恶意场景：恶意 PostScript（PS 病毒/垃圾邮件）历史存在。\n能否再见他曾经的模样：编辑器打开或 Ghostscript 渲染；恶意 PS 特征：系统调用（pipe/file 操作）、反 Ghostscript 沙箱（CVE 系列）。\n危险程度：中——PS 可执行；Ghostscript 沙箱逃逸漏洞（-dSAFER 绕过）让恶意 PS 仍是攻击面。"
+  - id: plsql
+    family: query_db
+    name: "PL/SQL"
+    born: "1991（Oracle）"
+    purpose: "Oracle 存储过程"
+    risk: "MEDIUM-HIGH：存储过程可执行（注入/后门面）"
+    ext: [pls, pks, pkb]
+    sig:
+      pos:
+        - '^\s*(CREATE|CREATE OR REPLACE)\s+(OR REPLACE\s+)?(PROCEDURE|FUNCTION|PACKAGE|TRIGGER)\b'
+        - '^\s*DECLARE\b'
+        - '^\s*BEGIN\b'
+        - '^\s*END\s*;'
+        - '^\s*(EXCEPTION|RAISE|COMMIT|ROLLBACK)\b'
+        - '\bDBMS_OUTPUT\s*\.'
+        - '\bNO_DATA_FOUND\b'
+        - '\b%TYPE\b|\b%ROWTYPE\b'
+        - 'WHEN\s+\w+\s+THEN'
+        - ':='
+      neg:
+        - '^\s*(def|class)\b'
+        - '^\s*GO\b'
+        - '@\w+'
+      struct:
+        - "CREATE PROCEDURE/FUNCTION/PACKAGE；DECLARE/BEGIN/EXCEPTION/END 结构；:= 赋值"
+    note: "这是什么：PL/SQL——Oracle 的存储过程语言，CREATE PROCEDURE + DECLARE/BEGIN/EXCEPTION/END 结构 + := 赋值，SQL 的过程化扩展。\n历史渊源：1991 年随 Oracle 7 发布，数据库内编程的先驱；Oracle 企业系统的业务逻辑主体。\n他为什么会在这：数据库脚本、存储过程源码、金融系统审计；数据库取证与渗透测试（存储过程后门）常见。\n能否再见他曾经的模样：编辑器打开；恶意存储过程（数据库后门）特征：UTL_HTTP 外联、DBMS_SCHEDULER 任务、权限提升调用。\n危险程度：中高——存储过程可执行；数据库后门/注入载荷分析是金融取证重点。"
+  - id: tsql
+    family: query_db
+    name: "T-SQL"
+    born: "1989（Microsoft）"
+    purpose: "SQL Server 存储过程"
+    risk: "MEDIUM-HIGH"
+    ext: [sql]
+    sig:
+      pos:
+        - '^\s*(CREATE|ALTER)\s+(PROCEDURE|FUNCTION|TRIGGER|VIEW)\b'
+        - '^\s*GO\b'
+        - '^\s*DECLARE\s+@'
+        - '^\s*BEGIN\s+(TRANSACTION|TRY)'
+        - '\b(PRINT|GETDATE|IDENTITY|TOP|NVARCHAR|VARCHAR)\b'
+        - '@\w+'
+        - '^\s*(EXEC|EXECUTE)\b'
+      neg:
+        - '^\s*DECLARE\b'
+        - '^\s*(BEGIN|END)\s*;'
+        - '\bDBMS_OUTPUT\b'
+      struct:
+        - "GO 批分隔符；@ 变量前缀；CREATE PROCEDURE；BEGIN/END 块"
+    note: "这是什么：T-SQL——SQL Server 的存储过程语言，CREATE PROCEDURE + @ 变量 + GO 批分隔符 + BEGIN/END 块。\n历史渊源：1989 年随 SQL Server 发布，微软数据库的编程方言；企业 Windows 数据库生态的核心。\n他为什么会在这：数据库脚本、Windows 服务器审计、.NET 应用后端；数据库取证常见。\n能否再见他曾经的模样：编辑器打开；恶意特征：xp_cmdshell 调用（命令执行）、OPENROWSET 外联、SQL 注入载荷。\n危险程度：中高——xp_cmdshell 是经典命令执行面；数据库后门与注入分析的重点对象。"

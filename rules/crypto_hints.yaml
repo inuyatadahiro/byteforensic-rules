@@ -1,0 +1,578 @@
+# crypto_hints.yaml — 香农熵模块的加密分析建议数据层
+# 用途：层①熵判定（疑似加密/压缩）→ 层②容器头算法识别（精确算法）→ 层③下一步工具建议
+# 许可策略：免费开源项目使用，仅提取客观事实数据，不搬运实现代码
+
+schema_version: 1.0
+module: entropy_crypto_analysis
+
+# ---------- 层① 熵判定（疑似加密/压缩数据） ----------
+layer1_entropy:
+  scale: "normalized 0..1 (shannon entropy divided by 8)"
+  block_size_bytes: 1024
+  default_data_points: 2048
+  trigger_high: 0.95
+  trigger_low: 0.85
+  edge_detection:
+    rising_edge: "entropy >= trigger_high 且前态低于 trigger_low 或初始态"
+    falling_edge: "entropy <= trigger_low 且前态高于 trigger_high 或初始态"
+  fast_method:
+    name: "zlib compression ratio"
+    detail: "zlib.compress(data, level=9) 后 压缩后大小/原始大小，>1.0 截断为 1.0；快但不精确"
+  block_size_selection: "未指定 -K 时 block_size = 文件大小/2048 数据点，向上取整到 1024 的倍数"
+  interpretation:
+    - range: "0.0-0.1"
+      meaning: "空/填充区（连续 0x00/0xFF 等单一值）"
+    - range: "0.1-0.6"
+      meaning: "明文/代码/ASCII 文本"
+    - range: "0.6-0.85"
+      meaning: "压缩数据（gzip/LZMA/zlib 等）"
+    - range: "0.85-0.95"
+      meaning: 强压缩或可能加密
+    - range: "0.95-1.0"
+      meaning: "加密或随机数据（高于 trigger_high）"
+  cyberchef_thresholds:
+    - range: [0, 3.5]
+      meaning: 结构化数据/明文可能性高（英文文本典型 3.5~5）
+    - range: [3.5, 5.0]
+      meaning: 英文文本典型区间
+    - range: [7.5, 8.0]
+      meaning: 正确加密或压缩的数据（CyberChef 官方阈值）
+  decision_rule:
+    - 条件: 高熵块(>trigger_high 即 0.95 归一化 / 7.5 bits) 且 无格式签名 且 无结构
+      结论: 疑似加密或压缩数据块
+    - 条件: 高熵块 且 命中层②容器头
+      结论: 升级为精确算法判定（读容器头）
+    - 条件: 高熵块 且 无容器头 且 无结构
+      结论: 疑似加密容器或混淆数据，算法不可识别，建议手工检查
+  sources:
+    - binwalk v2.3.4 (MIT, ReFirmLabs) src/binwalk/modules/entropy.py
+    - CyberChef (Apache-2.0, GCHQ) src/core/operations/Entropy.mjs
+
+# ---------- 层② 容器声明的加密算法（读头即精确） ----------
+layer2_container_encryption:
+
+  - id: zip_winzip_aes
+    container: ZIP
+    detection:
+      - '本地文件头 general purpose bit 0 (0x0001) 置位'
+      - '压缩方法 = 99 (0x63)'
+      - 'extra field ID = 0x9901 (AE)'
+    algorithm_fields:
+      - name: vendor_version
+        values: {0x0001: AE-1(密码验证基于CRC), 0x0002: AE-2(密码验证基于HMAC-SHA1)}
+      - name: strength_byte
+        values: {1: AES-128, 2: AES-192, 3: AES-256}
+      - name: actual_compression_method
+        note: 紧接强度字节的 2 字节
+    kdf: PBKDF2-HMAC-SHA1, 1000 次迭代 (WinZip 默认)
+    suggests: [7z2john, 'hashcat mode 13600 (AES-128) / 13700 (AES-192) / 13800 (AES-256)']
+    source: PKWARE APPNOTE.TXT v6.3.x (https://pkware.cachefly.net/webdocs/APPNOTE/APPNOTE.TXT)
+
+  - id: zip_traditional_pkzip
+    container: ZIP
+    detection:
+      - '本地文件头 general purpose bit 0 (0x0001) 置位'
+      - '压缩方法 != 99'
+    algorithm_fields:
+      - name: check_byte
+        values: '数据区起始 1 字节(bit3未置位,CRC高字节相关) 或 2 字节(bit3置位,文件时间/日期高字节相关)'
+    note: PKZIP 传统加密，自同步流密码（RC4 变体），可被快速破解
+    suggests: [fcrackzip, zip2john, 'hashcat mode 17225 (PKZIP)']
+    source: PKWARE APPNOTE.TXT v6.3.x
+
+  - id: zip_pkware_strong
+    container: ZIP
+    detection: 'general purpose bit 6 (0x0040) 置位 + extra field 0x0017 (strong encryption header)'
+    algorithm_fields:
+      - name: compression_method_strong_encryption
+        values:
+          0x01: PKWARE 传统加密
+          0x02: PKWARE AES
+          0x03: PKWARE AES (旧)
+          0x04: RC2
+          0x05: RC4
+          0x06: DES
+          0x07: 3DES (168-bit)
+          0x08: 3DES (112-bit)
+          0x09: RC2 (新)
+          0x0A: RC4 (新)
+          0x0B: Blowfish
+          0x0C: Twofish
+          0x0D: AES-128
+          0x0E: AES-192
+          0x0F: AES-256
+    suggests: [7z2john, john]
+    source: PKWARE APPNOTE.TXT v6.3.x
+
+  - id: rar5_aes
+    container: RAR 5.0
+    detection:
+      - '签名 52 61 72 21 1A 07 01 00 (8 字节)'
+      - 'Archive encryption header (Header type 4) 存在 → 头部加密'
+      - 'File encryption record (extra area Type 0x01) 存在 → 文件数据加密'
+    algorithm_fields:
+      - name: encryption_version
+        values: {0: AES-256, note: '当前 RAR 5.0 仅支持 AES-256'}
+      - name: kdf_count
+        note: PBKDF2 迭代次数的二进制对数（1 字节）
+      - name: salt
+        note: 16 字节（头部全局 salt 或文件级 salt）
+      - name: iv
+        note: 16 字节 AES-256 初始化向量（文件加密记录）
+    kdf: PBKDF2-HMAC-SHA256
+    suggests: [rar2john, 'hashcat mode 23700 (RAR5) / 23800 / 23900']
+    source: RAR 5.0 archive format (https://www.rarlab.com/technote.htm)
+
+  - id: rar4_aes
+    container: RAR 4.x
+    detection: '签名 52 61 72 21 1A 07 00 (7 字节)'
+    algorithm_fields:
+      - name: version
+        values: {0: AES-128, 1: AES-192, 2: AES-256}
+    suggests: [rar2john, 'hashcat mode 13000 (RAR3 hpyer) / 12589 (RAR5)']
+    source: UnRAR 源码 / RAR 4.x 格式说明 (https://www.rarlab.com/technote.htm)
+
+  - id: pdf_encrypt
+    container: PDF
+    detection:
+      - 'trailer 字典含 /Encrypt'
+      - '对象流被加密（无法直接解析）'
+    algorithm_fields:
+      - name: filter
+        values:
+          Standard: RC4 或 AES（由 /V /R 决定）
+          AESV2: AES-128 CBC
+          AESV3: AES-256 CBC
+          Identity: 无加密
+      - name: v
+        values: {0: 无, 1: RC4 40-bit, 2: RC4 128-bit, 4: AES-128, 5: AES-256}
+      - name: r
+        values: {2: RC4 40-bit, 3: RC4 128-bit, 4: AES-128, 5: AES-256, 6: AES-256 修订版}
+    suggests: [pdf2john, 'qpdf --decrypt', 'hashcat mode 10500 (PDF 1.x) / 10400 (PDF 1.1-1.3) / 10700 (PDF 1.7 level 3)']
+    source: ISO 32000-1:2008 §7.6 / Adobe PDF Reference
+
+  - id: openpgp_symmetric
+    container: OpenPGP (PGP/GPG)
+    detection: 'SymEncryptedDataPacket / SymEncryptedIntegrityProtectedDataPacket 中的对称算法 ID 字节'
+    algorithm_fields:
+      - name: symmetric_algorithm_id (RFC 4880 §9.2)
+        values:
+          0: 明文或未加密
+          1: IDEA
+          2: TripleDES (DES-EDE, 168-bit)
+          3: CAST5 (128-bit)
+          4: Blowfish (128-bit)
+          5: 保留
+          6: 保留
+          7: AES-128
+          8: AES-192
+          9: AES-256
+          10: Twofish (256-bit)
+          100-110: 私有/实验算法
+      - name: 扩展 (RFC 5581)
+        values: {11: Camellia-128, 12: Camellia-192, 13: Camellia-256}
+    suggests: [gpg, 'john gpg2john', 'hashcat mode 17000 (GPG)']
+    source: RFC 4880 (https://www.rfc-editor.org/rfc/rfc4880.txt) 已原文核对
+
+  - id: sevenzip_aes
+    container: 7z
+    detection:
+      - '签名 37 7A BC AF 27 1C'
+      - 'EncodedHeader 使用加密方法 ID 0x06F10701 (AES-256)'
+    algorithm_fields:
+      - name: method_id
+        values: {0x00: Copy, 0x02: LZMA, 0x04: PPMD, 0x06F10701: AES-256 加密}
+    kdf: SHA-256 派生 + 大迭代次数（7-Zip 官方）
+    suggests: [7z2john, 'hashcat mode 11600 (7z)']
+    source: 7z Format (https://www.7-zip.org/7z.html) 已抓取
+
+  - id: luks_disk_encryption
+    container: LUKS (Linux 磁盘加密)
+    detection:
+      - '魔数 4C 55 4B 53 (LUKS) @ 偏移 0'
+      - 'LUKS1: version 0x0001 @ 偏移 6；LUKS2: 魔数后 0xBA 0xBE + version 2'
+    algorithm_fields:
+      - name: cipher_name (LUKS1 @ 偏移 0x30, 32 字节 ASCII)
+        values: {aes: AES, serpent: Serpent, twofish: Twofish, camellia: Camellia}
+      - name: cipher_mode (LUKS1 @ 偏移 0x50, 32 字节 ASCII)
+        values: {cbc-essiv:sha256: CBC-ESSIV-SHA256, xts-plain64: XTS, cbc-plain: CBC-Plain}
+      - name: hash_spec (LUKS1 @ 偏移 0x70, 32 字节 ASCII)
+        values: {sha1: SHA-1, sha256: SHA-256, sha512: SHA-512, ripemd160: RIPEMD-160}
+    note: 算法为明文字符串，可直接读取（层②最高置信度案例）
+    suggests: [cryptsetup luksDump, 'hashcat mode 14600 (LUKS)']
+    source: LUKS1/LUKS2 on-disk format (https://gitlab.com/cryptsetup/cryptsetup/-/tree/main/docs)
+
+  - id: sqlcipher
+    container: SQLCipher (加密 SQLite)
+    detection:
+      - 'SQLite 魔数 53 51 4C 69 74 65 20 66 6F 72 6D 61 74 20 33 00 (SQLite format 3)'
+      - '页大小 = 1024 且数据库内容为高熵（无明文表名/结构）'
+      - 'page 1 偏移 16~31 为 16 字节随机 salt'
+    algorithm_fields:
+      - name: default
+        values: {cipher: AES-256-CBC, kdf: PBKDF2-HMAC-SHA1/SHA512 (版本相关), page_size: 1024}
+    note: 每页前 16 字节不加密（IV 相关），其余加密
+    suggests: [sqlcipher 工具（需密钥）, 'john sqlcipher 格式（社区规则）']
+    source: SQLCipher Design (https://www.zetetic.net/sqlcipher/design/)
+
+  - id: office_ole_encryption
+    container: Office 文档 (OLE 复合文档)
+    detection:
+      - 'OLE 魔数 D0 CF 11 E0 A1 B1 1A E1'
+      - '目录流存在 EncryptionInfo (0x06 0x02 0x00 0x00 流名)'
+    algorithm_fields:
+      - name: encryption_type
+        values: {standard: 'RC4 (40-bit 或 128-bit)', agile: 'AES-128/256 + SHA-512 派生 (ECMA-376)'}
+    suggests: [office2john, 'hashcat mode 9600 (Office 2010) / 9700 (Office 2013) / 9710 (2013 agile) / 9720 (2016)']
+    source: MS-OFFCRYPTO (https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-offcrypto/)
+
+# ---------- 层③ 下一步工具建议映射（公开工具链，可能随版本变化，建议由社区维护） ----------
+layer3_tool_advice:
+  note: 工具名与 hashcat/John 模式号是公开社区知识，可能随版本变化；放入建议表由插件作者/社区维护，不写死进引擎
+  entries:
+    - algorithm: [AES-128, AES-192, AES-256, ZipCrypto, RAR, PDF, PGP, 7z, LUKS, Office, SQLCipher]
+      tools:
+        - '7z2john / rar2john / zip2john / pdf2john / office2john (John the Ripper 配套脚本)'
+        - 'hashcat: 13600/13700/13800 ZIP-AES, 17225 PKZIP, 23700-23900 RAR5, 10400-10700 PDF, 11600 7z, 14600 LUKS, 17000 GPG, 9600-9720 Office'
+        - 'qpdf --decrypt (PDF), cryptsetup luksDump (LUKS), gpg (PGP), sqlcipher (SQLCipher)'
+        - '010 Editor / CyberChef (手工检查裸数据高熵区)'
+
+# ---------- CyberChef Magic 判定表（操作输入模式 → 候选解码/解压） ----------
+# 用于快速分析阶段辅助识别编码/压缩层（不执行解码，仅匹配模式）
+magic_checks:
+  - operation: "A1Z26 Cipher Decode"
+    check_count: 6
+    checks:
+      - pattern: "^\\s*((?:0?[1-9]|1[0-9]|2[0-6]) )+(?:0?[1-9]|1[0-9]|2[0-6])\\s*$"
+        args: ["Space"]
+      - pattern: "^\\s*((?:0?[1-9]|1[0-9]|2[0-6]),)+(?:0?[1-9]|1[0-9]|2[0-6])\\s*$"
+        args: ["Comma"]
+      - pattern: "^\\s*((?:0?[1-9]|1[0-9]|2[0-6]);)+(?:0?[1-9]|1[0-9]|2[0-6])\\s*$"
+        args: ["Semi-colon"]
+      - pattern: "^\\s*((?:0?[1-9]|1[0-9]|2[0-6]):)+(?:0?[1-9]|1[0-9]|2[0-6])\\s*$"
+        args: ["Colon"]
+      - pattern: "^\\s*((?:0?[1-9]|1[0-9]|2[0-6])\\n)+(?:0?[1-9]|1[0-9]|2[0-6])\\s*$"
+        args: ["Line feed"]
+      - pattern: "^\\s*((?:0?[1-9]|1[0-9]|2[0-6])\\r\\n)+(?:0?[1-9]|1[0-9]|2[0-6])\\s*$"
+        args: ["CRLF"]
+  - operation: "Bacon Cipher Decode"
+    check_count: 8
+    checks:
+      - pattern: "^\\s*([01]{5}\\s?)+$"
+        args: ["Standard (I=J and U=V)", "0/1"]
+      - pattern: "^\\s*([01]{5}\\s?)+$"
+        args: ["Standard (I=J and U=V)", "0/1"]
+      - pattern: "^\\s*([AB]{5}\\s?)+$"
+        args: ["Standard (I=J and U=V)", "A/B"]
+      - pattern: "^\\s*([AB]{5}\\s?)+$"
+        args: ["Standard (I=J and U=V)", "A/B"]
+      - pattern: "^\\s*([01]{5}\\s?)+$"
+        args: ["Complete", "0/1"]
+      - pattern: "^\\s*([01]{5}\\s?)+$"
+        args: ["Complete", "0/1"]
+      - pattern: "^\\s*([AB]{5}\\s?)+$"
+        args: ["Complete", "A/B"]
+      - pattern: "^\\s*([AB]{5}\\s?)+$"
+        args: ["Complete", "A/B"]
+  - operation: "Cetacean Cipher Decode"
+    check_count: 1
+    checks:
+      - pattern: "^(?:[eE]{16,})(?: [eE]{16,})*$"
+  - operation: "Dechunk HTTP response"
+    check_count: 1
+    checks:
+      - pattern: "^[0-9A-F]+\\r\\n"
+        flags: i
+  - operation: "Decode NetBIOS Name"
+    check_count: 1
+    checks:
+      - pattern: "^\\s*\\S{32}$"
+        args: ["65"]
+  - operation: "Defang IP Addresses"
+    check_count: 1
+    checks:
+      - pattern: "^\\s*(([0-9]{1,3}\\.){3}[0-9]{1,3}|([0-9a-f]{4}:){7}[0-9a-f]{4})\\s*$"
+        flags: i
+        output: {pattern: "^\\s*(([0-9]{1,3}\\[\\.\\]){3}[0-9]{1,3}|([0-9a-f]{4}\\[\\:\\]){7}[0-9a-f]{4})\\s*$"}
+  - operation: "From BCD"
+    check_count: 1
+    checks:
+      - pattern: "^(?:\\d{4} ){3,}\\d{4}$"
+        args: ["8 4 2 1", "Nibbles"]
+  - operation: "From Base32"
+    check_count: 2
+    checks:
+      - pattern: "^(?:[A-Z2-7]{8})+(?:[A-Z2-7]{2}={6}|[A-Z2-7]{4}={4}|[A-Z2-7]{5}={3}|[A-Z2-7]{7}={1})?$"
+        args: ["A-Z2-7="]
+      - pattern: "^(?:[0-9A-V]{8})+(?:[0-9A-V]{2}={6}|[0-9A-V]{4}={4}|[0-9A-V]{5}={3}|[0-9A-V]{7}={1})?$"
+        args: ["0-9A-V="]
+  - operation: "From Base58"
+    check_count: 2
+    checks:
+      - pattern: "^[1-9A-HJ-NP-Za-km-z]{20,}$"
+        args: ["123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"]
+      - pattern: "^[1-9A-HJ-NP-Za-km-z]{20,}$"
+        args: ["rpshnaf39wBUDNEGHJKLM4PQRST7VWXYZ2bcdeCg65jkm8oFqi1tuvAxyz"]
+  - operation: "From Base85"
+    check_count: 3
+    checks:
+      - pattern: "^\\s*(?:<~)?"
+        args: ["!-u"]
+      - pattern: ^
+        args: ["0", "-9"]
+      - pattern: ^
+        args: ["0-9A-Za-z!#$%&()*+\\\\-;<=>?@^_`{|}~"]
+  - operation: "From Bech32"
+    check_count: 6
+    checks:
+      - pattern: "^bc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,87}$"
+        flags: i
+        args: ["Auto-detect", "Hex"]
+      - pattern: "^tb1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,87}$"
+        flags: i
+        args: ["Auto-detect", "Hex"]
+      - pattern: "^age1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,87}$"
+        flags: i
+        args: ["Auto-detect", "HRP: Hex"]
+      - pattern: "^AGE-SECRET-KEY-1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{6,87}$"
+        args: ["Auto-detect", "HRP: Hex"]
+      - pattern: "^ltc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,87}$"
+        flags: i
+        args: ["Auto-detect", "Hex"]
+      - pattern: "^[a-z]{1,83}1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,}$"
+        flags: i
+        args: ["Auto-detect", "Hex"]
+  - operation: "From Binary"
+    check_count: 7
+    checks:
+      - pattern: "^(?:[01]{8})+$"
+        args: ["None"]
+      - pattern: "^(?:[01]{8})(?: [01]{8})*$"
+        args: ["Space"]
+      - pattern: "^(?:[01]{8})(?:,[01]{8})*$"
+        args: ["Comma"]
+      - pattern: "^(?:[01]{8})(?:;[01]{8})*$"
+        args: ["Semi-colon"]
+      - pattern: "^(?:[01]{8})(?::[01]{8})*$"
+        args: ["Colon"]
+      - pattern: "^(?:[01]{8})(?:\\n[01]{8})*$"
+        args: ["Line feed"]
+      - pattern: "^(?:[01]{8})(?:\\r\\n[01]{8})*$"
+        args: ["CRLF"]
+  - operation: "From Decimal"
+    check_count: 6
+    checks:
+      - pattern: "^(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5])(?: (?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5]))*$"
+        args: ["Space"]
+      - pattern: "^(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5])(?:,(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5]))*$"
+        args: ["Comma"]
+      - pattern: "^(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5])(?:;(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5]))*$"
+        args: ["Semi-colon"]
+      - pattern: "^(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5])(?::(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5]))*$"
+        args: ["Colon"]
+      - pattern: "^(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5])(?:\\n(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5]))*$"
+        args: ["Line feed"]
+      - pattern: "^(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5])(?:\\r\\n(?:\\d{1,2}|1\\d{2}|2[0-4]\\d|25[0-5]))*$"
+        args: ["CRLF"]
+  - operation: "From HTML Entity"
+    check_count: 1
+    checks:
+      - pattern: "&(?:#\\d{2,3}|#x[\\da-f]{2}|[a-z]{2,6});"
+        flags: i
+  - operation: "From Hex"
+    check_count: 10
+    checks:
+      - pattern: "^(?:[\\dA-F]{2})+$"
+        flags: i
+        args: ["None"]
+      - pattern: "^[\\dA-F]{2}(?: [\\dA-F]{2})*$"
+        flags: i
+        args: ["Space"]
+      - pattern: "^[\\dA-F]{2}(?:,[\\dA-F]{2})*$"
+        flags: i
+        args: ["Comma"]
+      - pattern: "^[\\dA-F]{2}(?:;[\\dA-F]{2})*$"
+        flags: i
+        args: ["Semi-colon"]
+      - pattern: "^[\\dA-F]{2}(?::[\\dA-F]{2})*$"
+        flags: i
+        args: ["Colon"]
+      - pattern: "^[\\dA-F]{2}(?:\\n[\\dA-F]{2})*$"
+        flags: i
+        args: ["Line feed"]
+      - pattern: "^[\\dA-F]{2}(?:\\r\\n[\\dA-F]{2})*$"
+        flags: i
+        args: ["CRLF"]
+      - pattern: "^(?:0x[\\dA-F]{2})+$"
+        flags: i
+        args: ["0x"]
+      - pattern: "^0x[\\dA-F]{2}(?:,0x[\\dA-F]{2})*$"
+        flags: i
+        args: ["0x with comma"]
+      - pattern: "^(?:\\\\x[\\dA-F]{2})+$"
+        flags: i
+        args: ["\\\\x"]
+  - operation: "From Hex Content"
+    check_count: 1
+    checks:
+      - pattern: "\\|([\\da-f]{2} ?)+\\|"
+        flags: i
+  - operation: "From Hexdump"
+    check_count: 1
+    checks:
+      - pattern: "^(?:(?:[\\dA-F]{4,16}h?:?)?[ \\t]*((?:[\\dA-F]{2} ){1,8}(?:[ \\t]|[\\dA-F]{2}-)(?:[\\dA-F]{2} ){1,8}|(?:[\\dA-F]{4} )*[\\dA-F]{4}|(?:[\\dA-F]{2} )*[\\dA-F]{2})[^\\n]*\\n?){2,}$"
+        flags: i
+  - operation: "From Modhex"
+    check_count: 7
+    checks:
+      - pattern: "^(?:[cbdefghijklnrtuv]{2})+$"
+        flags: i
+        args: ["None"]
+      - pattern: "^[cbdefghijklnrtuv]{2}(?: [cbdefghijklnrtuv]{2})*$"
+        flags: i
+        args: ["Space"]
+      - pattern: "^[cbdefghijklnrtuv]{2}(?:,[cbdefghijklnrtuv]{2})*$"
+        flags: i
+        args: ["Comma"]
+      - pattern: "^[cbdefghijklnrtuv]{2}(?:;[cbdefghijklnrtuv]{2})*$"
+        flags: i
+        args: ["Semi-colon"]
+      - pattern: "^[cbdefghijklnrtuv]{2}(?::[cbdefghijklnrtuv]{2})*$"
+        flags: i
+        args: ["Colon"]
+      - pattern: "^[cbdefghijklnrtuv]{2}(?:\\n[cbdefghijklnrtuv]{2})*$"
+        flags: i
+        args: ["Line feed"]
+      - pattern: "^[cbdefghijklnrtuv]{2}(?:\\r\\n[cbdefghijklnrtuv]{2})*$"
+        flags: i
+        args: ["CRLF"]
+  - operation: "From Morse Code"
+    check_count: 1
+    checks:
+      - pattern: "(?:^[-. \\n]{5,}$|^[_. \\n]{5,}$|^(?:dash|dot| |\\n){5,}$)"
+        flags: i
+        args: ["Space", "Line feed"]
+  - operation: "From Octal"
+    check_count: 6
+    checks:
+      - pattern: "^(?:[0-7]{1,2}|[123][0-7]{2})(?: (?:[0-7]{1,2}|[123][0-7]{2}))*$"
+        args: ["Space"]
+      - pattern: "^(?:[0-7]{1,2}|[123][0-7]{2})(?:,(?:[0-7]{1,2}|[123][0-7]{2}))*$"
+        args: ["Comma"]
+      - pattern: "^(?:[0-7]{1,2}|[123][0-7]{2})(?:;(?:[0-7]{1,2}|[123][0-7]{2}))*$"
+        args: ["Semi-colon"]
+      - pattern: "^(?:[0-7]{1,2}|[123][0-7]{2})(?::(?:[0-7]{1,2}|[123][0-7]{2}))*$"
+        args: ["Colon"]
+      - pattern: "^(?:[0-7]{1,2}|[123][0-7]{2})(?:\\n(?:[0-7]{1,2}|[123][0-7]{2}))*$"
+        args: ["Line feed"]
+      - pattern: "^(?:[0-7]{1,2}|[123][0-7]{2})(?:\\r\\n(?:[0-7]{1,2}|[123][0-7]{2}))*$"
+        args: ["CRLF"]
+  - operation: "From Quoted Printable"
+    check_count: 1
+    checks:
+      - pattern: "^[\\x21-\\x3d\\x3f-\\x7e \\t]{0,76}(?:=[\\da-f]{2}|=\\r?\\n)(?:[\\x21-\\x3d\\x3f-\\x7e \\t]|=[\\da-f]{2}|=\\r?\\n)*$"
+        flags: i
+  - operation: "From UNIX Timestamp"
+    check_count: 4
+    checks:
+      - pattern: "^1?\\d{9}$"
+        args: ["Seconds (s)"]
+      - pattern: "^1?\\d{12}$"
+        args: ["Milliseconds (ms)"]
+      - pattern: "^1?\\d{15}$"
+        args: ["Microseconds (μs)"]
+      - pattern: "^1?\\d{18}$"
+        args: ["Nanoseconds (ns)"]
+  - operation: Gunzip
+    check_count: 1
+    checks:
+      - pattern: ^\x1f\x8b\x08
+  - operation: "JWT Decode"
+    check_count: 1
+    checks:
+      - pattern: "^ey([A-Za-z0-9_-]+)\\.ey([A-Za-z0-9_-]+)\\.([A-Za-z0-9_-]+)$"
+  - operation: "Microsoft Script Decoder"
+    check_count: 1
+    checks:
+      - pattern: "#@~\\^.{6}==(.+).{6}==\\^#~@"
+        flags: i
+  - operation: "Parse SSH Host Key"
+    check_count: 1
+    checks:
+      - pattern: "^\\s*([A-F\\d]{2}[,;:]){15,}[A-F\\d]{2}\\s*$"
+        flags: i
+        args: ["Hex"]
+  - operation: "Parse UNIX file permissions"
+    check_count: 1
+    checks:
+      - pattern: "^\\s*d[rxw-]{9}\\s*$"
+  - operation: "Parse User Agent"
+    check_count: 1
+    checks:
+      - pattern: "^(User-Agent:|Mozilla\\/)[^\\n\\r]+\\s*$"
+        flags: i
+  - operation: "Raw Inflate"
+    check_count: 1
+    checks:
+      - pattern: ""
+        args: ["0", "0"]
+        entropyRange: [7.5, 8.0]
+  - operation: "Render Image"
+    check_count: 1
+    checks:
+      - pattern: "^(?:\\xff\\xd8\\xff|\\x89\\x50\\x4e\\x47|\\x47\\x49\\x46|.{8}\\x57\\x45\\x42\\x50|\\x42\\x4d)"
+        args: ["Raw"]
+  - operation: "Render PDF"
+    check_count: 1
+    checks:
+      - pattern: "^%PDF-"
+        args: ["Raw"]
+  - operation: "Strip HTML tags"
+    check_count: 1
+    checks:
+      - pattern: "(</html>|</div>|</body>)"
+        flags: i
+  - operation: "Strip HTTP headers"
+    check_count: 1
+    checks:
+      - pattern: "^HTTP(.|\\s)+?(\\r?\\n){2}"
+  - operation: "URL Decode"
+    check_count: 1
+    checks:
+      - pattern: ".*(?:%[\\da-f]{2}.*){4}"
+        flags: i
+  - operation: "Unescape Unicode Characters"
+    check_count: 3
+    checks:
+      - pattern: "\\\\u(?:[\\da-f]{4,6})"
+        flags: i
+        args: ["\\\\u"]
+      - pattern: "%u(?:[\\da-f]{4,6})"
+        flags: i
+        args: ["%u"]
+      - pattern: "U\\+(?:[\\da-f]{4,6})"
+        flags: i
+        args: ["U+"]
+  - operation: Unzip
+    check_count: 1
+    checks:
+      - pattern: "^\\x50\\x4b(?:\\x03|\\x05|\\x07)(?:\\x04|\\x06|\\x08)"
+        args: [""]
+  - operation: "Zlib Inflate"
+    check_count: 1
+    checks:
+      - pattern: "^\\x78(\\x01|\\x9c|\\xda|\\x5e)"
+        args: ["0", "0", "Adaptive"]
+
+# ---------- 元信息 ----------
+meta:
+  generated_by: build_crypto_hints.py
+  sources:
+    - 'CyberChef (Apache-2.0, GCHQ) src/core/lib/Magic.mjs + src/core/operations/*.mjs checks'
+    - 'binwalk v2.3.4 (MIT, ReFirmLabs) entropy.py + magic/ 签名库'
+    - 'RFC 4880 / RAR 5.0 格式 / 7z 格式 / PKWARE APPNOTE / ISO 32000 / LUKS / SQLCipher / MS-OFFCRYPTO 规范'
+  license_notes: '仅提取客观事实（阈值、字段映射、签名、算法表），未搬运任何实现代码；免费开源场景可用'
+  limitation:
+    - '裸数据加密算法不可判定（AES/ChaCha20 密文统计不可区分），层③不猜测裸数据算法'
+    - '熵阈值区分不了高压缩与加密，必须结合层②容器头'
+    - '工具建议可能随版本变化，社区维护'

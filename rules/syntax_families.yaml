@@ -1,0 +1,163 @@
+# =====================================================================
+# syntax_families.yaml —— 语法家族定义（v2, 全人类已知编程语法分组）
+# 2026-09-16  |  序列法医引擎
+#
+# 本文件只定义「家族」：语法形态一致的组 + 判定顺序。
+# 每个语言的词条档案（诞生/用途/危险性/专属信号）在 grammar_lexicon.yaml。
+# 报告阶段的两层配合：
+#   syntax_families -> 告诉用户「这份文件属于 X 语法家族」
+#   grammar_lexicon -> 告诉用户「该语法的知识库归属/诞生时间/常用于/危险评级」
+#
+# 判定顺序 = detect_order（小→大）。同一文件先按家族判定，
+# 家族内再按 grammar_lexicon 的专属信号命中具体语言。
+# =====================================================================
+
+version: 2
+
+families:
+  # ---------- 自动执行/宏（危险面最大） ----------
+  - id: macro_autoexec
+    name: "宏与自动执行脚本"
+    detect_order: 10
+    comment: ["rem ", "'", ";"]
+    note: "VBA/Excel4.0宏/BAT/HTA/WSF/VBScript/AutoHotkey 等, 双击即执行, 恶意载荷重灾区"
+
+  # ---------- Shell ----------
+  - id: shell
+    name: "Shell 脚本"
+    detect_order: 20
+    comment: ["#"]
+    note: "bash/zsh/fish/ksh/csh/tcsh/dash/sh"
+
+  # ---------- 解释型通用 ----------
+  - id: interpreted
+    name: "解释型通用语言"
+    detect_order: 30
+    comment: ["#", "//", "--", ";"]
+    note: "python/ruby/perl/php/lua/tcl/awk/sed 等, 无需编译即可运行"
+
+  # ---------- JVM ----------
+  - id: jvm
+    name: "JVM 系语言"
+    detect_order: 40
+    comment: ["//", "/*", ";"]
+    note: "java/kotlin/scala/groovy, 编译为字节码运行于 JVM"
+
+  # ---------- .NET ----------
+  - id: dotnet
+    name: ".NET 系语言"
+    detect_order: 50
+    comment: ["//", "/*", "'"]
+    note: "C#/F#/VB.NET"
+
+  # ---------- 编译型系统 ----------
+  - id: compiled
+    name: "编译型系统语言"
+    detect_order: 60
+    comment: ["//", "/*", "--", "#"]
+    note: "C/C++/Rust/Go/Zig/Nim/Ada/Pascal/Fortran/COBOL/Assembly"
+
+  # ---------- 函数式 ----------
+  - id: functional
+    name: "函数式语言"
+    detect_order: 70
+    comment: ["--", ";", ";;", "#"]
+    note: "Haskell/OCaml/Clojure/Scheme/Lisp/Erlang/Elixir"
+
+  # ---------- 逻辑式 ----------
+  - id: logic
+    name: "逻辑式语言"
+    detect_order: 80
+    comment: ["%"]
+    note: "Prolog/Logtalk/Mercury"
+
+  # ---------- 前端/Web 脚本 ----------
+  - id: web_script
+    name: "Web 前端脚本"
+    detect_order: 90
+    comment: ["//", "/*"]
+    note: "JavaScript/TypeScript/CoffeeScript/ActionScript"
+
+  # ---------- 标记语言 ----------
+  - id: markup
+    name: "标记语言"
+    detect_order: 100
+    comment: ["<!--", "<!--", "<!--"]
+    note: "HTML/XML/SVG/XAML/plist/MathML/DocBook"
+
+  # ---------- 数据交换 ----------
+  - id: data_exchange
+    name: "数据交换格式"
+    detect_order: 110
+    comment: ["#", "//", ";"]
+    note: "JSON/YAML/TOML/EDN/S-表达式/CSV/TSV/HOCON"
+
+  # ---------- 键值对配置 ----------
+  - id: config_kvp
+    name: "键值对配置"
+    detect_order: 120
+    comment: [";", "#", "!"]
+    note: "INI/Properties/env/Systemd/Desktop Entry/Git config/Nginx/Apache/hosts/fstab"
+
+  # ---------- 文档/排版 ----------
+  - id: document
+    name: "文档与排版"
+    detect_order: 130
+    comment: ["%", "#", "<!--", "\"", ";"]
+    note: "Markdown/reST/AsciiDoc/LaTeX/roff/man/POD/Org-mode"
+
+  # ---------- 数据库查询 ----------
+  - id: query_db
+    name: "数据库查询"
+    detect_order: 140
+    comment: ["--", "/*", "#"]
+    note: "SQL 各方言/GraphQL/XQuery/SPARQL/Cypher"
+
+  # ---------- 统计/科学计算 ----------
+  - id: scientific
+    name: "统计与科学计算"
+    detect_order: 150
+    comment: ["#", "%", "//"]
+    note: "R/SAS/Stata/SPSS/MATLAB/Octave/Wolfram/Julia"
+
+  # ---------- 游戏引擎 DSL ----------
+  - id: game_dsl
+    name: "游戏引擎脚本/数据"
+    detect_order: 160
+    comment: ["#", ";"]
+    note: "GDScript/Godot tscn-tres/Unity YAML/GameMaker/Blueprint(二进制)"
+
+  # ---------- 硬件/汇编/着色器 ----------
+  - id: hardware_asm
+    name: "汇编/硬件/着色器"
+    detect_order: 170
+    comment: [";", "#", "//", "--"]
+    note: "x86/ARM/RISC-V/WASM/LLVM IR/Verilog/VHDL/CUDA/GLSL/HLSL"
+
+  # ---------- AI/ML DSL 与模型文件 ----------
+  - id: ai_dsl
+    name: "AI/ML 专用格式"
+    detect_order: 180
+    comment: ["#", "//"]
+    note: "ONNX(proto)/PyTorch(Python)/HF config/Jupyter(JSON)/模型卡片"
+
+  # ---------- 商业遗留 ----------
+  - id: legacy_business
+    name: "商业遗留语言"
+    detect_order: 190
+    comment: ["*", "//", ";"]
+    note: "COBOL/RPG/PL-1/dBASE/FoxPro/MUMPS/PowerBuilder"
+
+  # ---------- 深奥语言 ----------
+  - id: esoteric
+    name: "深奥语言"
+    detect_order: 200
+    comment: []
+    note: "Brainfuck/Whitespace/Befunge/INTERCAL/LOLCODE, 极低频, 登记即可"
+
+  # ---------- 特殊文本 ----------
+  - id: special_text
+    name: "特殊文本"
+    detect_order: 300
+    comment: []
+    note: "日志/diff/补丁/十六进制转储/纯文本"

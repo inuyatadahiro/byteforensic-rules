@@ -1,0 +1,127 @@
+# =====================================================================
+# timestamp_rules.yaml —— 时间戳取证规则词典 v1
+# 序列法医引擎 | 2026-09-16
+#
+# 【SCHEMA】与 maldoc_signals.yaml 一致（冻结候选）：
+#   analyzer/family/gate/signals[id,name,scope,risk,where,note]
+#   risk 四档 + INFO（仅信息，不告警）
+#
+# 【I18 约束（设计手册硬性）】产出时间只能来自文件内部声明；
+#   不读文件系统 mtime 作为产出时间来源。mtime 仅作为「对照物」：
+#   当「内部声明时间 vs 文件系统 mtime 不一致」时输出一条发现。
+#
+# 【平台限制】Android SAF 仅暴露 lastModified()（= mtime），
+#   atime/ctime/btime 不可得；本词典不涉及 MACB 完整模型。
+#
+# 【通用层】family 省略 = 所有族（data/image/archive/exec/doc/text/
+#   audio/video）都跑；gate: "L0"（任何级别都执行）。
+# =====================================================================
+
+analyzer: timestamp_rules
+gate: "L0"
+
+signals:
+  # ======================= 异常规则 =======================
+  - id: ts_epoch_zero
+    name: "内部时间戳为基准值/零值"
+    scope: generic
+    risk: "MEDIUM"
+    where: "时间戳等于 0 / 1970-01-01 / 1980-01-01 / 1601-01-01 / 1904-01-01"
+    note: "这是什么：文件内部声明的时间戳落在各纪元基准（Unix 1970、FAT 1980、NTFS 1601、Mac/MP4 1904）。\n历史渊源：时间戳字段为 0 或基准值 = 从未被真实写入（工具默认值），常见于程序生成/伪造。\n为何在此：真实创建的文件几乎不会精确落在基准值；出现即机器生成痕迹。\n如何处理：报告字段原始值与所属纪元；结合其他机器生成特征（默认元数据）定级。"
+  - id: ts_future
+    name: "内部时间戳指向未来"
+    scope: generic
+    risk: "HIGH"
+    where: "时间戳 > 当前时间 + 阈值"
+    note: "这是什么：文件内部声明的时间晚于当前系统时间。\n历史渊源：恶意软件伪造时间戳掩盖真实行为（指向未来使\"看起来最近\"）；也可能时区/时钟错乱。\n为何在此：正常文件不会声明未来时间；出现即伪造/异常强信号。\n如何处理：报告声明时间与当前时间差；标注伪造倾向，结合来源上下文。"
+  - id: ts_internal_vs_fs
+    name: "内部声明时间与文件系统 mtime 不一致"
+    scope: generic
+    risk: "MEDIUM"
+    where: "文件内部时间戳 ≠ lastModified()（mtime）"
+    note: "这是什么：文件自己声明的时间与文件系统记录的修改时间对不上。\n历史渊源：数字法医最有价值的一类发现——内部时间戳反映\"内容生成时间\"，mtime 反映\"落盘时间\"；差距大说明文件被复制/下载/解压过，或内部时间被伪造。\n为何在此：正常文件两者接近（同一次写入）；显著偏差 = 传输/伪造痕迹。\n如何处理：报告两个时间与差值；结合来源上下文（下载文件/压缩包内/邮件附件）解释偏差。"
+  - id: ts_creation_modified_inverted
+    name: "创建时间晚于修改时间"
+    scope: generic
+    risk: "MEDIUM"
+    where: "同一文件内 created > modified"
+    note: "这是什么：文件内部同时声明创建与修改时间，但创建晚于修改——逻辑矛盾。\n历史渊源：正常编辑器写 created 不晚于 modified；倒置 = 时间字段被单独篡改或工具 bug。\n为何在此：篡改者常只改一个字段留下矛盾；倒置即构造痕迹。\n如何处理：报告两个字段与矛盾关系；提示时间戳被部分修改。"
+  - id: ts_same_cluster
+    name: "多文件时间戳同簇"
+    scope: generic
+    risk: "LOW"
+    where: "一批文件内部时间戳完全相同（秒级一致）"
+    note: "这是什么：多个文件的内部时间戳精确一致。\n历史渊源：打包/批量生成/镜像复制的特征——真实人工创建的文件时间戳必然分散。\n为何在此：同簇时间戳 = 批量处理痕迹（打包、克隆、一键生成）。\n如何处理：作为旁证输出；与来源上下文（压缩包、备份目录）结合。"
+  # ======================= 各格式时间戳解读 =======================
+  - id: ts_pe_timestamp
+    name: "PE TimeDateStamp"
+    scope: pe
+    risk: "INFO"
+    where: "PE 头 e_lfanew + 4"
+    note: "这是什么：PE 链接时间戳，Unix 秒数（1970 基准）。\n历史渊源：链接器写入的构建时间；非精确（部分工具设为固定值）。\n为何在此：作为溯源旁证与 provenance 编译器指纹联动（同工具链产物时间近似）。\n如何处理：换算本地时间输出；与 mtime 对照按 ts_internal_vs_fs 规则。"
+  - id: ts_pdf_dates
+    name: "PDF /CreationDate /ModDate"
+    scope: pdf
+    risk: "INFO"
+    where: "Info 字典日期字段（D:YYYYMMDDHHmmSS 格式）"
+    note: "这是什么：PDF Info 字典的创建/修改日期，格式 D:20260916120000。\n历史渊源：PDF 1.1 起定义；生成器写入，可被任意修改。\n为何在此：CreationDate 是 PDF 溯源的旁证；与 /Producer 组合可交叉验证。\n如何处理：解析 D: 格式输出；与 mtime 对照；异常/缺失按规则提示。"
+  - id: ts_zip_dos_time
+    name: "ZIP 条目时间"
+    scope: zip
+    risk: "INFO"
+    where: "中央目录条目 0x0A 处 DOS 时间字段"
+    note: "这是什么：ZIP 每条目记录 DOS 格式时间（1980 基准，本地时区）。\n历史渊源：ZIP 自 1989 年 PKZIP 起用 DOS 时间；打包工具写入条目最后修改时间。\n为何在此：条目时间是\"打包时\"痕迹；整包条目时间一致 = 一键打包特征。\n如何处理：转换 DOS 时间输出；与 mtime 对照按 ts_internal_vs_fs 规则。"
+  - id: ts_mp4_1904
+    name: "MP4/MOV 媒体时间"
+    scope: mp4
+    risk: "INFO"
+    where: "moov/mvhd creation_time（1904 基准，Mac 纪元）"
+    note: "这是什么：MP4/MOV 容器的 mvhd 创建/修改时间，以 1904-01-01 为基准。\n历史渊源：QuickTime（1991）沿用 Mac 纪元；转码工具常写入。\n为何在此：媒体时间是拍摄/转码痕迹；1904 基准换算错误是新手分析常见坑。\n如何处理：按 1904 基准换算输出；与 EXIF 拍摄时间对照（若可）。"
+  - id: ts_exif_datetime
+    name: "EXIF DateTime 字段"
+    scope: exif
+    risk: "INFO"
+    where: "IFD0 0x0132（DateTime）/ 0x9003（DateTimeOriginal）/ 0x9004（DateTimeDigitized）"
+    note: "这是什么：EXIF 存储拍摄/数字化时间（IFD 标签 0x0132/0x9003/0x9004）。\n历史渊源：1998 年 EXIF 2.1 定义；相机/手机写入，是照片取证的核心时间证据。\n为何在此：拍摄时间是照片溯源关键；三字段矛盾（如 Original 晚于 Digitized）是篡改信号。\n如何处理：解析 IFD 时间标签输出；依赖图像解码层（或纯 IFD 字节解析）；三字段交叉核对。"
+  - id: ts_png_time
+    name: "PNG tIME 块"
+    scope: png
+    risk: "INFO"
+    where: "tIME chunk（最后修改时间，UTC）"
+    note: "这是什么：PNG 的 tIME 块记录最后修改时间（UTC）。\n历史渊源：PNG 1.0（1996）定义；许多工具不写，写了即生成器痕迹。\n为何在此：tIME 存在与否是工具指纹旁证；时间与 mtime 偏差 = 复制痕迹。\n如何处理：解析输出；与 mtime 对照。"
+  - id: ts_tar_mtime
+    name: "tar 条目 mtime"
+    scope: tar
+    risk: "INFO"
+    where: "tar 头部 offset 0x4C（octal 时间）"
+    note: "这是什么：tar 头部存储条目最后修改时间（八进制 Unix 时间）。\n历史渊源：tar（1979）头部即含 mtime；打包时记录源文件时间。\n为何在此：条目时间是\"打包时刻\"证据；整包条目同簇 = 一键打包。\n如何处理：解析 octal 输出；与 mtime 对照。"
+  - id: ts_gzip_mtime
+    name: "gzip MTIME 字段"
+    scope: gzip
+    risk: "INFO"
+    where: "gzip 头部 offset 0x04（Unix 时间）"
+    note: "这是什么：gzip 头部记录源文件修改时间（Unix 时间）；0 表示未记录。\n历史渊源：gzip（1992，GNU）头部的标准字段；可被 -n 选项清零。\n为何在此：MTIME=0 常见于脚本/流水线产物（非交互生成）。\n如何处理：解析输出；0 值按 ts_epoch_zero 旁证处理。"
+  - id: ts_ooxml_core
+    name: "OOXML docProps/core.xml 时间"
+    scope: ooxml
+    risk: "INFO"
+    where: "docProps/core.xml 的 dcterms:created/modified"
+    note: "这是什么：现代 Office 文档属性记录创建/修改时间（UTC ISO8601）。\n历史渊源：Office 2007 起写入 core.xml；可被用户/工具修改。\n为何在此：created/modified 是文档溯源旁证；与 ZIP 条目时间（打包时间）对照可发现重打包。\n如何处理：解析 XML 时间输出；与 mtime 及 ZIP 条目时间交叉对照。"
+  - id: ts_ole_summary
+    name: "OLE 文档属性时间"
+    scope: ole
+    risk: "INFO"
+    where: "SummaryInformation 流的创建/修改属性（PID 0x0C/0x0D）"
+    note: "这是什么：OLE 复合文档的属性流记录创建/修改时间（FAT 时间戳，1601 基准）。\n历史渊源：1990s Office 二进制文档的属性机制；宏病毒/恶意宏常改写。\n为何在此：属性时间与流内部时间对照可发现宏注入痕迹（属性没变、宏是后加的）。\n如何处理：解析属性流时间输出；与宏存在性（maldoc 信号）对照。"
+  - id: ts_mp3_year
+    name: "MP3 ID3 年份字段"
+    scope: mp3
+    risk: "INFO"
+    where: "ID3v1 TYER / ID3v2 TDRC 帧"
+    note: "这是什么：MP3 标签中的年份字段（ID3v1 的 TYER、ID3v2 的 TDRC）。\n历史渊源：ID3v1（1996）起定义；音频文件的\"年代\"元数据。\n为何在此：年份是音频溯源旁证；与真实编码时间严重不符（如声称 1980 却含现代编码器标记）是重封装痕迹。\n如何处理：输出年份字段；与编码器指纹（若有）对照。"
+  - id: ts_webp_exif
+    name: "WebP EXIF 时间"
+    scope: webp
+    risk: "INFO"
+    where: "WebP 容器内嵌 EXIF chunk"
+    note: "这是什么：WebP 可内嵌 EXIF 数据（含拍摄时间）。\n历史渊源：WebP（2010，Google）支持 EXIF/ICC/XMP chunk；社交平台大量产出 WebP。\n为何在此：WebP 内嵌 EXIF = 二次封装痕迹（截图/转码常剥掉）；时间字段与 AI 生成指纹（见 ai_provenance）可交叉。\n如何处理：解析内嵌 EXIF 时间输出；与 AI 溯源信号对照。"

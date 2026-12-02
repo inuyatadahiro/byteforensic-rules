@@ -1,0 +1,212 @@
+schema_version: 1
+module: text_structure_signals
+meta:
+  purpose: 文本类格式「规则结构 + 自然语言」双路识别信号——结构签名先行秒杀，自然语言评分确认；与 syntax_sig 互补（syntax 管语法家族，本库管内容结构模板）
+  layer: main
+  design: line_patterns 行模式(正则) + block_required 必现结构 + natural_language 期望自然语言占比(high/medium/none)；双路都过=高置信，单路过=备选
+  note: 正则风格与 syntax_sig 一致（JSON 字符串，^...$）；引擎实现按行匹配 line_patterns，再对正文区跑自然语言评分
+signals:
+- id: srt
+  name: SubRip 字幕
+  ext:
+  - srt
+  line_patterns:
+  - ^\d+\s*$
+  - ^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}[,.]\d{3}\s*$
+  - ^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->
+  block_required:
+  - 序号行
+  - 时间轴行(含 -->)
+  natural_language: high
+  risk: LOW：字幕文本；注意个别恶意 SRT 曾被用于播放器漏洞（RCE 史例）
+  note: SubRip 字幕（.srt，法国 SubRip 2000 年发布）——最普及的纯文本字幕格式。他为什么会在这：手机/网盘里的视频字幕，或从视频目录分离的媒体伴生文件。能否再见他曾经的模样：任何文本编辑器/播放器直接可读。安全处理思路：普通文本；若来自未知下载，留意播放器解析漏洞史例，用主流播放器打开。
+- id: vtt
+  name: WebVTT 字幕
+  ext:
+  - vtt
+  line_patterns:
+  - ^WEBVTT\s*$
+  - ^WEBVTT(\s+.*)?$
+  - ^\d{2}:\d{2}[.,]\d{3}\s*-->\s*\d{2}:\d{2}[.,]\d{3}
+  - ^(\d{2}:)?\d{2}:\d{2}\.\d{3}\s*-->
+  block_required:
+  - WEBVTT 头行
+  - 时间轴行
+  natural_language: high
+  risk: LOW：网页字幕标准
+  note: WebVTT（W3C 标准，2011 起）——HTML5 视频字幕格式。他为什么会在这：从网页/在线课程下载的字幕、YouTube 隐藏字幕导出。能否再见他曾经的模样：浏览器直接可读。安全处理思路：普通文本，正常处理。
+- id: ass
+  name: ASS/SSA 高级字幕
+  ext:
+  - ass
+  - ssa
+  line_patterns:
+  - ^\[Script Info\]\s*$
+  - ^\[Events\]\s*$
+  - ^\[V4\+? Styles\]\s*$
+  - ^Format:\s+.*Dialogue.*$
+  - ^Dialogue:\s+\d,
+  block_required:
+  - '[Script Info] 段'
+  - '[Events] 段 + Dialogue 行'
+  natural_language: high
+  risk: 中：ASS 支持内嵌样式/事件脚本；历史上有播放器渲染漏洞，恶意 ASS 可致 RCE（须经解析器渲染才触发）
+  note: ASS/SSA 字幕（SubStation Alpha 1997 / Advanced SubStation Alpha 2000）——带样式与特效的高级字幕。他为什么会在这：动漫/影视精校字幕，常与视频同目录。能否再见他曾经的模样：文本编辑器可读，播放器渲染。安全处理思路：纯文本无害；但渲染类播放器有漏洞史，来源不明时用文本方式审阅而非直接播放渲染。
+- id: lrc
+  name: LRC 歌词
+  ext:
+  - lrc
+  line_patterns:
+  - ^\[\d{2}:\d{2}(\.\d{1,3})?\].*$
+  - ^\[ti:.*\]$
+  - ^\[ar:.*\]$
+  - ^\[offset:.*\]$
+  block_required:
+  - 时间标签行 [mm:ss.xx]
+  natural_language: high
+  risk: LOW：歌词文本；扩展名可被伪装（.lrc.exe 钓鱼史例），按魔数/内容判定为准
+  note: LRC 歌词（LyRiCs，1990s 中国与日本播放器生态普及）——时间标签+歌词文本。他为什么会在这：音乐目录伴生、音乐 App 缓存导出。能否再见他曾经的模样：播放器/文本编辑器直接可读。安全处理思路：注意扩展名伪装钓鱼（lrc.exe），内容本身无害。
+- id: mbox
+  name: mbox 邮箱
+  ext:
+  - mbox
+  line_patterns:
+  - ^From\s+\S+\s+(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s
+  - ^From\s+\S+\s+\w{3}\s+\w{3}\s+\d{1,2}
+  - ^Subject:\s+.*$
+  - ^Date:\s+.*$
+  - ^Message-ID:\s+.*$
+  block_required:
+  - From_ 分隔行
+  - 邮件头字段(Subject/Date/Message-ID)
+  natural_language: high
+  risk: 中高：整邮箱导出，含收发人/正文/附件元数据，隐私敏感
+  note: mbox 邮箱格式（BSD Unix 1980s）——多封邮件拼接的纯文本邮箱。他为什么会在这：邮件客户端导出/迁移、取证镜像、旧系统备份。能否再见他曾经的模样：Thunderbird/Evolution
+    可导入。安全处理思路：识别即提示「邮箱证据」，含大量 PII，高隐私敏感，勿外传。
+- id: po
+  name: Gettext PO 翻译
+  ext:
+  - po
+  line_patterns:
+  - ^msgid\s+".*"$
+  - ^msgstr\s+".*"$
+  - ^msgctxt\s+".*"$
+  - ^#.*\.\s*$
+  block_required:
+  - msgid/msgstr 成对行
+  natural_language: high
+  risk: LOW：软件翻译文件
+  note: Gettext PO（GNU gettext 1990s）——软件界面翻译的源格式，msgid 原文/msgstr 译文成对。他为什么会在这：开源软件本地化目录、App
+    语言包导出。能否再见他曾经的模样：文本编辑器可读。安全处理思路：普通文本。
+- id: ldif
+  name: LDIF 目录交换
+  ext:
+  - ldif
+  line_patterns:
+  - ^dn:\s+.*$
+  - ^cn:\s+.*$
+  - ^objectClass:\s+.*$
+  - ^mail:\s+.*$
+  - ^version:\s*1\s*$
+  block_required:
+  - 'dn: 记录行'
+  natural_language: low
+  risk: 中高：目录导出含人员/组织信息，隐私敏感
+  note: LDIF（LDAP Data Interchange Format，1993 RFC 2849）——目录服务数据交换文本。他为什么会在这：企业 AD/LDAP
+    导出、通讯录迁移。能否再见他曾经的模样：ldapsearch 等工具可读。安全处理思路：识别即提示「目录数据」，可能含员工 PII，注意脱敏。
+- id: clippings
+  name: Kindle 笔记
+  ext:
+  - clippings
+  line_patterns:
+  - ^.*\((Kindle|Kindle Paperwhite|Kindle Oasis|iPhone|Android)\)\s*$
+  - ^\s*-\s+Your (Highlight|Note|Bookmark|Clip)\s+
+  - ^\s*-\s+Added on\s+
+  - ^(==========|===========)\s*$
+  block_required:
+  - 书名行(含设备名)
+  - ========== 分隔符
+  natural_language: high
+  risk: LOW：个人阅读笔记
+  note: Kindle 笔记文件（My Clippings.txt，2007 起）——划线/笔记/书签的纯文本导出。他为什么会在这：Kindle 设备/App
+    导出，迁移阅读笔记。能否再见他曾经的模样：文本编辑器直接可读。安全处理思路：普通文本；含个人阅读痕迹，轻度隐私。
+- id: ini_kvp
+  name: INI/键值配置（结构信号）
+  ext:
+  - ini
+  - cfg
+  - conf
+  - url
+  - desktop
+  - properties
+  line_patterns:
+  - ^\s*\[[^\]]+\]\s*$
+  - ^\s*[A-Za-z0-9_.\-]+\s*=\s*\S.*$
+  - ^\s*[A-Za-z0-9_.\-]+\s*:\s*\S.*$
+  block_required:
+  - 键=值 或 键:值 行
+  natural_language: none
+  risk: LOW：配置；恶意条目可被宿主程序加载触发敏感行为
+  note: INI 类键值配置（Windows 3.x 1980s 至今）——section+键值对。他为什么会在这：软件/系统/游戏配置、快捷方式(url/desktop)、Java
+    properties。能否再见他曾经的模样：文本编辑器直接可读。安全处理思路：识别后留意 url/desktop 类快捷方式的指向目标是否异常（URL 重定向钓鱼）。
+- id: syslog
+  name: 系统日志（syslog）
+  ext:
+  - log
+  - syslog
+  line_patterns:
+  - ^\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\S+\s+.*$
+  - ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}
+  - ^<\d{1,3}>\w{3}\s+\d{1,2}
+  block_required:
+  - 时间戳行首
+  natural_language: medium
+  risk: 中：日志含系统行为轨迹/IP/用户，取证价值高
+  note: 系统日志（syslog RFC 3164/5424，1980s 起）——带时间戳的事件记录。他为什么会在这：路由器/服务器/App 导出、取证镜像。能否再见他曾经的模样：任何文本查看器。安全处理思路：识别即提示「行为轨迹证据」，可辅助时间线重构，勿篡改。
+- id: csv_tsv
+  name: CSV/TSV 表格
+  ext:
+  - csv
+  - tsv
+  line_patterns:
+  - ^[^\n\r]*,[^\n\r]*$
+  - ^[^\n\r]*\t[^\n\r]*$
+  block_required:
+  - 分隔符一致的多行数据
+  natural_language: medium
+  risk: LOW：数据表格；注意公式注入（=cmd 前缀）与宏伪装
+  note: CSV/TSV（逗号/制表符分隔，RFC 4180 2005；实际 1970s 起）——通用表格数据。他为什么会在这：数据导出、账单、通讯录、Fitbit
+    健康数据。能否再见他曾经的模样：表格软件直接打开。安全处理思路：注意 CSV 公式注入（以 = 开头的单元格可被 Excel 执行），来源不明先文本审阅。
+- id: mht_mime
+  name: MIME 封装 HTML（MHT）
+  ext:
+  - mht
+  - mhtml
+  line_patterns:
+  - ^MIME-Version:\s*1\.0\s*$
+  - ^Content-Type:\s*multipart/related
+  - ^Content-Location:\s*
+  - ^boundary="?[A-Za-z0-9_\-]+
+  block_required:
+  - MIME-Version 头
+  - multipart/related 声明
+  natural_language: medium
+  risk: 中：整页存档含脚本与资源，旧 IE 漏洞载体
+  note: MHT（MIME HTML，1999 IE5 起）——把网页连同资源打包的单文件。他为什么会在这：网页另存为存档、邮件附件。能否再见他曾经的模样：浏览器可打开。安全处理思路：存档内嵌
+    JS/ActiveX，旧解析器有漏洞史，来源不明先解包审阅。
+- id: gitconfig
+  name: Git 配置
+  ext:
+  - gitconfig
+  - git-credentials
+  line_patterns:
+  - ^\[user\]\s*$
+  - ^\[core\]\s*$
+  - ^\[remote \".*\"\]\s*$
+  - ^\s*url\s*=\s*https?://\S+$
+  block_required:
+  - '[section] 行'
+  natural_language: none
+  risk: 高敏：git-credentials 可含明文令牌；.gitconfig 可含代理/签名配置
+  note: Git 配置（Linus Torvalds 2005 随 Git 发布）——仓库/全局配置与凭据。他为什么会在这：开发者机器迁移、.git 目录残留、取证镜像。能否再见他曾经的模样：文本编辑器。安全处理思路：重点检查
+    git-credentials 文件——出现即提示「可能含明文令牌」，高敏证据。

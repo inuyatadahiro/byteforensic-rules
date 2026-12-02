@@ -1,0 +1,2593 @@
+formats:
+- id: 1000001
+  key: rare_pcapng
+  name: pcapng 下一代抓包
+  exts:
+  - pcapng
+  mime: ''
+  magic:
+  - 0A 0D 0D 0A
+  sources:
+  - name-derived
+  aux: true
+  category: 取证
+  note: Wireshark 团队 2008 年设计的抓包容器，替代经典 pcap，支持多接口与增量保存，如今是网络取证的标准格式。
+- id: 1000002
+  key: rare_bks
+  name: BouncyCastle 密钥库
+  exts:
+  - bks
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 取证
+  note: Java 生态的 BouncyCastle 密码库密钥库格式（.bks），存储私钥/证书链，常用于 Android 应用签名与 SSL 客户端证书；出现在
+    APK 资源或应用私有目录，分析可提取证书指纹与签名算法，移动应用安全取证。
+- id: 1000003
+  key: rare_ecr
+  name: eCryptfs 加密文件头
+  exts:
+  - ecr
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 取证
+  note: Linux 内核级堆栈式加密文件系统（eCryptfs）的文件头，2006 年进入主线内核；出现在加密主目录/加密分区中的单个文件开头；分析可判断文件曾被加密挂载，辅助定位加密容器与挂载参数。
+- id: 1000004
+  key: rare_hc
+  name: Veracrypt 卷
+  exts:
+  - hc
+  - tc
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 取证
+  note: VeraCrypt 磁盘加密卷（TrueCrypt 后继，2013 年分叉），支持隐藏卷/系统加密，无明确魔数、靠卷头结构识别；出现在移动硬盘/加密容器；分析可判断加密工具族，取证中提示需要
+    VeraCrypt 挂载并输入口令。
+- id: 1000005
+  key: rare_qcow2
+  name: QEMU qcow2 镜像
+  exts:
+  - qcow2
+  mime: ''
+  magic:
+  - 51 46 49 FB
+  sources:
+  - name-derived
+  aux: true
+  category: 磁盘
+  note: QEMU 虚拟机磁盘镜像格式，2006 年随 QEMU 0.8.0 引入，支持写时复制与压缩，如今是 KVM/云虚拟机的主流磁盘格式。
+- id: 1000006
+  key: rare_qcow
+  name: QEMU qcow 镜像 v1
+  exts:
+  - qcow
+  mime: ''
+  magic:
+  - 51 46 49 01
+  sources:
+  - name-derived
+  aux: true
+  category: 磁盘
+  note: QEMU 第一代磁盘镜像格式，2004 年前后出现，功能有限，已被 qcow2 取代，如今极少见到。
+- id: 1000007
+  key: rare_vhdx
+  name: Microsoft VHDX 镜像
+  exts:
+  - vhdx
+  mime: ''
+  magic:
+  - 76 68 64 78 66 69 6C 65
+  sources:
+  - name-derived
+  aux: true
+  category: 磁盘
+  note: 微软第二代虚拟硬盘格式（2012 年随 Hyper-V 引入），支持 64TB 与日志、元数据区，替代 VHD；出现在虚拟机磁盘/备份镜像；分析可确认虚拟化来源，可挂载提取内部文件系统。
+- id: 1000008
+  key: rare_vmx
+  name: VMware 配置
+  exts:
+  - vmx
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 磁盘
+  note: VMware Workstation/ESXi 虚拟机配置（.vmx），纯文本键值描述虚拟硬件；出现在虚拟机目录；分析可读出 CPU/内存/磁盘/快照配置，虚拟化取证中判断客户机环境。
+- id: 1000009
+  key: rare_squashfs
+  name: SquashFS 只读文件系统
+  exts:
+  - squashfs
+  - snap
+  mime: ''
+  magic:
+  - 68 73 71 73
+  sources:
+  - name-derived
+  aux: true
+  category: 磁盘
+  note: 2002 年起 Linux 只读文件系统，LiveCD/固件/AppImage 的标准根文件系统。
+- id: 1000010
+  key: rare_squashfs
+  name: SquashFS 压缩变体
+  exts:
+  - squashfs
+  mime: ''
+  magic:
+  - 73 71 73 68
+  sources:
+  - name-derived
+  aux: true
+  category: 磁盘
+  note: Linux 只读压缩文件系统 SquashFS（gzip/lzma/xz/zstd 变体，2002 年引入）；出现在 LiveCD/嵌入式固件/容器镜像层；分析可确认只读根文件系统来源，可解包提取固件内容，嵌入式取证关键。
+- id: 1000011
+  key: rare_cramfs
+  name: CramFS 压缩只读文件系统
+  exts:
+  - cramfs
+  mime: ''
+  magic:
+  - 45 52 5F 46 53
+  sources:
+  - name-derived
+  aux: true
+  category: 磁盘
+  note: 1998 年的 Linux 只读压缩文件系统，嵌入式早期方案，已被 SquashFS 取代。
+- id: 1000012
+  key: rare_jffs2
+  name: JFFS2 闪存文件系统
+  exts:
+  - jffs2
+  mime: ''
+  magic:
+  - 85 19
+  sources:
+  - name-derived
+  aux: true
+  category: 磁盘
+  note: 2001 年起的 Linux 闪存文件系统，路由器/嵌入式设备常见。
+- id: 1000013
+  key: rare_zst
+  name: Zstandard 压缩
+  exts:
+  - zst
+  - zstd
+  mime: ''
+  magic:
+  - 28 B5 2F FD
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: Facebook 2015 年开源的压缩算法（Yann Collet 开发），速度与压缩比平衡好，常用于现代软件包与备份。
+- id: 1000014
+  key: rare_lz4
+  name: LZ4 压缩
+  exts:
+  - lz4
+  mime: ''
+  magic:
+  - 04 22 4D 18
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: 2011 年由 Yann Collet 开发的高速压缩算法，解压速度极快，常用于日志、内存快照与实时数据流。
+- id: 1000015
+  key: rare_br
+  name: Brotli 压缩
+  exts:
+  - br
+  mime: ''
+  magic:
+  - 28 0F
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: Google 2015 年开源的压缩算法，默认用于 WOFF2 字体与 HTTPS 网页传输，对文本压缩率优于 gzip。
+- id: 1000016
+  key: rare_zpaq
+  name: ZPAQ 压缩
+  exts:
+  - zpaq
+  mime: ''
+  magic:
+  - 7F 7A 50 61 51
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: 2009 年推出的开源极压归档格式，压缩率极高但速度慢，主要用于极限压缩挑战。
+- id: 1000017
+  key: rare_uha
+  name: UHA 压缩
+  exts:
+  - uha
+  mime: ''
+  magic:
+  - 55 48 41 0A
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: UHA（Ultra High Archive）压缩格式，2001 年前后由日本开发者发布，主打极限压缩率、速度极慢；出现于老式压缩分享包；分析可确认压缩器族，解压需专用
+    UHARC 工具。
+- id: 1000018
+  key: rare_deb
+  name: Debian 软件包
+  exts:
+  - deb
+  mime: ''
+  magic:
+  - 21 3C 61 72 63 68 3E
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: Debian 1993 年起软件包格式（ar 内嵌），apt 生态的基础，Linux 服务器随处可见。
+- id: 1000019
+  key: rare_ipk
+  name: OpenWrt/IPK 包
+  exts:
+  - ipk
+  mime: ''
+  magic:
+  - 21 3C 61 72 63 68 3E
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: OpenWrt 路由器发行版的软件包（IPK，opkg 包管理器，继承自 Itsy Package 格式）；出现在路由器固件仓库/刷机包；分析可确认路由器系统与插件，解包可审计固件后门与依赖，物联网取证。
+- id: 1000020
+  key: rare_alz
+  name: ALZip 压缩
+  exts:
+  - alz
+  mime: ''
+  magic:
+  - 41 4C 5A 01
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 归档
+  note: 韩国 ESTsoft 公司 ALZip 的私有压缩格式（.alz，2003 年前后），在韩国流行；出现在韩语环境的压缩分享；分析可确认压缩器族，解压需专用工具。
+- id: 1000021
+  key: rare_sitx
+  name: StuffIt X 压缩
+  exts:
+  - sitx
+  mime: ''
+  magic:
+  - 53 74 75 66 66 49 74 21
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: StuffIt X（.sitx）是 Aladdin Systems 2002 年推出的 macOS 压缩格式，取代经典 .sit；出现在老 Mac
+    软件分发/档案；分析可确认 Mac 生态压缩来源，macOS 考古取证。
+- id: 1000022
+  key: rare_paq
+  name: PowerArchiver 压缩
+  exts:
+  - paq
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 归档
+  note: PowerArchiver 的私有格式（.paq，与 PAQ 压缩算法无关），2000 年代 Windows 压缩工具 PowerArchiver
+    曾支持；出现于老 Windows 分享包；分析可确认压缩器族，需专用工具解压。
+- id: 1000023
+  key: rare_glb
+  name: glTF 二进制
+  exts:
+  - glb
+  mime: ''
+  magic:
+  - 67 6C 54 46
+  sources:
+  - name-derived
+  aux: true
+  category: 3D
+  note: Khronos 2017 年发布的 3D 资产交换格式（glTF 的二进制封装），如今是 WebGL/游戏引擎的 3D 模型标准容器。
+- id: 1000024
+  key: rare_vox
+  name: MagicaVoxel 体素
+  exts:
+  - vox
+  mime: ''
+  magic:
+  - 56 4F 58 20
+  sources:
+  - name-derived
+  aux: true
+  category: 3D
+  note: 独立开发者 ephtracy 2015 年发布的体素编辑器专用格式，常用于像素风/体素风游戏资产，社区活跃。
+- id: 1000025
+  key: rare_wad
+  name: Doom WAD 地图包
+  exts:
+  - wad
+  mime: ''
+  magic:
+  - 49 57 41 44
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: id Software 1993 年《DOOM》的资源包格式（IWAD 主文件/PWAD 附加包），承载地图与素材，90 年代 PC 游戏标志性格式。
+- id: 1000026
+  key: rare_wad
+  name: Quake WAD2 地图
+  exts:
+  - wad
+  mime: ''
+  magic:
+  - 57 41 44 32
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: 《Quake》引擎的 WAD 变体，1996 年使用，与 Doom WAD 不同，仅存于 Quake 1 时代。
+- id: 1000027
+  key: rare_wad
+  name: Half-Life WAD3 地图
+  exts:
+  - wad
+  mime: ''
+  magic:
+  - 57 41 44 33
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: 《半条命》/GoldSrc 引擎的 WAD 变体，1998 年使用，纹理与地图资源混装。
+- id: 1000028
+  key: rare_unity3d
+  name: Unity 资产包
+  exts:
+  - unity3d
+  - unity
+  mime: ''
+  magic:
+  - 55 6E 69 74 79 46 53
+  sources:
+  - name-derived
+  aux: true
+  category: 3D
+  note: Unity 引擎的资产打包格式，2010 年代起随 Unity 手游/PC 游戏分发，内含场景、脚本与资源。
+- id: 1000029
+  key: rare_unity3d
+  name: Unity 资产包（Web 版）
+  exts:
+  - unity3d
+  mime: ''
+  magic:
+  - 55 6E 69 74 79 57 65 62
+  sources:
+  - name-derived
+  aux: true
+  category: 3D
+  note: Unity WebPlayer 时代（2005-2015）的网页版资产包，随 Unity WebGL 普及已基本停用。
+- id: 1000030
+  key: rare_mca
+  name: Minecraft 区块数据
+  exts:
+  - mca
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: Minecraft Java 版区域文件（.mca，2011 年 Anvil 格式引入），每文件 32×32 区块、NBT 存储方块数据；出现在游戏存档
+    region 目录；分析可还原玩家建筑/世界生成信息，游戏存档取证。
+- id: 1000031
+  key: rare_nds
+  name: Nintendo NDS ROM
+  exts:
+  - nds
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: 任天堂 DS 掌机游戏卡带镜像（.nds，2004-2013），含 ARM9/ARM7 双 CPU 代码与文件系统；出现在模拟器 ROM 目录；分析可识别游戏标题/厂商/区域码，游戏考古与卡带数据恢复。
+- id: 1000032
+  key: rare_gba
+  name: Game Boy Advance ROM
+  exts:
+  - gba
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: 任天堂 GBA 掌机游戏卡带镜像（.gba，2001-2008），头部含 32 字节游戏标题与校验；出现在模拟器 ROM 目录；分析可识别标题/厂商/区域，怀旧游戏考古。
+- id: 1000033
+  key: rare_psv
+  name: PlayStation 存档
+  exts:
+  - psv
+  - ps3
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: 索尼 PlayStation 系列存档（.psv 为 PS Vita / .ps3 为 PS3 记忆卡），记录游戏进度；出现在记忆卡/主机导出目录；分析可识别关联游戏，游戏存档取证与恢复。
+- id: 1000034
+  key: rare_xbe
+  name: Xbox 游戏存档
+  exts:
+  - xbe
+  mime: ''
+  magic:
+  - 58 42 45 48
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 游戏
+  note: 初代 Xbox 可执行/存档镜像（.xbe，Xbox Executable），PE 变体含 XBE 头；出现在 Xbox 游戏盘/主机分区；分析可确认
+    Xbox 平台代码，主机游戏考古。
+- id: 1000035
+  key: rare_bsp
+  name: Source 引擎 BSP 地图
+  exts:
+  - bsp
+  mime: ''
+  magic:
+  - 56 42 53 50
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: Valve Source 引擎的编译后地图格式，2004 年《半条命 2》起使用，VHL 工具链产物。
+- id: 1000036
+  key: rare_bsp
+  name: Quake 引擎 BSP
+  exts:
+  - bsp
+  mime: ''
+  magic:
+  - 49 42 53 50
+  sources:
+  - name-derived
+  aux: true
+  category: 游戏
+  note: id Software 1996 年《Quake》的地图格式，开创 BSP 树可见性算法，其后众多引擎沿用。
+- id: 1000037
+  key: rare_mdl
+  name: MDL 模型（Source）
+  exts:
+  - mdl
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 3D
+  note: Valve Source 引擎模型文件（.mdl，2004 年随《半条命2》发布），含骨骼/网格/动画引用；出现在 Source 游戏 mod 目录；分析可识别游戏与
+    mod，游戏资源考古。
+- id: 1000038
+  key: rare_wrl
+  name: VRML 虚拟现实模型
+  exts:
+  - wrl
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 3D
+  note: VRML（Virtual Reality Modeling Language，1994 年发布）三维场景文本格式（.wrl），早期 Web 3D 标准；出现在
+    90 年代 Web 页面资源；分析可确认早期虚拟现实内容，数字考古。
+- id: 1000039
+  key: rare_gbr
+  name: Gerber PCB 光绘
+  exts:
+  - gbr
+  - gerber
+  mime: ''
+  magic:
+  - 25 46 53
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: CAD
+  note: PCB 制造标准光绘格式（RS-274X，1980s 由 Gerber Systems 制定），描述电路板铜层/阻焊/丝印；出现在 PCB 设计导出目录；分析可确认电路板制造文件，硬件设计取证。
+- id: 1000040
+  key: rare_kicad_pcb
+  name: KiCad 电路板
+  exts:
+  - kicad_pcb
+  - kicad_sch
+  mime: ''
+  magic:
+  - 28 6B 69 63 61 64 5F 70 63 62 20
+  - 28 6B 69 63 61 64 5F 73 63 68 20
+  - 45 45 53 63 68 65 6D 61 20
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: CAD
+  note: 开源 EDA KiCad 的电路板/原理图格式（.kicad_pcb/.kicad_sch，2013 年后 S-expr 文本）；出现在 KiCad
+    工程目录；分析可读电路设计，硬件开源考古。
+- id: 1000041
+  key: rare_pcbdoc
+  name: Altium 工程
+  exts:
+  - pcbdoc
+  - schdoc
+  mime: ''
+  magic:
+  - D0 CF 11 E0 A1 B1 1A E1
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: CAD
+  note: Altium Designer 的工程文件（.pcbdoc/.schdoc，2000s 后 OLE 复合文档）；出现在商业 PCB 设计目录；分析可确认设计工具链，硬件设计取证。
+  requires: OLE2 复合文档，内部流含 Altium Designer 特征
+- id: 1000042
+  key: rare_3dm
+  name: Rhino 3D 模型
+  exts:
+  - 3dm
+  mime: ''
+  magic:
+  - 33 44 20 47 65 6F 6D 65 74 72 79 20 46 69 6C 65 20 46 6F 72 6D 61 74
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: CAD
+  note: Rhino（McNeel，1998 年发布）NURBS 三维建模格式（.3dm）；出现在工业设计/珠宝/建筑目录；分析可确认建模工具，三维设计考古。
+- id: 1000043
+  key: rare_sldprt
+  name: SolidWorks 零件
+  exts:
+  - sldprt
+  - sldasm
+  mime: ''
+  magic:
+  - D0 CF 11 E0 A1 B1 1A E1
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: CAD
+  note: 达索 SolidWorks 零件/装配体（.sldprt/.sldasm，1995 年发布），OLE 复合文档；出现在机械设计目录；分析可确认 CAD
+    工具链，工程设计取证。
+  requires: OLE2 复合文档，内部流含 CompObj/Model 特征
+- id: 1000044
+  key: rare_catpart
+  name: CATIA 工程
+  exts:
+  - catpart
+  - catproduct
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: CAD
+  note: 达索 CATIA 工程文件（.catpart/.catproduct，1981 年发布），航空航天/汽车主流 CAD；出现在高端制造业目录；分析可确认设计工具来源。
+- id: 1000045
+  key: rare_shp
+  name: ESRI Shapefile
+  exts:
+  - shp
+  - shx
+  mime: ''
+  magic:
+  - 00 00 27 0A
+  sources:
+  - name-derived
+  aux: true
+  category: GIS
+  note: ESRI 1998 年公开的矢量地理数据格式，由 .shp/.shx/.dbf 三件套组成，至今仍是 GIS 交换的主流。
+- id: 1000046
+  key: rare_ecw
+  name: ECW 压缩影像
+  exts:
+  - ecw
+  mime: ''
+  magic:
+  - 45 43 57 00
+  sources:
+  - name-derived
+  aux: true
+  category: GIS
+  note: ER Mapper 1990s 开发的遥感影像压缩格式，压缩比极高，常用于测绘与卫星影像分发。
+- id: 1000047
+  key: rare_sid
+  name: MrSID 影像
+  exts:
+  - sid
+  mime: ''
+  magic:
+  - 6D 73 69 64
+  sources:
+  - name-derived
+  aux: true
+  category: GIS
+  note: LizardTech 1998 年开发的遥感影像金字塔压缩格式，用于海量航拍图分发。
+- id: 1000048
+  key: rare_las
+  name: LAS 激光点云
+  exts:
+  - las
+  - laz
+  mime: ''
+  magic:
+  - 4C 41 53 46
+  sources:
+  - name-derived
+  aux: true
+  category: GIS
+  note: ASPRS 2003 年制定的机载激光雷达点云标准格式，.laz 为压缩变体，如今是测绘与自动驾驶数据基础。
+- id: 1000049
+  key: rare_nii
+  name: NIfTI 医学影像
+  exts:
+  - nii
+  mime: ''
+  magic:
+  - 6E 2B 31 00
+  sources:
+  - name-derived
+  aux: true
+  category: 科学
+  note: NIH/NIfTI 组织 2003 年发布的神经影像格式，取代 Analyze 7.5，是 fMRI/MRI 研究的事实标准。
+- id: 1000050
+  key: rare_mgz
+  name: MGH/MGZ 脑影像
+  exts:
+  - mgz
+  mime: ''
+  magic:
+  - 1F 8B 08
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 科学
+  note: 哈佛 FreeSurfer 神经影像格式（.mgz，压缩 .mgh），存储 MRI 脑部体素；出现在神经科学研究目录；分析可确认脑影像分析流程，医学数据溯源。
+  requires: gzip 解压后为 284 字节大端 MGH 头（FreeSurfer）
+- id: 1000051
+  key: rare_mnc
+  name: MINC 神经影像
+  exts:
+  - mnc
+  mime: ''
+  magic:
+  - 43 44 46 01
+  - 43 44 46 02
+  - 89 48 44 46 0D 0A 1A 0A
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 科学
+  note: 加拿大麦吉尔大学 MINC（Medical Imaging NetCDF）神经影像格式（.mnc，1992 年发布），NetCDF 容器；出现在脑成像研究目录；分析可确认医学影像来源与坐标系。
+- id: 1000052
+  key: rare_bufr
+  name: BUFR 气象编码
+  exts:
+  - bufr
+  mime: ''
+  magic:
+  - 42 55 46 52
+  sources:
+  - name-derived
+  aux: true
+  category: 科学
+  note: WMO 1988 年制定的气象观测二进制编码，用于全球观测数据交换。
+- id: 1000053
+  key: rare_por
+  name: SPSS 便携格式
+  exts:
+  - por
+  mime: ''
+  magic:
+  - C1 E2 C3 C9
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 科学
+  note: IBM SPSS 便携格式（.por，1980s 起），跨平台交换 SPSS 数据集；出现在统计研究目录；分析可确认统计软件工具链，研究数据溯源。
+- id: 1000054
+  key: rare_sas7bdat
+  name: SAS 数据集
+  exts:
+  - sas7bdat
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 科学
+  note: SAS 数据集（.sas7bdat，SAS 7 代二进制，1990s），存储表格数据与变量元数据；出现在商业分析/医药统计目录；分析可确认 SAS
+    工具链，可解析变量与记录数。
+- id: 1000055
+  key: rare_parquet
+  name: Parquet 列式数据
+  exts:
+  - parquet
+  mime: ''
+  magic:
+  - 50 41 52 31
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: Apache Parquet，2013 年 Twitter/Cloudera 提出的列式存储格式，大数据分析（Spark/Hive）主流。
+- id: 1000056
+  key: rare_avro
+  name: Avro 数据
+  exts:
+  - avro
+  mime: ''
+  magic:
+  - 4F 62 6A 01
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: Apache Avro，2009 年随 Hadoop 生态推出的序列化框架，含 schema，Kafka 消息常用。
+- id: 1000057
+  key: rare_arrow
+  name: Arrow 数据
+  exts:
+  - arrow
+  mime: ''
+  magic:
+  - 41 52 52 4F 57 31
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: Apache Arrow，2016 年推出的内存列式数据格式，跨语言数据交换标准。
+- id: 1000058
+  key: rare_feather
+  name: Feather 数据
+  exts:
+  - feather
+  mime: ''
+  magic:
+  - 46 45 41 54 48 45 52
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: R/Python 社区 2016 年推出的轻量列式数据格式，由 Arrow 演进而来。
+- id: 1000059
+  key: rare_fa
+  name: FASTA 序列
+  exts:
+  - fa
+  - fasta
+  - fna
+  - fas
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 生物
+  note: 生物信息学标准核酸/蛋白序列文本格式（FASTA，1985 年由 Pearson 提出），> 号开头描述行；出现在基因组/蛋白组目录；分析可确认序列来源，生物数据取证。
+- id: 1000060
+  key: rare_fastq
+  name: FASTQ 测序
+  exts:
+  - fastq
+  - fq
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 生物
+  note: 高通量测序标准格式（FASTQ，2000s），每条记录含序列+质量分；出现在测序下机数据；分析可确认测序平台与数据规模，基因组数据溯源。
+- id: 1000061
+  key: rare_bam
+  name: BAM 比对数据
+  exts:
+  - bam
+  mime: ''
+  magic:
+  - 42 41 4D 5C 31
+  sources:
+  - name-derived
+  aux: true
+  category: 生物
+  note: SAMtools 2009 年发布的二进制比对格式（BAM\1 魔数），高通量测序数据的标准存储。
+- id: 1000062
+  key: rare_cram
+  name: CRAM 压缩比对
+  exts:
+  - cram
+  mime: ''
+  magic:
+  - 43 52 41 4D
+  sources:
+  - name-derived
+  aux: true
+  category: 生物
+  note: 2013 年起 EBI/Sanger 推出的比对数据压缩格式，比 BAM 更省空间，千人基因组计划使用。
+- id: 1000063
+  key: rare_bed
+  name: BED 基因组区间
+  exts:
+  - bed
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 生物
+  note: 基因组浏览器标准区间格式（BED，UCSC 定义），制表符分隔染色体区间；出现在生物信息分析中间产物；分析可确认分析流程，基因组研究溯源。
+- id: 1000064
+  key: rare_pileup
+  name: Pileup 格式
+  exts:
+  - pileup
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 生物
+  note: 序列比对堆叠格式（pileup，samtools 时代），逐位点显示比对覆盖；出现在变异检测流程中间产物；分析可确认 NGS 分析管线。
+- id: 1000065
+  key: rare_mgf
+  name: MGF 质谱峰列表
+  exts:
+  - mgf
+  mime: ''
+  magic:
+  - 42 45 47 49 4E 20 49 4F 4E 53
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 生物
+  note: 质谱峰列表标准格式（MGF，Mascot Generic Format，1990s），存储肽段质谱峰；出现在蛋白质组学目录；分析可确认质谱仪器与搜库流程。
+- id: 1000066
+  key: rare_tak
+  name: TAK 无损音频
+  exts:
+  - tak
+  mime: ''
+  magic:
+  - 74 41 4B 00
+  sources:
+  - name-derived
+  aux: true
+  category: 音频
+  note: 2007 年发布的音频无损压缩格式，压缩率与速度兼顾，小众但被发烧友认可。
+- id: 1000067
+  key: rare_tta
+  name: TTA 真音频
+  exts:
+  - tta
+  mime: ''
+  magic:
+  - 54 54 41 31
+  sources:
+  - name-derived
+  aux: true
+  category: 音频
+  note: 2000 年前后的开源无损音频格式，现已基本被 FLAC 取代。
+- id: 1000068
+  key: rare_ac3
+  name: AC-3 杜比数字
+  exts:
+  - ac3
+  mime: ''
+  magic:
+  - 0B 77
+  sources:
+  - name-derived
+  aux: true
+  category: 音频
+  note: 杜比实验室 1991 年制定的多声道音频编码，DVD/数字电视的标配音轨。
+- id: 1000069
+  key: rare_dts
+  name: DTS 音频
+  exts:
+  - dts
+  mime: ''
+  magic:
+  - 7F FE 80 01
+  sources:
+  - name-derived
+  aux: true
+  category: 音频
+  note: DTS 1993 年推出的影院多声道编码，蓝光/家庭影院常见。
+- id: 1000070
+  key: rare_cpr
+  name: Cubase 工程
+  exts:
+  - cpr
+  mime: ''
+  magic:
+  - EC CE 00 01
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 音频
+  note: Steinberg Cubase 音乐制作工程（.cpr，1989 年发布，VST 之父）；出现在音频工作站目录；分析可确认音乐制作工具链，音频取证。
+- id: 1000071
+  key: rare_reason
+  name: Reason 工程
+  exts:
+  - reason
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 音频
+  note: Propellerhead Reason 音乐制作工程（.reason，2000 年发布），模块化合成器工作站；出现在音乐制作目录；分析可确认制作工具链。
+- id: 1000072
+  key: rare_crate
+  name: Serato DJ 曲库
+  exts:
+  - crate
+  mime: ''
+  magic:
+  - 53 51 4C 69 74 65 20 66 6F 72 6D 61 74 20 33 00
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 音频
+  note: Serato DJ 的曲库/收藏格式（.crate），记录 DJ 曲目元数据与 CUE 点；出现在 DJ 软件目录；分析可还原 DJ 播放清单，数字音乐取证。
+  requires: SQLite 数据库，表结构含 Serato 特征
+- id: 1000073
+  key: rare_nki
+  name: Native Instruments 采样
+  exts:
+  - nki
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 音频
+  note: Native Instruments Kontakt 乐器采样格式（.nki，2002 年发布）；出现在音乐制作采样库；分析可确认采样器工具链。
+- id: 1000074
+  key: rare_xrns
+  name: Renoise 工程
+  exts:
+  - xrns
+  mime: ''
+  magic:
+  - 50 4B 03 04
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 音频
+  note: Renoise 跟踪器音乐工程（.xrns，2002 年发布，延续 tracker 传统）；出现在音乐制作目录；分析可确认跟踪器工具链，芯片音乐文化。
+  requires: ZIP 容器，内含 Renoise 工程数据文件
+- id: 1000075
+  key: rare_tracktion
+  name: Tracktion 工程
+  exts:
+  - tracktion
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 音频
+  note: Tracktion Waveform 音频工程（.tracktion），2003 年发布的 DAW；出现在音乐制作目录；分析可确认 DAW 工具链。
+- id: 1000076
+  key: rare_dvr-ms
+  name: DVR-MS 录播
+  exts:
+  - dvr-ms
+  mime: ''
+  magic:
+  - 52 45 43 01
+  sources:
+  - name-derived
+  aux: true
+  category: 视频
+  note: 微软 2002 年起 Media Center 的电视录播格式，Win7 后停止推广。
+- id: 1000077
+  key: rare_gxf
+  name: GXF 素材交换
+  exts:
+  - gxf
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 视频
+  note: 松下 P2 摄像机交换格式（GXF，General eXchange Format，1990s 广电标准），封装视频/音频/元数据；出现在广电制作目录；分析可确认广电素材来源。
+- id: 1000078
+  key: rare_lxf
+  name: LXF 素材交换
+  exts:
+  - lxf
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 视频
+  note: Avid/Leitch 交换格式（LXF，1990s 广电），媒体与元数据容器；出现在广电制作目录；分析可确认广电工具链。
+- id: 1000079
+  key: rare_nut
+  name: NUT 开放容器
+  exts:
+  - nut
+  mime: ''
+  magic:
+  - 6E 75 74 2F 6D 75 6C 74 69 6D 65 64 69 61 20 63 6F 6E 74 61 69 6E 65 72 00
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 视频
+  note: NUT 多媒体容器（2003 年 FFmpeg 社区草案），低延迟开源封装；出现在实验性媒体文件；分析可确认开源编码工具链。
+- id: 1000080
+  key: rare_srt
+  name: SubRip 字幕
+  exts:
+  - srt
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 视频
+  note: SubRip 字幕标准（.srt，1990s），时间码+文本；出现在影视目录；分析可提取字幕内容，媒体取证中可定位语言与时间轴。
+- id: 1000081
+  key: rare_vtt
+  name: WebVTT 字幕
+  exts:
+  - vtt
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 视频
+  note: W3C 标准 Web 字幕格式（.vtt，2010s，HTML5 视频），支持样式/章节；出现在网页视频目录；分析可确认 Web 媒体来源。
+- id: 1000082
+  key: rare_ass
+  name: ASS/SSA 字幕
+  exts:
+  - ass
+  - ssa
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 视频
+  note: 高级字幕格式（ASS/SSA，2000s 字幕组时代），支持样式/特效/卡拉OK；出现在动漫影视目录；分析可提取字幕与特效指令。
+- id: 1000083
+  key: rare_f4v
+  name: F4V 视频
+  exts:
+  - f4v
+  - f4p
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 视频
+  note: Adobe Flash 视频格式（F4V，2007 年随 Flash Player 9 引入，ISO-BMFF 容器）；出现在老 Flash 网站视频；分析可确认
+    Flash 时代媒体来源，Web 考古。
+- id: 1000084
+  key: rare_jxl
+  name: JPEG XL
+  exts:
+  - jxl
+  mime: ''
+  magic:
+  - FF 0A
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: JPEG 委员会 2021 年发布的下一代图像格式（ISO/IEC 18181），支持无损 HDR，推广期。
+- id: 1000085
+  key: rare_dds
+  name: DirectDraw 表面
+  exts:
+  - dds
+  mime: ''
+  magic:
+  - 44 44 53 20
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: 微软 DirectX 7 时代（1999）的纹理格式，游戏开发与 mod 圈常见，Unity/UE 仍支持导入。
+- id: 1000086
+  key: rare_emf
+  name: EMF 增强图元
+  exts:
+  - emf
+  mime: ''
+  magic:
+  - 01 00 00 00
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: Windows 增强图元文件（EMF，1990s），矢量+光栅混合绘制指令；出现在 Office 文档嵌入图/打印缓存；分析可还原绘制指令，文档取证。
+- id: 1000087
+  key: rare_fig
+  name: XFig 矢量图
+  exts:
+  - fig
+  mime: ''
+  magic:
+  - 23 46 49 47
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: XFig 绘图工具（1985 起）的矢量格式，Linux 学术圈论文插图常用。
+- id: 1000088
+  key: rare_dm3
+  name: Gatan DM3 显微图像
+  exts:
+  - dm3
+  - dm4
+  mime: ''
+  magic:
+  - 44 4D 33 00
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: Gatan 透射电镜软件的图像格式，材料科学电镜数据常见。
+- id: 1000089
+  key: rare_xbm
+  name: XBM 位图
+  exts:
+  - xbm
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: X Window 位图（XBM，1980s），C 语言数组形式文本位图；出现在 X11 图标；分析可确认 Unix 图形遗产，数字考古。
+- id: 1000090
+  key: rare_xpm
+  name: XPM 像素图
+  exts:
+  - xpm
+  mime: ''
+  magic:
+  - 2F 2A 20 58 50 4D 20 2A 2F
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 图像
+  note: X PixMap（XPM，1989 年），彩色 X 位图，C 数组文本；出现在 X11 界面资源；分析可确认 Unix 图形工具链。
+- id: 1000091
+  key: rare_pam
+  name: PAM 便携任意图
+  exts:
+  - pam
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: Netpbm 家族 PAM（Portable Arbitrary Map，2000s），任意通道数光栅；出现在图像处理中间产物；分析可确认图像处理管线。
+- id: 1000092
+  key: rare_raf
+  name: Fujifilm RAW
+  exts:
+  - raf
+  mime: ''
+  magic:
+  - 46 55 4A 49 46 49 4C 4D
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: 富士相机 RAW 格式（FUJIFILM 魔数），数码摄影后期素材。
+- id: 1000093
+  key: rare_srw
+  name: Samsung RAW
+  exts:
+  - srw
+  mime: ''
+  magic:
+  - 49 49 2A 00
+  - 4D 4D 00 2A
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 图像
+  note: 三星相机 RAW（.srw，SRW 为三星私有 TIFF 变体）；出现在三星相机存储卡；分析可确认拍摄设备，照片取证。
+  requires: TIFF 容器，EXIF Make=SAMSUNG
+- id: 1000094
+  key: rare_cr3
+  name: Canon CR3 RAW
+  exts:
+  - cr3
+  mime: ''
+  magic:
+  - 43 52 03 00
+  sources:
+  - name-derived
+  aux: true
+  category: 图像
+  note: 佳能 2018 年起的新 RAW 格式（CR\x03），基于 ISO-BMFF，取代 CR2。
+- id: 1000095
+  key: rare_pict
+  name: PICT 苹果图像
+  exts:
+  - pict
+  - pct
+  mime: ''
+  magic:
+  - 00 11 02
+  - 11 01
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 图像
+  note: 苹果 QuickDraw PICT（.pict/.pct，1984 年随 Macintosh 发布），矢量+位图；出现在老 Mac 文档；分析可确认
+    Mac 图形遗产。
+- id: 1000096
+  key: rare_tga
+  name: TGA 图形
+  exts:
+  - tga
+  - targa
+  mime: ''
+  magic:
+  - 00 00 02
+  - 00 00 0A
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 图像
+  note: Truevision TGA（.tga/.targa，1984 年，首个支持真彩的 PC 图像格式）；出现在游戏贴图/老图像软件；分析可确认图像工具链，游戏贴图考古。
+- id: 1000097
+  key: rare_pfb
+  name: PostScript Type1（二进制）
+  exts:
+  - pfb
+  mime: ''
+  magic:
+  - 80 01
+  sources:
+  - name-derived
+  aux: true
+  category: 字体
+  note: Adobe 1985 年的 PostScript 字体格式（PFB），桌面出版时代标准，已被 OpenType 取代。
+- id: 1000098
+  key: rare_pfa
+  name: PostScript Type1（ASCII）
+  exts:
+  - pfa
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 字体
+  note: PostScript Type 1 字体的 ASCII 版本（.pfa，1985 年 Adobe），可读文本轮廓；出现在老桌面出版目录；分析可确认字体来源，数字排版考古。
+- id: 1000099
+  key: rare_dfont
+  name: Mac 字体
+  exts:
+  - dfont
+  mime: ''
+  magic:
+  - 00 01 00 00
+  - 74 72 75 65
+  - 4F 54 54 4F
+  - 74 79 70 31
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 字体
+  note: macOS 数据叉字体（.dfont，Mac OS X 初期），单文件含多字体；出现在老 Mac 系统目录；分析可确认字体工具链。
+- id: 1000100
+  key: rare_bdf
+  name: BDF 位图字体
+  exts:
+  - bdf
+  mime: ''
+  magic:
+  - 53 54 41 52 54 46 4F 4E 54
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 字体
+  note: Adobe BDF 位图字体（Bitmap Distribution Format，1988 年），X Window 标准；出现在 X11 字体目录；分析可确认
+    Unix 字体遗产。
+- id: 1000101
+  key: rare_azw3
+  name: AZW3/KF8 电子书
+  exts:
+  - azw3
+  mime: ''
+  magic:
+  - 42 4F 4F 4B 4D 4F 42 49
+  sources:
+  - name-derived
+  aux: true
+  category: 电子书
+  note: Amazon 2011 年起 Kindle 的 KF8 格式，MOBI 的 HTML5 升级版。
+- id: 1000102
+  key: rare_lrf
+  name: Sony LRF 电子书
+  exts:
+  - lrf
+  mime: ''
+  magic:
+  - 4C 52 46 00
+  sources:
+  - name-derived
+  aux: true
+  category: 电子书
+  note: 索尼 2004-2010 年 BBeB 电子书格式，随 Reader 停产而消失。
+- id: 1000103
+  key: rare_kobo
+  name: Kobo 电子书
+  exts:
+  - kobo
+  mime: ''
+  magic:
+  - 50 4B 03 04
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 电子书
+  note: Rakuten Kobo 电子书格式（.kobo，含元数据与加密标识）；出现在 Kobo 阅读器目录；分析可确认电子书来源与 DRM 状态。
+  requires: ZIP 容器，含 content.opf / mimetype（EPUB 变体）
+- id: 1000104
+  key: rare_wb1
+  name: Quattro Pro
+  exts:
+  - wb1
+  - wq1
+  mime: ''
+  magic:
+  - 00 00 02 00 01 10
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 文档
+  note: Borland Quattro Pro 电子表格（.wb1/.wq1，1989 年发布，Lotus 1-2-3 竞争者）；出现在 90 年代办公目录；分析可确认办公软件工具链，数据考古。
+- id: 1000105
+  key: rare_odg
+  name: OpenOffice 绘图
+  exts:
+  - odg
+  mime: ''
+  magic:
+  - 50 4B 03 04
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 文档
+  note: ODF 绘图文档（.odg，2005 年 ODF 标准），矢量绘图；出现在 LibreOffice 目录；分析可确认开放文档来源。
+  requires: ZIP 容器，mimetype=application/vnd.oasis.opendocument.graphics
+- id: 1000106
+  key: rare_tex
+  name: LaTeX 源文件
+  exts:
+  - tex
+  - latex
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 文档
+  note: LaTeX 排版源文件（.tex，1985 年 Leslie Lamport 发布），学术论文/书籍标准；出现在学术目录；分析可确认排版工具链，学术文档溯源。
+- id: 1000107
+  key: rare_bib
+  name: BibTeX
+  exts:
+  - bib
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 文档
+  note: LaTeX 参考文献数据库（.bib，1985 年），条目化引用；出现在学术目录；分析可提取引用网络，学术溯源。
+- id: 1000108
+  key: rare_md
+  name: Markdown
+  exts:
+  - md
+  - markdown
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 文档
+  note: Markdown 标记语言（2004 年 John Gruber），轻量纯文本；出现在文档/代码仓库；分析可确认文档来源，内容取证。
+- id: 1000109
+  key: rare_rst
+  name: reStructuredText
+  exts:
+  - rst
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 文档
+  note: reStructuredText（.rst，2002 年，Docutils 项目），Python 社区文档标准；出现在 Python 项目 docs；分析可确认文档工具链。
+- id: 1000110
+  key: rare_mbox
+  name: mbox 邮箱
+  exts:
+  - mbox
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 邮件
+  note: Unix 标准邮箱格式（mbox，1979 年前后），连续邮件以 From_ 行分隔；出现在邮件客户端导出/服务器目录；分析可提取邮件头与正文，邮件取证关键。
+- id: 1000111
+  key: rare_mht
+  name: MIME 封装 HTML
+  exts:
+  - mht
+  - mhtml
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 邮件
+  note: MHTML（.mht/.mhtml，1999 年 RFC 2557），把 HTML 与资源打包为 MIME；出现在浏览器另存为/邮件存档；分析可还原整页快照，网页取证。
+- id: 1000112
+  key: rare_der
+  name: DER 证书
+  exts:
+  - der
+  mime: ''
+  magic:
+  - 30 82
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 加密
+  note: X.509 证书 DER 二进制编码（.der），标准密码学证书；出现在 TLS 配置/签名文件；分析可提取证书指纹/有效期/签发者，数字签名取证。
+- id: 1000113
+  key: rare_csr
+  name: 证书签名请求
+  exts:
+  - csr
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 加密
+  note: PKCS#10 证书签名请求（.csr），申请证书前提交；出现在 CA 申请流程；分析可确认公钥与 DN 信息，PKI 取证。
+- id: 1000114
+  key: rare_key
+  name: OpenSSH 私钥
+  exts:
+  - key
+  - pem
+  mime: ''
+  magic:
+  - 2D 2D 2D 2D 2D 42 45 47 49 4E
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 加密
+  note: OpenSSH 私钥（.key/.pem，RFC 4716/OpenSSH 格式），SSH 认证凭据；出现在 .ssh 目录；分析可判断密钥类型与加密方式，泄露密钥的敏感文件取证。
+- id: 1000115
+  key: rare_tc
+  name: TrueCrypt 卷
+  exts:
+  - tc
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 加密
+  note: TrueCrypt 磁盘加密卷（2004-2014，后继 VeraCrypt），无魔数靠卷头识别；出现在加密容器；分析可提示加密工具族，取证需挂载与口令。
+- id: 1000116
+  key: rare_bek
+  name: BitLocker 恢复密钥
+  exts:
+  - bek
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 加密
+  note: Windows BitLocker 恢复密钥（.bek），48 位数字恢复密钥文件；出现在系统恢复/AD 存储；分析可确认磁盘加密状态，取证中提示需恢复密钥解密。
+- id: 1000117
+  key: rare_yubikey
+  name: YubiKey 配置
+  exts:
+  - yubikey
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 加密
+  note: YubiKey 安全密钥的配置/日志导出；出现在 YubiKey 管理工具导出目录；分析可确认硬件认证器来源。
+- id: 1000118
+  key: rare_url
+  name: URL 快捷方式
+  exts:
+  - url
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: Internet 快捷方式（.url，INI 文本，含目标 URL 与图标）；出现在桌面/收藏夹；分析可提取目标地址，网络痕迹取证。
+- id: 1000119
+  key: rare_desktop
+  name: Linux 桌面项
+  exts:
+  - desktop
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: freedesktop 桌面项（.desktop，2006 年规范），启动器配置文本；出现在 /usr/share/applications；分析可确认应用注册信息。
+- id: 1000120
+  key: rare_service
+  name: systemd 单元
+  exts:
+  - service
+  - socket
+  - timer
+  - target
+  - mount
+  - path
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: systemd 单元文件（.service/.socket/.timer/.target/.mount/.path），服务定义；出现在 /etc/systemd；分析可还原开机自启与守护进程，持久化取证关键。
+- id: 1000121
+  key: rare_toml
+  name: TOML 配置
+  exts:
+  - toml
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: TOML 配置格式（2013 年 Tom Preston-Werner），键值+表；出现在现代项目配置（Cargo.toml）；分析可确认项目工具链。
+- id: 1000122
+  key: rare_properties
+  name: properties 配置
+  exts:
+  - properties
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: Java properties 键值配置（ISO-8859-1/UTF-8），Java 生态标准；出现在应用配置目录；分析可读取配置项，应用取证。
+- id: 1000123
+  key: rare_csv
+  name: CSV 表格
+  exts:
+  - csv
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: 逗号分隔值（CSV，1972 年 IBM 起），通用表格交换；出现在数据导出；分析可提取结构化记录，数据取证。
+- id: 1000124
+  key: rare_tsv
+  name: TSV 表格
+  exts:
+  - tsv
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: 制表符分隔值（TSV），生物信息/数据库导出常见；出现在数据交换；分析可提取结构化记录。
+- id: 1000125
+  key: rare_yaml
+  name: YAML 数据
+  exts:
+  - yaml
+  - yml
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: YAML 配置/数据格式（2001 年发布），缩进结构化；出现在配置文件/CI 定义；分析可读配置结构，应用取证。
+- id: 1000126
+  key: rare_py
+  name: Python 源码
+  exts:
+  - py
+  - pyw
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Python 源代码（.py，1991 年 Guido van Rossum 发布）；出现在脚本/项目目录；分析可检查代码逻辑，恶意脚本取证重点。
+- id: 1000127
+  key: rare_rb
+  name: Ruby 源码
+  exts:
+  - rb
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Ruby 源代码（.rb，1995 年松本行弘发布）；出现在脚本/项目目录；分析可检查代码逻辑，渗透工具常见语言。
+- id: 1000128
+  key: rare_java
+  name: Java 源码
+  exts:
+  - java
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Java 源代码（.java，1995 年 Sun 发布）；出现在项目目录；分析可确认应用开发语言。
+- id: 1000129
+  key: rare_kt
+  name: Kotlin 源码
+  exts:
+  - kt
+  - kts
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Kotlin 源代码（.kt/.kts，2011 年 JetBrains，2019 年 Android 官方语言）；出现在 Android 项目；分析可确认移动应用工具链。
+- id: 1000130
+  key: rare_c
+  name: C 源码
+  exts:
+  - c
+  - h
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: C 语言源代码（.c/.h，1972 年 Dennis Ritchie），系统级开发标准；出现在系统/驱动目录；分析可检查底层代码逻辑。
+- id: 1000131
+  key: rare_cpp
+  name: C++ 源码
+  exts:
+  - cpp
+  - cc
+  - cxx
+  - hpp
+  - hh
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: C++ 源代码（.cpp/.cc/.cxx/.hpp/.hh，1985 年 Bjarne Stroustrup），高性能/游戏开发；出现在项目目录。
+- id: 1000132
+  key: rare_cs
+  name: C# 源码
+  exts:
+  - cs
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: C# 源代码（.cs，2000 年微软 .NET），Windows/Unity 开发；出现在 .NET 项目；分析可确认工具链。
+- id: 1000133
+  key: rare_go
+  name: Go 源码
+  exts:
+  - go
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Go 源代码（.go，2009 年 Google），云原生/网络工具常用；出现在后端项目；分析可确认开发语言。
+- id: 1000134
+  key: rare_rs
+  name: Rust 源码
+  exts:
+  - rs
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Rust 源代码（.rs，2010 年 Mozilla，内存安全系统语言）；出现在现代系统工具；分析可确认开发语言。
+- id: 1000135
+  key: rare_swift
+  name: Swift 源码
+  exts:
+  - swift
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Swift 源代码（.swift，2014 年苹果），iOS/macOS 开发；出现在苹果生态项目。
+- id: 1000136
+  key: rare_js
+  name: JavaScript 源码
+  exts:
+  - js
+  - mjs
+  - cjs
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: JavaScript（.js/.mjs/.cjs，1995 年 Netscape），Web 标准语言；出现在网页/Node 项目；分析可检查前端逻辑，Web
+    取证。
+- id: 1000137
+  key: rare_css
+  name: CSS 样式
+  exts:
+  - css
+  - scss
+  - less
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: 层叠样式表（.css，1996 年 W3C），网页样式；出现在 Web 资源；分析可确认网页来源。
+- id: 1000138
+  key: rare_sh
+  name: Shell 脚本
+  exts:
+  - sh
+  - bash
+  - zsh
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Shell 脚本（.sh/.bash/.zsh，1970s Unix），自动化命令；出现在系统/运维目录；恶意脚本取证重点，检查命令行为。
+- id: 1000139
+  key: rare_bat
+  name: Windows 批处理
+  exts:
+  - bat
+  - cmd
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Windows 批处理（.bat/.cmd，1980s DOS），命令序列；出现在 Windows 环境；恶意载荷常见载体，检查命令行为。
+- id: 1000140
+  key: rare_ps1
+  name: PowerShell 脚本
+  exts:
+  - ps1
+  - psm1
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: PowerShell 脚本（.ps1/.psm1，2006 年微软），Windows 管理/攻击常用；出现在 Windows 环境；红队/恶意软件常见，检查执行逻辑。
+- id: 1000141
+  key: rare_pl
+  name: Perl 源码
+  exts:
+  - pl
+  - pm
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Perl（.pl/.pm，1987 年 Larry Wall），文本处理/CGI 时代语言；出现在老脚本目录；分析可确认工具链。
+- id: 1000142
+  key: rare_lua
+  name: Lua 源码
+  exts:
+  - lua
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Lua（.lua，1993 年，嵌入式脚本语言）；出现在游戏/nginx 配置；分析可确认脚本来源，游戏模组取证。
+- id: 1000143
+  key: rare_r
+  name: R 源码
+  exts:
+  - r
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: R 语言脚本（.r，1995 年），统计分析标准；出现在研究目录；分析可确认统计工作流。
+- id: 1000144
+  key: rare_m
+  name: MATLAB 脚本
+  exts:
+  - m
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: MATLAB 脚本（.m，1984 年 MathWorks），数值计算标准；出现在科研/工程目录。
+- id: 1000145
+  key: rare_scala
+  name: Scala 源码
+  exts:
+  - scala
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Scala（.scala，2004 年，JVM 函数式）；出现在大数据项目（Spark）；分析可确认工具链。
+- id: 1000146
+  key: rare_sql
+  name: SQL 脚本
+  exts:
+  - sql
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: SQL 脚本（.sql，1974 年 IBM），数据库操作；出现在数据库导出；分析可还原数据操作，数据库取证。
+- id: 1000147
+  key: rare_smali
+  name: Smali 反汇编
+  exts:
+  - smali
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Smali（Dalvik 字节码可读形式，2009 年），Android 反汇编；出现在逆向工程目录；分析可读 Android 应用逻辑，移动逆向关键。
+- id: 1000148
+  key: rare_groovy
+  name: Groovy 源码
+  exts:
+  - groovy
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Groovy（.groovy，2003 年，JVM 动态语言）；出现在构建脚本（Gradle）；分析可确认工具链。
+- id: 1000149
+  key: rare_hs
+  name: Haskell 源码
+  exts:
+  - hs
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Haskell（.hs，1990 年，纯函数式语言）；出现在学术/函数式项目。
+- id: 1000150
+  key: rare_erl
+  name: Erlang 源码
+  exts:
+  - erl
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Erlang（.erl，1986 年爱立信），电信级并发语言；出现在分布式系统。
+- id: 1000151
+  key: rare_clj
+  name: Clojure 源码
+  exts:
+  - clj
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Clojure（.clj，2007 年，JVM Lisp）；出现在函数式项目。
+- id: 1000152
+  key: rare_dart
+  name: Dart 源码
+  exts:
+  - dart
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Dart（.dart，2011 年 Google），Flutter 移动开发；出现在跨平台应用项目。
+- id: 1000153
+  key: rare_jl
+  name: Julia 源码
+  exts:
+  - jl
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Julia（.jl，2012 年，科学计算语言）；出现在数值研究项目。
+- id: 1000154
+  key: rare_nim
+  name: Nim 源码
+  exts:
+  - nim
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Nim（.nim，2008 年，编译型系统语言）；出现在安全工具项目。
+- id: 1000155
+  key: rare_f
+  name: Fortran 源码
+  exts:
+  - f
+  - f90
+  - f95
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Fortran（.f/.f90/.f95，1957 年 IBM，最早高级语言）；出现在科学计算遗产代码。
+- id: 1000156
+  key: rare_pas
+  name: Pascal 源码
+  exts:
+  - pas
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Pascal（.pas，1970 年 Niklaus Wirth），教学与老商业软件（Delphi）；出现在老项目。
+- id: 1000157
+  key: rare_dpr
+  name: Delphi 工程
+  exts:
+  - dpr
+  - dpk
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Delphi 工程文件（.dpr/.dpk，1995 年 Borland），Object Pascal IDE；出现在老 Windows 商业软件；分析可确认工具链。
+- id: 1000158
+  key: rare_v
+  name: Verilog
+  exts:
+  - v
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Verilog HDL（.v，1984 年，硬件描述语言）；出现在 FPGA/芯片设计；分析可确认硬件设计。
+- id: 1000159
+  key: rare_mk
+  name: Makefile
+  exts:
+  - mk
+  - makefile
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Make 构建脚本（1976 年，Unix 标准构建）；出现在源码项目根目录；分析可还原构建流程。
+- id: 1000160
+  key: rare_cmake
+  name: CMake 配置
+  exts:
+  - cmake
+  - cmakeLists
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: CMake 构建配置（.cmake/CMakeLists，2000 年 Kitware）；出现在现代 C/C++ 项目。
+- id: 1000161
+  key: rare_gradle
+  name: Gradle 脚本
+  exts:
+  - gradle
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Gradle 构建脚本（.gradle，2007 年），Android/JVM 项目标准构建；出现在 Android 项目；分析可确认构建链。
+- id: 1000162
+  key: rare_dockerfile
+  name: Dockerfile
+  exts:
+  - dockerfile
+  - docker
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Docker 镜像构建脚本（2013 年），描述容器层；出现在容器项目；分析可还原镜像内容，供应链取证。
+- id: 1000163
+  key: rare_gitconfig
+  name: git 配置
+  exts:
+  - gitconfig
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: git 配置（.gitconfig，2005 年 Linus 开发），用户/仓库配置；出现在用户目录；分析可读身份与远程仓库，开发者取证。
+- id: 1000164
+  key: rare_yaml
+  name: Kubernetes 清单
+  exts:
+  - yaml
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Kubernetes 资源清单（yaml，2014 年开源），容器编排定义；出现在云原生项目；分析可还原部署结构。
+- id: 1000165
+  key: rare_tf
+  name: Terraform 配置
+  exts:
+  - tf
+  - tfvars
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Terraform IaC 配置（.tf/.tfvars，2014 年 HashiCorp），云资源定义；出现在云基础设施项目；分析可还原云资产，云取证。
+- id: 1000166
+  key: rare_yml
+  name: Ansible Playbook
+  exts:
+  - yml
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: Ansible Playbook（yml，2012 年），自动化运维脚本；出现在运维项目；分析可还原自动化任务，运维取证。
+- id: 1000167
+  key: rare_nginx
+  name: Nginx 配置
+  exts:
+  - nginx
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: Nginx 配置（2004 年开源），反向代理/Web 服务器；出现在服务器目录；分析可还原站点结构，服务器取证。
+- id: 1000168
+  key: rare_crontab
+  name: Crontab 表
+  exts:
+  - crontab
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: crontab 定时任务表（Unix 1970s），周期性命令；出现在系统目录；持久化取证关键，检查计划任务后门。
+- id: 1000169
+  key: rare_diff
+  name: diff 差异
+  exts:
+  - diff
+  - patch
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 代码
+  note: diff/patch 差异文件（Unix 1970s），代码变更描述；出现在补丁分发；分析可还原变更内容，供应链取证。
+- id: 1000170
+  key: rare_properties
+  name: properties 国际化
+  exts:
+  - properties
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: Java ResourceBundle 国际化文件（.properties），键值本地化文本；出现在应用 i18n 目录。
+- id: 1000171
+  key: rare_po
+  name: po 翻译文件
+  exts:
+  - po
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: GNU gettext PO 翻译（.po，1990s），可移植对象；出现在本地化项目。
+- id: 1000172
+  key: rare_mo
+  name: mo 编译翻译
+  exts:
+  - mo
+  mime: ''
+  magic:
+  - DE 12 04 95
+  sources:
+  - name-derived
+  - magic-recovered
+  aux: true
+  category: 系统
+  note: GNU gettext MO（.mo，编译后的二进制消息目录）；出现在已安装软件 locale 目录。
+- id: 1000173
+  key: rare_nessus
+  name: Nessus 报告
+  exts:
+  - nessus
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 网络
+  note: Tenable Nessus 漏洞扫描报告/策略；出现在安全评估目录；分析可还原漏洞面，渗透取证。
+- id: 1000174
+  key: rare_rb
+  name: Metasploit 模块
+  exts:
+  - rb
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 网络
+  note: Metasploit 框架模块（Ruby 实现，2003 年开源），漏洞利用/辅助模块；出现在安全工具目录；分析可识别利用代码，威胁情报。
+- id: 1000175
+  key: rare_yar
+  name: YARA 规则
+  exts:
+  - yar
+  - yara
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 安全
+  note: YARA 恶意软件检测规则（.yar/.yara，2008 年 VirusTotal），特征匹配；出现在威胁情报目录；分析可读检测特征，恶意软件研究。
+- id: 1000176
+  key: rare_rules
+  name: Suricata 规则
+  exts:
+  - rules
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 安全
+  note: Suricata IDS 规则（2010 年 OISF），网络检测签名；出现在入侵检测目录；分析可确认检测能力。
+- id: 1000177
+  key: rare_rules
+  name: Snort 规则
+  exts:
+  - rules
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 安全
+  note: Snort IDS 规则（1998 年），经典入侵检测签名；出现在 IDS 部署目录。
+- id: 1000178
+  key: rare_burp
+  name: Burp 工程
+  exts:
+  - burp
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 网络
+  note: Burp Suite 工程文件（.burp，PortSwigger），保存代理/扫描配置与数据；出现在渗透测试目录；分析可还原测试会话，渗透取证。
+- id: 1000179
+  key: rare_hcmask
+  name: Hashcat 掩码
+  exts:
+  - hcmask
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 安全
+  note: Hashcat 掩码文件（.hcmask，2009 年开源），密码破解模式定义；出现在密码破解工作区；分析可确认破解策略，取证中提示口令审计。
+- id: 1000180
+  key: rare_rules
+  name: John 规则
+  exts:
+  - rules
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 安全
+  note: John the Ripper 规则（.rules，1996 年），密码变体生成规则；出现在密码破解工作区。
+- id: 1000181
+  key: rare_ibd
+  name: MySQL 数据文件
+  exts:
+  - ibd
+  - myd
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: MySQL InnoDB 表空间（.ibd，2000s）与 MyISAM 数据（.myd）；出现在数据库目录；分析可确认数据库引擎，数据库取证关键。
+- id: 1000182
+  key: rare_pg
+  name: PostgreSQL 数据
+  exts:
+  - pg
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: PostgreSQL 数据文件（.pg，1980s 加州伯克利 POSTGRES 遗产），堆表页结构；出现在 PG 数据目录；数据库取证。
+- id: 1000183
+  key: rare_sst
+  name: RocksDB
+  exts:
+  - sst
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: RocksDB LSM 存储（.sst，2013 年 Facebook，LevelDB 后继）；出现在嵌入式/NoSQL 存储；分析可确认存储引擎，应用数据取证。
+- id: 1000184
+  key: rare_bson
+  name: MongoDB 数据
+  exts:
+  - bson
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: MongoDB BSON 文档（.bson，2009 年），二进制 JSON；出现在 MongoDB 数据目录；数据库取证。
+- id: 1000185
+  key: rare_ldif
+  name: LDIF 目录交换
+  exts:
+  - ldif
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: LDAP 目录交换格式（LDIF，RFC 2849），目录条目文本；出现在目录服务导出；分析可读用户/组信息，身份取证。
+- id: 1000186
+  key: rare_clippings
+  name: Kindle 笔记
+  exts:
+  - clippings
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 电子书
+  note: Kindle 标注导出（My Clippings.txt 格式），高亮与笔记；出现在 Kindle 存储；分析可还原阅读痕迹。
+- id: 1000187
+  key: rare_gps
+  name: GPS 设备日志
+  exts:
+  - gps
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: GIS
+  note: GPS 设备轨迹日志；出现在导航设备/运动手表；分析可还原位置轨迹，位置取证。
+- id: 1000188
+  key: rare_csv
+  name: Fitbit 导出
+  exts:
+  - csv
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: Fitbit 健康数据导出（CSV），步数/睡眠/心率；出现在健康设备数据；分析可还原健康行为轨迹。
+- id: 1000189
+  key: rare_obd
+  name: 车载诊断日志
+  exts:
+  - obd
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: OBD-II 车载诊断数据（.obd），车辆 ECU 参数；出现在诊断仪导出；分析可还原车辆状态，车辆取证。
+- id: 1000190
+  key: rare_icq
+  name: ICQ 历史
+  exts:
+  - icq
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 系统
+  note: ICQ 聊天历史（1996 年 Mirabilis，即时通讯鼻祖）；出现在老聊天软件目录；分析可还原历史消息，数字考古。
+- id: 1000191
+  key: rare_crypt12
+  name: WhatsApp 备份
+  exts:
+  - crypt12
+  - crypt14
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: WhatsApp 加密备份（.crypt12/.crypt14，2014 年后端到端加密），SQLite 密文；出现在手机备份目录；分析可确认备份版本与加密状态，移动取证关键。
+- id: 1000192
+  key: rare_bak
+  name: 微信聊天备份
+  exts:
+  - bak
+  mime: ''
+  magic: []
+  sources:
+  - name-derived
+  aux: true
+  category: 数据
+  note: 微信本地聊天备份（.bak，含 SQLite 库）；出现在手机/电脑备份目录；分析可确认聊天数据载体，移动取证关键。
+- id: 1000193
+  key: rare_gatan_dm
+  name: Gatan DM3/DM4 显微图像
+  exts:
+  - dm3
+  - dm4
+  mime: ''
+  magic:
+  - 44 4D 33 00
+  - 44 4D 34 00
+  sources:
+  - knowledge
+  - magic-recovered
+  aux: true
+  category: 科学
+  note: Gatan DM3/DM4 显微图像（DigitalMicrograph，1990s）——透射电子显微镜（TEM）专有图像格式，材料/生物显微成像标准。他为什么会在这：科研机构、材料实验室或医院电镜设备输出。能否再见他曾经的模样：文件头
+    4 字节为 DM3\0 或 DM4\0；可用 Gatan DigitalMicrograph、ImageJ 插件或 HyperSpy 读取；含高价值科研数据。危险程度：低。
+- id: 1000194
+  key: rare_php
+  name: PHP 脚本
+  exts:
+  - php
+  - php3
+  - php4
+  - php5
+  - phtml
+  mime: ''
+  magic:
+  - 3C 3F 70 68 70
+  sources:
+  - knowledge
+  - magic-recovered
+  aux: true
+  category: 代码
+  note: PHP 脚本（Rasmus Lerdorf 1994）——服务器端脚本语言，Web 后端的统治级存在，也是 WebShell 的最主要载体。他为什么会在这：Web
+    服务器目录正常业务文件；若出现在图片尾部附加（图片马）、临时目录或文档中夹杂 <?php，为极其经典的 WebShell 落点。能否再见他曾经的模样：文本打开；排查
+    <?php、system()、eval()、assert()、$_POST/$_GET；图片马直接提取尾部字节审计。危险程度：高（WebShell 重灾区）。
+- id: 1000195
+  key: rare_hosts
+  name: hosts 文件
+  exts:
+  - hosts
+  mime: ''
+  magic: []
+  sources:
+  - knowledge
+  aux: true
+  category: 系统
+  note: hosts 本地 DNS 解析表（Unix 早期，早于 DNS 系统）——主机名到 IP 的映射，解析优先级最高。他为什么会在这：系统配置目录；若出现陌生域名解析到陌生
+    IP、0.0.0.0 屏蔽杀软/系统更新域名，极大概率是劫持/中间人攻击。能否再见他曾经的模样：纯文本，查找异常映射条目。危险程度：中高（域名劫持重灾区）。
+- id: 1000196
+  key: rare_sudoers
+  name: sudoers 配置
+  exts:
+  - sudoers
+  mime: ''
+  magic: []
+  sources:
+  - knowledge
+  aux: true
+  category: 系统
+  note: 'sudoers（1980s Bob Coggeshall/Cliff Spencer）——Linux sudo 权限核心配置。他为什么会在这：系统配置目录；被篡改可给任意用户分配无密码
+    root 权限（NOPASSWD: ALL），是权限维持经典手法。能否再见他曾经的模样：需 root 权限文本打开，排查异常用户与权限授予。危险程度：高。'
+- id: 1000197
+  key: rare_fstab
+  name: fstab 挂载配置
+  exts:
+  - fstab
+  mime: ''
+  magic: []
+  sources:
+  - knowledge
+  aux: true
+  category: 系统
+  note: fstab（Unix 早期）——系统启动自动挂载文件系统配置。他为什么会在这：系统配置目录；篡改可将恶意文件系统/隐藏分区开机自动挂载，实现持久化。能否再见他曾经的模样：纯文本，排查陌生设备路径与隐藏挂载点。危险程度：中高。
+- id: 1000198
+  key: rare_passwd_shadow
+  name: passwd/shadow 账户文件
+  exts:
+  - passwd
+  - shadow
+  mime: ''
+  magic: []
+  sources:
+  - knowledge
+  aux: true
+  category: 系统
+  note: passwd/shadow（Unix 早期）——用户账户信息与密码哈希（shadow 仅 root 可读）。他为什么会在这：系统配置目录；篡改可添加隐藏账户或替换哈希实现持久化（UID
+    0 伪 root）。能否再见他曾经的模样：纯文本，检查异常 UID 0 用户与 shadow 权限放开。危险程度：极高（凭据类）。

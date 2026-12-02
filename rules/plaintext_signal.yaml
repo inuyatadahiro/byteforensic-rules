@@ -1,0 +1,595 @@
+# ============================================================
+# plaintext_signal —— 明文解密结果识别词典（轻量化 v1）
+# 触发链：解密产出明文 → 关键词/模式扫描 → 威胁定性输出
+# 匹配：大小写不敏感子串匹配；aliases 收录变体/同形写法
+# ============================================================
+schema_version: 1
+module: plaintext_signal
+enabled: true
+scope: "对解密/解码/还原后的明文进行关键词与模式扫描，输出威胁定性。仅在引擎已产出可读明文后触发，不参与识别主流程。"
+match_rule: "大小写不敏感子串匹配；明文先做 NFC 规范化；命中多条取最高风险级；同族多次命中只报一次"
+risk_levels:
+  - risk: "critical"
+    name: "高危"
+    action: "立即告警，阻断外联，按恶意软件处置"
+    desc: "RAT 远控/C2 回传/凭据窃取/勒索/挖矿等明确恶意特征"
+  - risk: "high"
+    name: "中高"
+    action: "高亮告警，结合文件上下文复核"
+    desc: "攻击框架/渗透工具/混淆器/APT 组织关联特征"
+  - risk: "medium"
+    name: "中等"
+    action: "提示存在安全相关上下文，建议人工审阅"
+    desc: "反分析/LOLBin/权限维持等可疑行为特征"
+  - risk: "low"
+    name: "低/中性"
+    action: "仅提示，不告警"
+    desc: "个人隐私文本/测试占位/CTF 旗标"
+
+entries:
+  # ---------- critical：RAT 远控家族 ----------
+  - keyword: "gh0st"
+    family: "Gh0st RAT"
+    risk: "critical"
+    aliases: ["g0st", "ghostrat", "gh0strat"]
+    hint: "疑似 Gh0st RAT 远控木马的通信特征，常被用于 APT 攻击。"
+    note: "2008 年源码泄露后衍生大量变体；可远程桌面/键盘记录/摄像头窃听，常与 APT1/APT3 关联。"
+  - keyword: "njrat"
+    family: "njRAT (Bladabindi)"
+    risk: "critical"
+    aliases: ["bladabindi"]
+    hint: "疑似 njRAT 远控木马，可窃取浏览器密码、远程桌面、键盘记录。"
+  - keyword: "asyncrat"
+    family: "AsyncRAT"
+    risk: "critical"
+    aliases: ["async_rat"]
+    hint: "疑似 AsyncRAT 开源远控，支持加密通信与屏幕监控。"
+  - keyword: "quasar"
+    family: "Quasar RAT"
+    risk: "critical"
+    aliases: ["quasarrat"]
+    hint: "疑似 Quasar RAT 开源远控。"
+  - keyword: "poisonivy"
+    family: "Poison Ivy RAT"
+    risk: "critical"
+    aliases: ["poison_ivy", "pivy"]
+    hint: "疑似 Poison Ivy 远控木马，历史上关联多起 APT 活动。"
+  - keyword: "darkcomet"
+    family: "DarkComet RAT"
+    risk: "critical"
+    aliases: ["dark_comet"]
+    hint: "疑似 DarkComet 远控木马。"
+  - keyword: "remcos"
+    family: "Remcos RAT"
+    risk: "critical"
+    hint: "疑似 Remcos 远控木马，商业 RAT 常被恶意滥用。"
+  - keyword: "nanocore"
+    family: "NanoCore RAT"
+    risk: "critical"
+    aliases: ["nanocorerat"]
+    hint: "疑似 NanoCore 远控木马。"
+  - keyword: "meterpreter"
+    family: "Metasploit Meterpreter"
+    risk: "critical"
+    aliases: ["meterp", "metsvc"]
+    hint: "疑似 Metasploit Meterpreter 载荷，渗透攻击核心组件。"
+  - keyword: "beacon"
+    family: "Cobalt Strike Beacon"
+    risk: "critical"
+    aliases: ["beacon_config"]
+    hint: "疑似 Cobalt Strike Beacon 信标回连配置，典型 C2 通信特征。"
+  - keyword: "cobaltstrike"
+    family: "Cobalt Strike"
+    risk: "critical"
+    aliases: ["cobalt_strike", "cs_beacon"]
+    hint: "疑似 Cobalt Strike 攻击框架产物，商业渗透工具被黑产滥用。"
+  - keyword: "sliver"
+    family: "Sliver C2"
+    risk: "critical"
+    aliases: ["sliver_c2"]
+    hint: "疑似 Sliver C2 框架植入体。"
+  - keyword: "mimikatz"
+    family: "Mimikatz"
+    risk: "critical"
+    aliases: ["sekurlsa"]
+    hint: "疑似 Mimikatz 凭据窃取工具，可从内存提取明文口令。"
+
+  # ---------- critical：C2 / 命令控制 ----------
+  - keyword: "C2_Server_Config"
+    family: "C2 回传组件"
+    risk: "critical"
+    aliases: ["c2server", "c2_server", "c2config"]
+    hint: "直接定性：高危命令与控制（C2）回传组件。"
+    note: "配置中通常含 C2 域名/IP、回连间隔、加密密钥。"
+  - keyword: "command_and_control"
+    family: "C2 通信"
+    risk: "critical"
+    aliases: ["commandcontrol", "c2_comm", "cnc_server", "c&c"]
+    hint: "疑似命令与控制（C2/C&C）通信组件。"
+  - keyword: "botnet"
+    family: "僵尸网络"
+    risk: "critical"
+    aliases: ["zombie", "c2_bot"]
+    hint: "疑似僵尸网络回连组件。"
+  - keyword: "reverseshell"
+    family: "反向 Shell"
+    risk: "critical"
+    aliases: ["reverse_shell", "bash -i", "/bin/sh -i", "nc -e"]
+    hint: "明文含反向 Shell 命令特征，高危远程控制行为。"
+  - keyword: "grabber"
+    family: "窃密器"
+    risk: "critical"
+    aliases: ["stealer", "infostealer", "info_stealer"]
+    hint: "明文含信息窃取器（Stealer）特征，高危窃密组件。"
+  - keyword: "clipper"
+    family: "剪贴板劫持器"
+    risk: "critical"
+    aliases: ["clipboard_swap", "wallet_replace"]
+    hint: "明文含剪贴板劫持（Clipper）特征，替换钱包地址窃取资产。"
+  - keyword: "formgrabber"
+    family: "表单抓取"
+    risk: "critical"
+    aliases: ["form_grabber", "web_inject"]
+    hint: "明文含表单抓取（Form Grabber）特征，银行木马核心功能。"
+  - keyword: "keylog"
+    family: "键盘记录"
+    risk: "critical"
+    aliases: ["key_logger", "keystroke", "log_keys"]
+    hint: "疑似键盘记录器组件。"
+  - keyword: "web_shell"
+    family: "Webshell"
+    risk: "critical"
+    aliases: ["webshell", "eval($_POST", "assert($_REQUEST", "php_shell"]
+    hint: "明文含 WebShell 特征（eval POST 等），服务器后门。"
+  - keyword: "process_hollowing"
+    family: "进程镂空"
+    risk: "critical"
+    aliases: ["processhollowing", "hollow_process"]
+    hint: "明文含进程镂空（Process Hollowing）特征，高级规避技术。"
+  - keyword: "reflective"
+    family: "反射加载"
+    risk: "critical"
+    aliases: ["reflective_loader", "reflectiveloader"]
+    hint: "明文含反射式 DLL 加载逻辑，无文件攻击核心手法。"
+  - keyword: "inject"
+    family: "进程注入"
+    risk: "critical"
+    aliases: ["process_inject", "createremotethread", "virtualallocex", "writeprocessmemory"]
+    hint: "明文含进程注入 API/逻辑特征，恶意代码执行核心手段。"
+  - keyword: "rootkit"
+    family: "Rootkit"
+    risk: "critical"
+    aliases: ["root_kit", "ssdt_hook"]
+    hint: "明文含 Rootkit 特征（内核钩子/SSDT），深度隐藏恶意行为。"
+  - keyword: "bootkit"
+    family: "Bootkit"
+    risk: "critical"
+    aliases: ["boot_kit", "mbr_infect", "uefi_persist"]
+    hint: "明文含 Bootkit 特征（MBR/UEFI 感染），最深层持久化。"
+  - keyword: "ransomware"
+    family: "勒索软件"
+    risk: "critical"
+    aliases: ["ransom", "decryptor", "payment_instruction"]
+    hint: "明文含勒索/解密指令特征，疑似勒索软件赎金说明。"
+  - keyword: "wannacry"
+    family: "WannaCry"
+    risk: "critical"
+    aliases: ["wanacrypt", "wncry"]
+    hint: "疑似 WannaCry 勒索蠕虫特征，2017 年全球爆发。"
+  - keyword: "shadow"
+    family: "卷影副本删除"
+    risk: "critical"
+    aliases: ["vssadmin delete", "shadow_copy_delete", "wmic shadowcopy"]
+    hint: "明文含卷影副本删除逻辑，勒索软件破坏恢复手段。"
+  - keyword: "miner"
+    family: "挖矿木马"
+    risk: "critical"
+    aliases: ["cryptominer", "xmrig", "minergate"]
+    hint: "明文含挖矿木马特征，疑似加密货币挖矿。"
+  - keyword: "stratum"
+    family: "挖矿协议"
+    risk: "critical"
+    aliases: ["stratum+tcp", "stratum://"]
+    hint: "明文含 Stratum 挖矿协议地址，挖矿木马强特征。"
+  - keyword: "xmrig"
+    family: "XMRig"
+    risk: "critical"
+    aliases: ["xmr-stak", "cryptonight"]
+    hint: "明文含 XMRig 挖矿组件特征。"
+  - keyword: "worm"
+    family: "蠕虫"
+    risk: "critical"
+    aliases: ["auto_propagate", "network_spread"]
+    hint: "明文含蠕虫传播逻辑，可自动扩散。"
+  - keyword: "credential"
+    family: "凭据窃取"
+    risk: "critical"
+    aliases: ["steal_pass", "dump_creds", "lsass"]
+    hint: "明文含凭据窃取（Credential Theft）特征。"
+
+  # ---------- high：攻击框架 / APT / 载荷 ----------
+  - keyword: "nishang"
+    family: "Nishang"
+    risk: "high"
+    hint: "疑似 Nishang PowerShell 攻击框架组件。"
+  - keyword: "empire"
+    family: "Empire"
+    risk: "high"
+    aliases: ["psempire", "empire_agent"]
+    hint: "疑似 PowerShell Empire 后渗透框架组件。"
+  - keyword: "impacket"
+    family: "Impacket"
+    risk: "high"
+    aliases: ["wmiexec", "smbexec", "secretsdump"]
+    hint: "疑似 Impacket 横向移动工具组件。"
+  - keyword: "metasploit"
+    family: "Metasploit"
+    risk: "high"
+    aliases: ["msfvenom", "msfconsole"]
+    hint: "疑似 Metasploit 框架相关载荷/配置。"
+  - keyword: "payload"
+    family: "载荷"
+    risk: "high"
+    aliases: ["payload_data", "stage_payload", "payload_url"]
+    hint: "明文含载荷（Payload）字段，疑似攻击载荷配置。"
+  - keyword: "dropper"
+    family: "投放器"
+    risk: "high"
+    aliases: ["loader", "stager", "downloader"]
+    hint: "明文含投放器/加载器特征（Dropper/Loader）。"
+  - keyword: "shellcode"
+    family: "Shellcode"
+    risk: "high"
+    aliases: ["shell_code", "payload_stub"]
+    hint: "明文含 Shellcode 特征，疑似内存注入载荷。"
+  - keyword: "exfiltrat"
+    family: "数据外传"
+    risk: "high"
+    aliases: ["exfil", "exfiltration", "upload_to_c2"]
+    hint: "明文含数据外传（Exfiltration）逻辑特征。"
+  - keyword: "callback"
+    family: "回连"
+    risk: "high"
+    aliases: ["callback_url", "connect_back", "reverse_connect"]
+    hint: "明文含回连（Callback/Connect-back）逻辑，C2 通信特征。"
+  - keyword: "inmemory"
+    family: "内存执行"
+    risk: "high"
+    aliases: ["in_memory", "memory_only", "process_ghosting"]
+    hint: "明文含内存执行/反射加载逻辑（无文件落盘），规避检测特征。"
+  - keyword: "mitm"
+    family: "中间人"
+    risk: "high"
+    aliases: ["man_in_the_middle", "ssl_strip"]
+    hint: "明文含中间人（MITM）/SSL 拦截逻辑，流量窃听特征。"
+  - keyword: "webcam"
+    family: "摄像头窃听"
+    risk: "high"
+    aliases: ["camera_capture", "mic_capture", "audio_record"]
+    hint: "明文含摄像头/麦克风捕获逻辑，疑似间谍软件。"
+  - keyword: "wallet"
+    family: "加密货币钱包"
+    risk: "high"
+    aliases: ["bitcoin", "btc_address", "mnemonic", "seed_phrase"]
+    hint: "明文含加密货币钱包/助记词特征，疑似资产窃取目标。"
+  - keyword: "BEGIN RSA PRIVATE KEY"
+    family: "私钥"
+    risk: "high"
+    aliases: ["BEGIN PRIVATE KEY", "BEGIN EC PRIVATE KEY", "BEGIN OPENSSH PRIVATE KEY"]
+    hint: "明文含 RSA/私钥块，疑似泄露的私钥材料。"
+  - keyword: "apt"
+    family: "APT 关联"
+    risk: "high"
+    aliases: ["apt28", "apt29", "fancybear", "cozybear"]
+    hint: "明文含 APT 组织关联标识，需高度重视。"
+    note: "单独 'apt' 可能误报（Linux 包管理器），仅带组织编号/别名时定级。"
+  - keyword: "turla"
+    family: "Turla"
+    risk: "high"
+    aliases: ["snake", "uroburos"]
+    hint: "疑似 Turla（俄语系 APT）关联特征。"
+  - keyword: "lazarus"
+    family: "Lazarus Group"
+    risk: "high"
+    aliases: ["hidden cobra", "zinc"]
+    hint: "疑似 Lazarus（朝鲜系 APT）关联特征。"
+  - keyword: "sandworm"
+    family: "Sandworm"
+    risk: "high"
+    aliases: ["voodoo bear"]
+    hint: "疑似 Sandworm（俄语系 APT）关联特征。"
+  - keyword: "exploit"
+    family: "漏洞利用"
+    risk: "high"
+    aliases: ["exploitation", "cve-", "0day"]
+    hint: "明文含漏洞利用（Exploit）特征。"
+  - keyword: "passwd_shadow"
+    family: "系统口令文件"
+    risk: "high"
+    aliases: ["/etc/passwd", "/etc/shadow"]
+    hint: "明文含系统口令文件路径，疑似口令窃取。"
+  - keyword: "nvram"
+    family: "固件持久化"
+    risk: "high"
+    aliases: ["firmware_persist", "bios_write"]
+    hint: "明文含固件持久化逻辑，最难清除的恶意驻留。"
+  - keyword: "mbr"
+    family: "MBR"
+    risk: "high"
+    aliases: ["master_boot", "mbr_write", "boot_sector"]
+    hint: "明文含 MBR/引导扇区操作，Bootkit 特征。"
+
+  # ---------- medium：反分析 / LOLBin / 权限维持 ----------
+  - keyword: "obfuscat"
+    family: "混淆逻辑"
+    risk: "medium"
+    aliases: ["deobfusc", "xor_key", "rc4_key"]
+    hint: "明文含混淆/去混淆逻辑或加密密钥常量。"
+  - keyword: "xor"
+    family: "XOR 混淆"
+    risk: "medium"
+    aliases: ["xor_encrypt", "xor_decode"]
+    hint: "明文含 XOR 加解密逻辑，恶意样本最常用混淆手段。"
+  - keyword: "rc4"
+    family: "RC4 加密"
+    risk: "medium"
+    aliases: ["rc4_key", "arc4"]
+    hint: "明文含 RC4 密钥/逻辑，恶意样本常见弱加密算法。"
+  - keyword: "antivirus"
+    family: "杀软规避"
+    risk: "medium"
+    aliases: ["kill_av", "bypass_av", "disable_defender", "windows defender"]
+    hint: "明文含杀软规避/关闭逻辑，恶意行为强信号。"
+  - keyword: "sandbox"
+    family: "沙箱规避"
+    risk: "medium"
+    aliases: ["vm_detect", "anti_vm", "virtualbox", "vmware_detect"]
+    hint: "明文含虚拟机/沙箱检测逻辑，恶意样本常见反分析特征。"
+  - keyword: "sleep"
+    family: "延时规避"
+    risk: "medium"
+    aliases: ["sleep(10000", "delay_execution"]
+    hint: "明文含长延时逻辑（sleep），沙箱规避常见手法。"
+  - keyword: "bypass"
+    family: "绕过/规避"
+    risk: "medium"
+    aliases: ["bypass_uac", "uac_bypass", "whitelist_bypass"]
+    hint: "明文含安全机制绕过逻辑（UAC/白名单）。"
+  - keyword: "elevat"
+    family: "提权"
+    risk: "medium"
+    aliases: ["elevation", "runas", "privilege_escalation"]
+    hint: "明文含提权逻辑，恶意样本常先提权后驻留。"
+  - keyword: "persistence"
+    family: "权限维持"
+    risk: "medium"
+    aliases: ["autostart", "runkey", "scheduled_task"]
+    hint: "明文含权限维持（Persistence）逻辑，需结合上下文。"
+  - keyword: "startup"
+    family: "启动项"
+    risk: "medium"
+    aliases: ["startup_folder", "run_key"]
+    hint: "明文含启动项写入逻辑（Run 键/启动文件夹），权限维持标准手段。"
+  - keyword: "schtasks"
+    family: "计划任务"
+    risk: "medium"
+    aliases: ["schtasks /create", "at.exe"]
+    hint: "明文含计划任务创建逻辑，常见权限维持手段。"
+  - keyword: "regsvr32"
+    family: "白名单利用"
+    risk: "medium"
+    aliases: ["rundll32", "mshta", "scrobj"]
+    hint: "明文含白名单程序（rundll32/mshta/regsvr32）调用，常用于绕过检测。"
+  - keyword: "certutil"
+    family: "证书工具滥用"
+    risk: "medium"
+    aliases: ["certutil -urlcache", "certutil -decode"]
+    hint: "明文含 certutil 下载/解码调用，恶意样本常用其绕过白名单。"
+  - keyword: "bitsadmin"
+    family: "BITS 滥用"
+    risk: "medium"
+    aliases: ["bitsadmin /transfer", "bitsadmin /download"]
+    hint: "明文含 BITSAdmin 下载调用，常用于隐蔽传输载荷。"
+  - keyword: "wmic"
+    family: "WMIC"
+    risk: "medium"
+    aliases: ["wmic process", "wmic /node"]
+    hint: "明文含 WMIC 调用，LOLBin 横向移动/信息收集常用。"
+  - keyword: "mshta"
+    family: "MSHTA"
+    risk: "medium"
+    aliases: ["mshta.exe", "mshta javascript"]
+    hint: "明文含 mshta 调用，白名单滥用执行恶意脚本的常见手法。"
+  - keyword: "rundll32"
+    family: "Rundll32"
+    risk: "medium"
+    aliases: ["rundll32.exe", "rundll32 javascript"]
+    hint: "明文含 rundll32 调用，可执行 DLL/脚本，恶意样本常用。"
+  - keyword: "hook"
+    family: "钩子注入"
+    risk: "medium"
+    aliases: ["setwindowshookex", "api_hook", "inline_hook"]
+    hint: "明文含 API 钩子（Hook）逻辑，可能为键盘记录或监控。"
+  - keyword: "clipboard"
+    family: "剪贴板监控"
+    risk: "medium"
+    aliases: ["getclipboard", "read_clipboard"]
+    hint: "明文含剪贴板读取逻辑，常见于钱包地址替换攻击。"
+  - keyword: "hide"
+    family: "隐藏/伪装"
+    risk: "medium"
+    aliases: ["hidden_file", "hide_process", "attrib +h"]
+    hint: "明文含隐藏文件/进程伪装逻辑，恶意行为特征。"
+  - keyword: "delete"
+    family: "痕迹清理"
+    risk: "medium"
+    aliases: ["self_delete", "delete_self", "movefileex", "wipe"]
+    hint: "明文含自删除/痕迹清理逻辑，恶意样本常见。"
+  - keyword: "telegram"
+    family: "Telegram 通信"
+    risk: "medium"
+    aliases: ["t.me/", "telegram_bot", "api.telegram.org"]
+    hint: "明文含 Telegram Bot API 特征，恶意软件常用其做 C2 回传。"
+  - keyword: "discord"
+    family: "Discord 通信"
+    risk: "medium"
+    aliases: ["discordapp.com", "api/webhook"]
+    hint: "明文含 Discord Webhook 特征，常被用于窃取数据回传。"
+  - keyword: "pastebin"
+    family: "Pastebin"
+    risk: "medium"
+    aliases: ["pastebin.com", "raw.githubusercontent"]
+    hint: "明文含外部文本托管地址，恶意样本常从其拉取载荷。"
+  - keyword: "ddns"
+    family: "动态域名"
+    risk: "medium"
+    aliases: ["duckdns", "no-ip", "dyndns", "freedns"]
+    hint: "明文含动态 DNS 域名，恶意软件常注册免费 DDNS 做 C2。"
+  - keyword: "steganograph"
+    family: "隐写术"
+    risk: "medium"
+    aliases: ["stego", "lsb_embed", "hidden_data"]
+    hint: "明文含隐写术（LSB 嵌入等）特征，疑似隐蔽数据通道。"
+  - keyword: "encrypt"
+    family: "文件加密"
+    risk: "medium"
+    aliases: ["encrypt_file", "file_encrypt", "aes_encrypt"]
+    hint: "明文含文件加密逻辑，需区分勒索（批量遍历加密）与正常加密。"
+  - keyword: "crack"
+    family: "破解"
+    risk: "medium"
+    aliases: ["keygen", "patcher", "cracked"]
+    hint: "明文含破解/注册机特征，破解样本常捆绑恶意载荷。"
+  - keyword: "steam"
+    family: "Steam 盗号"
+    risk: "medium"
+    aliases: ["steam_login", "steam_token"]
+    hint: "明文含 Steam 账号相关字段，疑似游戏盗号木马。"
+  - keyword: "bank"
+    family: "银行/支付"
+    risk: "medium"
+    aliases: ["bankcard", "card_no", "cvv", "paypal"]
+    hint: "明文含银行/支付信息字段，疑似金融窃密或钓鱼。"
+  - keyword: "token"
+    family: "令牌"
+    risk: "medium"
+    aliases: ["access_token", "api_token", "bearer"]
+    hint: "明文含访问令牌/API 密钥字段，疑似凭据材料。"
+  - keyword: "chrome"
+    family: "浏览器数据"
+    risk: "medium"
+    aliases: ["login_data", "cookies_db", "local_state"]
+    hint: "明文含浏览器数据路径（login_data/cookies），窃密木马特征。"
+  - keyword: "disable"
+    family: "禁用安全功能"
+    risk: "medium"
+    aliases: ["disable_windows", "disable_firewall", "netsh advfirewall"]
+    hint: "明文含禁用安全功能逻辑（防火墙/更新），恶意行为特征。"
+  - keyword: "hid"
+    family: "HID 攻击"
+    risk: "medium"
+    aliases: ["rubber_ducky", "badusb", "hid_payload", "ducky_script"]
+    hint: "明文含 HID 攻击载荷（BadUSB/Rubber Ducky）特征。"
+  - keyword: "kernel"
+    family: "内核/驱动"
+    risk: "medium"
+    aliases: ["kernel_driver", "load_driver", ".sys"]
+    hint: "明文含驱动加载逻辑，rootkit 与恶意驱动特征。"
+
+  # ---------- low：隐私 / 测试 / CTF ----------
+  - keyword: "woaini"
+    family: "个人隐私文本"
+    risk: "low"
+    aliases: ["wo ai ni", "wo_ai_ni", "iloveyou", "1314", "520"]
+    hint: "个人隐私文本，大概率非恶意攻击。"
+    note: "拼音/中文数字暗语，常见于情侣通讯或个人笔记，不告警。"
+  - keyword: "hello_world"
+    family: "测试文本"
+    risk: "low"
+    aliases: ["hello world", "helloworld", "test_text", "sample text"]
+    hint: "测试/示例文本，大概率非恶意。"
+  - keyword: "lorem"
+    family: "占位文本"
+    risk: "low"
+    aliases: ["lorem ipsum"]
+    hint: "占位符文本（Lorem Ipsum），中性。"
+  - keyword: "flag"
+    family: "CTF/旗标"
+    risk: "low"
+    aliases: ["ctf{", "flag{", "key{"]
+    hint: "明文含 CTF 旗标（flag）格式，大概率来自 CTF 赛题或测试样本。"
+  - keyword: "id_card"
+    family: "身份证号"
+    risk: "low"
+    aliases: ["idcard", "identity_no", "sfzh"]
+    hint: "明文含身份证号字段，疑似个人隐私数据。"
+  - keyword: "phone"
+    family: "电话号码"
+    risk: "low"
+    aliases: ["mobile", "phone_num", "tel:"]
+    hint: "明文含电话号码，可能为个人隐私或验证码钓鱼目标。"
+  - keyword: "email"
+    family: "邮件地址"
+    risk: "low"
+    aliases: ["mailto:", "smtp", "email_addr"]
+    hint: "明文含邮件地址/发送逻辑，中性。"
+  - keyword: "debug"
+    family: "调试信息"
+    risk: "low"
+    aliases: ["debug_log", "trace_log"]
+    hint: "明文含调试日志特征，中性。"
+  - keyword: "upx"
+    family: "UPX 加壳"
+    risk: "low"
+    aliases: ["upx0", "upx1", "UPX!"]
+    hint: "明文含 UPX 壳标记，可执行文件加壳痕迹（合法/恶意均常见）。"
+  - keyword: "yara"
+    family: "YARA 规则"
+    risk: "low"
+    aliases: ["yara_rule"]
+    hint: "明文含 YARA 检测规则，通常是安全分析产物而非恶意特征。"
+  - keyword: "malware"
+    family: "恶意软件描述"
+    risk: "low"
+    aliases: ["trojan", "backdoor"]
+    hint: "明文含恶意软件描述词，可能为分析报告或样本注释，需结合上下文。"
+
+# ---------- 报告渲染模板（TUI 终端风） ----------
+report_template:
+  enabled: true
+  style: "TUI 终端风：┌──┐│ 边框 + [标记] 分节；命中一条信号渲染一个区块"
+  rule: "同族多命中只渲染最高风险级一次；不同族全部列出，按风险降序；区块放在解密结果之后"
+  critical:
+    frame: "┌ 明文信号 · {family} ────────────────────────────"
+    lines:
+      - "│ [定性]      {risk_label} —— {hint}"
+      - "│ [家族]      {family}"
+      - "│ [命中词]    {keyword}（别名: {aliases}）"
+      - "│ [背景]      {note}"
+      - "│ [处置]      立即告警 · 阻断外联 · 按恶意软件处置"
+      - "│             建议结合文件上下文复核（来源/时间戳/行为）"
+    footer: "└────────────────────────────────────────────────"
+  high:
+    frame: "┌ 明文信号 · {family} ────────────────────────────"
+    lines:
+      - "│ [定性]      {risk_label} —— {hint}"
+      - "│ [家族]      {family}"
+      - "│ [命中词]    {keyword}"
+      - "│ [处置]      高亮告警 · 结合文件上下文复核"
+      - "│             检查该文本的来源与载体（是否来自可执行样本）"
+    footer: "└────────────────────────────────────────────────"
+  medium:
+    frame: "┌ 明文信号 · {family} ────────────────────────────"
+    lines:
+      - "│ [定性]      {risk_label} —— {hint}"
+      - "│ [家族]      {family}"
+      - "│ [处置]      提示存在安全相关上下文 · 建议人工审阅"
+      - "│             该特征也可能是合法程序的一部分，勿单独定罪"
+    footer: "└────────────────────────────────────────────────"
+  low:
+    frame: "┌ 明文信号 · {family} ────────────────────────────"
+    lines:
+      - "│ [定性]      {risk_label} —— {hint}"
+      - "│ [处置]      仅提示 · 不告警"
+      - "│             若来自陌生来源文件，仍建议注意个人信息保护"
+    footer: "└────────────────────────────────────────────────"

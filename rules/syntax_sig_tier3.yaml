@@ -1,0 +1,679 @@
+# Tier 3 方言 / 考古 / 撞车兜底
+# 与 tier1/tier2 同 schema，可合并加载；打分器规范见 tier1 文件头
+sigs:
+  - id: qbasic
+    family: legacy_business
+    name: "QBASIC/FreeBASIC"
+    born: "1985（Microsoft QBASIC）"
+    purpose: "老式 BASIC 教程/复古游戏"
+    risk: "LOW-MEDIUM：可执行但场景多为教程"
+    ext: [bas, qbas, fb]
+    sig:
+      pos:
+        - '^\s*(CLS|PRINT|INPUT|GOTO|GOSUB|LET|REM)\b'
+        - '^\s*\d+\s+(PRINT|INPUT|GOTO|LET|IF|FOR)\b'
+        - '^\s*\d+\s+(CLS|PRINT|INPUT|GOTO|GOSUB|LET|REM|IF|FOR|NEXT|END)\b'
+        - '\b(END\s+IF|NEXT\s+\w+|LOOP\s+WHILE)\b'
+        - '^\s*IF\s+.*\bTHEN\b'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*begin\b'
+        - '^\s*#include'
+      struct:
+        - "行号或 LET/PRINT 语句；REM 注释；GOTO 行号跳转"
+    note: "这是什么：QBASIC/FreeBASIC——微软的 BASIC 教学版，行号 + LET/PRINT/INPUT/GOTO 语句，80 年代编程启蒙的标准。\n历史渊源：1985 年微软发布 QBASIC（随 MS-DOS 5.0 内置），一代人的编程入门；FreeBASIC 是其开源后继。\n他为什么会在这：老教程、复古游戏源码、考古项目；老程序分析与修复。\n能否再见他曾经的模样：编辑器打开；QB64/FreeBASIC 可重编译运行，逻辑直白。\n危险程度：低——可执行但场景多为教程与考古。"
+  - id: dart
+    family: interpreted
+    name: "Dart"
+    born: "2011（Google）"
+    purpose: "Flutter 应用/脚本"
+    risk: "MEDIUM-HIGH：可执行"
+    ext: [dart]
+    sig:
+      pos:
+        - '^\s*(void|Future|Stream)\s*\w+\s*\('
+        - '^\s*(class|abstract\s+class|interface)\s+\w+\s*(extends|with|implements)?'
+        - '^\s*(final|const|var|late)\s+\w+\s*='
+        - '^\s*(required|named|factory)\b'
+        - '\.\w+\s*\?\s*\.|\.\w+\.\w+\(\)'
+        - '^\s*print\s*\('
+      neg:
+        - '^\s*(def|fn|func)\b'
+        - '\b(std::|cout|cin)\b'
+      struct:
+        - "void/Future 返回类型；final/const/var；类声明带 extends/implements"
+    note: "这是什么：Dart——Google 的现代语言，void/Future 返回类型 + final/const 声明，Flutter 应用的主力。\n历史渊源：2011 年 Google 发布，最初想替代 JS 进浏览器失败；2017 年 Flutter 让它翻身，成为跨平台应用开发的新标准。\n他为什么会在这：Flutter 应用源码、开源项目；Flutter 应用逆向（libapp.so 内的 AOT 产物）分析时源码层是它。\n能否再见他曾经的模样：编辑器打开；Flutter 二进制逆向困难（AOT 快照），有源码时直接读逻辑。\n危险程度：中——可执行；Flutter 恶意应用分析看网络层与插件调用。"
+  - id: zig
+    family: compiled
+    name: "Zig"
+    born: "2015（Andrew Kelley）"
+    purpose: "系统编程（新锐）"
+    risk: "MEDIUM-HIGH：可执行"
+    ext: [zig]
+    sig:
+      pos:
+        - '^pub\s+fn\s+\w+'
+        - '^\s*(var|const)\s+\w+\s*[:=]'
+        - '^const\s+\w+\s*=\s*(struct|enum)\s*\{'
+        - '^\s*(defer|errdefer|catch|orelse)\b'
+        - '\b(@import|@embedFile|@panic|@ptrCast)\b'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(package|use)\b'
+      struct:
+        - "pub fn 导出函数；var/const 声明；defer/errdefer；@ 内置函数"
+    note: "这是什么：Zig——系统编程新锐语言，pub fn 导出 + var/const 声明 + @import 内建，无 GC 手动内存。\n历史渊源：2015 年 Andrew Kelley 开发，以\"替代 C 且更好\"为目标；工具链（zig cc 交叉编译）受开发者欢迎。\n他为什么会在这：系统工具源码、新项目、恶意样本（Zig 写的新恶意软件出现）；现代恶意软件分析新方向。\n能否再见他曾经的模样：编辑器打开；Zig 二进制符号特征可识别。\n危险程度：中——可执行；Zig 恶意样本（2023+ 出现）是分析新战场。"
+  - id: nim
+    family: interpreted
+    name: "Nim"
+    born: "2008（Andreas Rumpf）"
+    purpose: "系统/脚本（语法缩进）"
+    risk: "MEDIUM-HIGH：可执行"
+    ext: [nim, nims]
+    sig:
+      pos:
+        - '^\s*(proc|func|method|iterator|template|macro)\s+\w+'
+        - '^\s*(type|var|let|const)\s+\w+'
+        - '^\s*(import|from)\s+[A-Za-z_]'
+        - '^\s*(if|elif|when)\s+.*:'
+        - '^\s*(discard|echo|return)\b'
+      neg:
+        - '^\s*(def|class)\s+\w+\s*\('
+        - '^\s*end\b'
+      struct:
+        - "proc 函数；缩进块 + 冒号；type/var/let 声明"
+    note: "这是什么：Nim——缩进语法系统语言，proc 函数 + type/var 声明，可编译可脚本。\n历史渊源：2008 年 Andreas Rumpf 发布，Python 语法 + C 性能；近年被恶意软件（Nim 加载器）采用。\n他为什么会在这：系统工具、恶意样本（Nim 恶意软件是 2020s 新趋势）；现代恶意分析。\n能否再见他曾经的模样：编辑器打开；Nim 二进制特征（NimMain 符号）可识别。\n危险程度：中——可执行；Nim 恶意载荷（加载器/窃密）增长中。"
+  - id: ada
+    family: legacy_business
+    name: "Ada"
+    born: "1980（DoD）"
+    purpose: "航空航天/安全关键系统"
+    risk: "MEDIUM：可执行（关键系统）"
+    ext: [adb, ads, ada]
+    sig:
+      pos:
+        - '^\s*(procedure|function|package|task|protected|generic)\s+\w+'
+        - '^\s*with\s+[A-Za-z_\.]+;'
+        - '^\s*(type|subtype)\s+\w+\s+is\s+'
+        - '^\s*begin\s*$'
+        - '^\s*end\s+\w+\s*;'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*uses\b'
+      struct:
+        - "procedure/function 分号结尾；begin/end 配对；with 子句"
+    note: "这是什么：Ada——美国国防部的安全关键语言，procedure/package 结构 + 强类型 + 契约编程，航空航天标准。\n历史渊源：1980 年 DoD 为统一军标语言设计（以 Ada Lovelace 命名）；航空/航天/铁路信号系统的硬性要求。\n他为什么会在这：军工/航空/航天源码、关键系统；分析安全关键系统（取证价值高）。\n能否再见他曾经的模样：编辑器打开；with/use 子句与 begin/end 结构清晰。\n危险程度：低——执行面封闭；关键系统代码审计关注安全属性（SPARK 契约）。"
+  - id: ocaml
+    family: functional
+    name: "OCaml/Standard ML"
+    born: "1996（INRIA）"
+    purpose: "函数式/编译器"
+    risk: "MEDIUM：可执行"
+    ext: [ml, mli, sml]
+    sig:
+      pos:
+        - '^\s*(let|let\s+rec|let\s+and)\s+\w+'
+        - '^\s*(type|module|open|val|fun|match)\b'
+        - '\|\s*\w+\s*->'
+        - ';;'
+        - '^\s*(and|begin|end)\b'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^%|^#!'
+        - '^\s*use\s+'
+      struct:
+        - "let 绑定；| 分支匹配 -> 动作；;; 顶层分隔符"
+    note: "这是什么：OCaml/Standard ML——函数式系统语言，let 绑定 + 模式匹配 + 类型推断，编译器与金融领域。\n历史渊源：1996 年 INRIA 发布 OCaml（ML 家族）；Rust 的设计受其影响，编译器（如 Flow/ReScript）用它写。\n他为什么会在这：编译器源码、金融代码、函数式项目；恶意场景极罕见。\n能否再见他曾经的模样：编辑器打开；let/| ->/;; 结构是特征。\n危险程度：低。"
+  - id: scheme
+    family: functional
+    name: "Scheme/Racket"
+    born: "1975（Guy Steele & Gerald Sussman）"
+    purpose: "Lisp 系教学/脚本"
+    risk: "MEDIUM：可执行（教学常见）"
+    ext: [scm, ss, rkt]
+    sig:
+      pos:
+        - '^\s*\(define\s+'
+        - '^\s*\(let\s*[(\[]'
+        - '^\s*\(lambda\s*\('
+        - '^\s*\(define-syntax\s+'
+        - '^\s*;'
+        - '\(format\s+t\b'
+      neg:
+        - '^\s*\(ns\s'
+        - '^\s*\(defn\?\s+'
+      struct:
+        - "(define 绑定；(lambda 匿名函数；(let 局部绑定；; 注释"
+    note: "这是什么：Scheme/Racket——Lisp 教学分支，(define 绑定 + (lambda 函数 + 括号天堂，编程教育的经典。\n历史渊源：1975 年 Gerald Sussman 与 Guy Steele 在 MIT 设计（SICP 教材主角）；Racket 是其现代教学实现。\n他为什么会在这：教学代码、SICP 练习、学术项目；恶意场景极罕见。\n能否再见他曾经的模样：编辑器打开；括号嵌套，Racket 可打包成可执行。\n危险程度：低——可执行但场景小众。"
+  - id: common_lisp
+    family: functional
+    name: "Common Lisp"
+    born: "1984（ANSI）"
+    purpose: "Lisp 系（企业/专家系统）"
+    risk: "MEDIUM：可执行"
+    ext: [lisp, lsp, cl]
+    sig:
+      pos:
+        - '^\(in-package\s+'
+        - '^\s*\(defun\s+\w+'
+        - '^\s*\(defmacro\s+'
+        - '^\s*\(defparameter\s+|^\s*\(defvar\s+'
+        - '^\s*;'
+        - '\(format\s+t\b'
+      neg:
+        - '^\s*\(define\s+'
+        - '^\s*\(ns\s'
+      struct:
+        - "(defun 函数；(defmacro 宏；(in-package 包；; 注释"
+    note: "这是什么：Common Lisp——企业级 Lisp 标准，(defun 函数 + (defmacro 宏 + CLOS 对象系统，80 年代 AI 热潮的主力。\n历史渊源：1984 年 ANSI 标准化，融合多个 Lisp 方言；专家系统与 AI 早期（1980s 黄金时代）的核心语言。\n他为什么会在这：老 AI 系统、专家系统源码、考古项目；早期 AI 代码分析。\n能否再见他曾经的模样：编辑器打开；SBCL 等实现可运行。\n危险程度：低——可执行但场景封闭。"
+  - id: objc
+    family: compiled
+    name: "Objective-C"
+    born: "1984（Brad Cox）"
+    purpose: "Apple/macOS/iOS 老代码"
+    risk: "MEDIUM-HIGH：可执行"
+    ext: [m, mm, h]
+    sig:
+      pos:
+        - '^@(interface|implementation|protocol)\s+\w+'
+        - '^@end'
+        - '\[\w+\s+\w+'
+        - '^\s*#import\s*<'
+        - '^\s*@property\s*'
+      neg:
+        - '^\s*(public|private)\s+'
+        - '^\s*package\b'
+      struct:
+        - "@interface/@implementation 块；[对象 消息] 语法；@property"
+    note: "这是什么：Objective-C——苹果的 C 超集，@interface/@implementation 类 + [对象 消息] 调用语法，iOS 时代的主力。\n历史渊源：1984 年 Brad Cox 设计（Smalltalk 消息机制 + C）；1988 年被 NeXT 采用，1996 年随苹果收购成为 macOS/iOS 的基石。\n他为什么会在这：老 iOS/macOS 源码、越狱工具链、苹果生态逆向；分析老苹果恶意软件与工具时遇到。\n能否再见他曾经的模样：编辑器打开；Mach-O 逆向时 objc_msgSend 调用链是分析线索。\n危险程度：中——可执行；苹果生态恶意样本（罕见但存在）分析时识别 objc 特征。"
+  - id: coffeescript
+    family: web_script
+    name: "CoffeeScript"
+    born: "2009（Jeremy Ashkenas）"
+    purpose: "JS 方言（复古前端）"
+    risk: "MEDIUM-HIGH：编译为 JS 执行"
+    ext: [coffee]
+    sig:
+      pos:
+        - '^\s*\w+\s*=\s*\(?\w*\)?\s*->'
+        - '^\s*(class|extends)\s+\w+'
+        - '^\s*#'
+        - '^\s*(if|unless|while|for)\s+.*\s+(then|else)\b'
+        - '^\s*(->|=>)'
+        - '^\s*\w+\s*:\s*\(?\w*\)?\s*->'
+      neg:
+        - '^\s*(def|def\s+\w+\s*\()\b'
+        - '^\s*import\s+\w'
+      struct:
+        - "-> / => 函数箭头；缩进块；# 注释；class/extends"
+    note: "这是什么：CoffeeScript——JavaScript 的语法糖方言，-> 函数箭头 + 缩进块 + # 注释，编译成 JS。\n历史渊源：2009 年 Jeremy Ashkenas 发布，让 JS 写起来像 Ruby/Python；2010s 前端的\"优雅革命\"，后被 ES6 取代。\n他为什么会在这：老前端项目、历史代码库；分析老项目时遇到。\n能否再见他曾经的模样：编辑器打开或编译回 JS；逻辑按编译产物分析。\n危险程度：中——编译为 JS 执行；老项目投毒场景按 JS 处理。"
+  - id: z80_asm
+    family: hardware_asm
+    name: "Z80 汇编"
+    born: "1976（Zilog）"
+    purpose: "Game Boy/ZX Spectrum 复古编程"
+    risk: "LOW：古董平台"
+    ext: [z80, gb, asm]
+    sig:
+      pos:
+        - '^\s*(ORG|DB|DW|EQU)\s+\$?\w+'
+        - '^\s*LD\s+[A-FH-L]\s*,\s*\$?\w+'
+        - '^\s*(JR|JP|CALL|RET|PUSH|POP|XOR|AND|OR|CP)\s+[A-Z]?'
+        - '^\s*DEF(B|W|S)\s'
+      neg:
+        - '\b(eax|ebx|ecx|esi|edi)\b'
+        - '^\s*(section|global|extern)\b'
+      struct:
+        - "LD A,n 三字母指令；$ 十六进制前缀；ORG 地址定位；寄存器 A/B/C/D/E/H/L"
+    note: "这是什么：Z80 汇编——Zilog Z80 处理器指令集，LD A,n 三字母指令 + $ 十六进制 + ORG 定位，Game Boy/ZX Spectrum 的心脏。\n历史渊源：1976 年 Zilog 发布 Z80（8080 增强版），廉价且兼容，1980s 家用电脑（ZX Spectrum、Amstrad）与 Game Boy 都靠它。\n他为什么会在这：Game Boy ROM 逆向、ZX 老游戏、复古计算考古；怀旧游戏破解与考古。\n能否再见他曾经的模样：模拟器加载或反汇编器查看；老游戏分析（存档/汉化）时常见。\n危险程度：低——古董平台；复古游戏 ROM 分析无现实风险。"
+  - id: m6502_asm
+    family: hardware_asm
+    name: "MOS 6502 汇编"
+    born: "1975（MOS Technology）"
+    purpose: "NES/Apple II 复古编程"
+    risk: "LOW：古董平台"
+    ext: [s, asm, 6502]
+    sig:
+      pos:
+        - '^\s*(LDA|STA|LDX|STX|LDY|STY|ADC|SBC|AND|ORA|EOR|JMP|JSR|RTS|BNE|BEQ|BPL|BMI)\b'
+        - '^\s*(ORG|EQU|BYTE|WORD|RES|DFB|DDB)\s'
+        - '^\s*(X|Y|A)\s*[#]?\$?[0-9A-Fa-f]+\s*$'
+      neg:
+        - '\b(eax|ebx|ecx)\b'
+        - '^\s*LD\s+[A-FH-L]'
+      struct:
+        - "三字母助记符；# 立即数；$ 十六进制；累加器 A/X/Y"
+    note: "这是什么：MOS 6502 汇编——6502 处理器指令集，LDA/STA 三字母助记符 + # 立即数 + $ 十六进制，NES/Apple II 的 CPU。\n历史渊源：1975 年 MOS Technology 发布 6502，便宜到让个人电脑成为可能；Apple II、NES、Atari 2600 全靠它，8 位时代的发动机。\n他为什么会在这：NES ROM 逆向、Apple II 老软件、复古游戏考古；8 位游戏破解与修复。\n能否再见他曾经的模样：模拟器或反汇编器；NES 游戏分析（汉化、Mod）时常见。\n危险程度：低——古董平台。"
+  - id: mips_asm
+    family: hardware_asm
+    name: "MIPS 汇编"
+    born: "1985（MIPS Technologies）"
+    purpose: "嵌入式/路由器固件逆向"
+    risk: "MEDIUM：嵌入式固件分析常见"
+    ext: [s, asm, mips]
+    sig:
+      pos:
+        - '^\s*\.(globl|text|data|align|word|byte|asciiz)\b'
+        - '^\s*(lw|sw|lb|sb|addiu|addu|subu|mul|div|beq|bne|j|jal|jr)\s+\$'
+        - '\$[st]?\d+|\$[a-z]+'
+        - '^\s*\.set\s+\w+'
+      neg:
+        - '\b(eax|ebx|ecx)\b'
+        - '^\s*LD\s+[A-FH-L]\b'
+      struct:
+        - "$t0/$s1/$a0 寄存器；lw/sw 访存；.globl 导出；.asciiz 字符串"
+    note: "这是什么：MIPS 汇编——MIPS 处理器指令集，lw/sw 访存 + $t/$s/$a 寄存器 + .globl 导出，嵌入式与路由器芯片。\n历史渊源：1985 年 MIPS Technologies 发布（RISC 先驱）；一度是工作站主流，如今统治路由器/嵌入式固件。\n他为什么会在这：路由器固件、嵌入式设备、IoT 恶意软件（Mirai 的 MIPS 变体）；IoT 固件逆向必见。\n能否再见他曾经的模样：反汇编器打开（IDA/Ghidra 支持 MIPS）；分析路由器后门与 IoT 僵尸网络样本。\n危险程度：中——嵌入式固件分析核心；Mirai 系 IoT 恶意样本大量是 MIPS 编译。"
+  - id: rexx
+    family: interpreted
+    name: "REXX"
+    born: "1979（IBM）"
+    purpose: "IBM 主机/脚本（考古）"
+    risk: "LOW-MEDIUM：可执行（老系统）"
+    ext: [rex, rexx, cmd]
+    sig:
+      pos:
+        - '^\s*(say|pull|parse|do|end|exit|return)\b'
+        - '^\s*/\*'
+        - '^\s*address\s+\w+'
+        - '^\s*do\s+while\s+'
+        - '^\s*(queue|push|pull)\s+\w+'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(echo|print)\b'
+      struct:
+        - "say 输出；parse 解析；do/end 块；/* 注释 */"
+    note: "这是什么：REXX——IBM 的脚本语言，say/parse 指令 + do/end 块 + /* 注释 */，主机自动化。\n历史渊源：1979 年 IBM 的 Mike Cowlishaw 设计，VM/CMS 主机的脚本标准；OS/2 与 Amiga 也曾用它。\n他为什么会在这：IBM 主机脚本、老系统自动化、考古项目；大型机取证（金融老系统）可能遇到。\n能否再见他曾经的模样：编辑器打开；可移植实现（Regina/ooRexx）可运行。\n危险程度：低——老系统脚本；主机取证价值在金融领域。"
+  - id: tcl
+    family: interpreted
+    name: "Tcl"
+    born: "1988（John Ousterhout）"
+    purpose: "网络设备/EDA 脚本"
+    risk: "MEDIUM：可执行（路由器配置脚本）"
+    ext: [tcl, tk]
+    sig:
+      pos:
+        - '^\s*(proc|set|puts|gets|expr|if|while|foreach|switch)\b'
+        - '\[expr\s'
+        - '^\s*package\s+require'
+        - '^\s*namespace\s+\w+'
+        - '^\s*#\s*'
+      neg:
+        - '^\s*(def|class)\s+\w+\s*\('
+        - '^\s*begin\b'
+      struct:
+        - "proc 函数；[命令替换]；$ 变量；set 赋值"
+    note: "这是什么：Tcl——工具命令语言，proc 函数 + [命令替换] + $ 变量，网络设备与 EDA 的胶水。\n历史渊源：1988 年 John Ousterhout 在 UC Berkeley 发布，Tk 图形库让它火遍 90 年代；路由器配置、芯片 EDA 脚本至今用它。\n他为什么会在这：网络设备脚本、EDA 工具脚本、老自动化；设备配置与芯片设计脚本分析。\n能否再见他曾经的模样：编辑器打开；网络设备投毒脚本（改配置）按此分析。\n危险程度：中——可执行；网络设备脚本投毒会影响设备配置。"
+  - id: awk
+    family: interpreted
+    name: "AWK"
+    born: "1977（Aho/Weinberger/Kernighan）"
+    purpose: "文本处理（日志分析）"
+    risk: "LOW：脚本（日志/取证常用）"
+    ext: [awk]
+    sig:
+      pos:
+        - '^BEGIN\s*\{'
+        - '^END\s*\{'
+        - '^\s*(print|printf|getline|split|gsub|sub)\s*\('
+        - '\$\d+\s*(==|!=|~|!~)'
+        - '^\s*NR\s*[<>=]|^\s*NF\b'
+        - '^\s*/\w+/'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*int\s+main'
+      struct:
+        - "BEGIN{}/END{} 块；$1/$2 字段；模式-动作对 {print}"
+    note: "这是什么：AWK——文本处理语言，BEGIN{} 初始化 + /模式/ 匹配 + END{} 收尾 + $1/$2 字段，一行式数据处理。\n历史渊源：1977 年贝尔实验室 Aho/Weinberger/Kernighan 设计（名字取自三人姓氏）；Unix 文本处理三剑客（grep/sed/awk）之一。\n他为什么会在这：日志分析脚本、系统管理、取证数据提取；日志与取证分析的高频工具。\n能否再见他曾经的模样：编辑器打开；恶意场景罕见（AWK 后门理论存在）。\n危险程度：低——脚本本身安全；日志取证时它是提取工具。"
+  - id: sed
+    family: interpreted
+    name: "sed"
+    born: "1974（Lee McMahon）"
+    purpose: "流编辑（一行命令）"
+    risk: "LOW"
+    ext: [sed]
+    sig:
+      pos:
+        - '^\s*s/[^/]*/[^/]*/[gip]*\s*$'
+        - '^\s*(d|p|a|i|c)\s*\\?\s*$'
+        - '^\s*/\w+/[dp]!'
+        - '^\s*[0-9,$]+\s*[sdpac!]'
+      neg:
+        - '^\s*BEGIN\s*\{'
+        - '^\s*(def|class)\b'
+      struct:
+        - "s/旧/新/g 替换；地址范围 /re/ 或行号；单字母命令"
+    note: "这是什么：sed——流编辑器，s/旧/新/ 替换 + 地址范围 + 单字母命令，一行式文本修改。\n历史渊源：1974 年 Lee McMahon 在贝尔实验室开发；Unix 文本处理的基石命令，至今每个 Linux 都有。\n他为什么会在这：脚本中的文本替换、系统运维、恶意脚本里也爱用它做混淆（字符替换）；日志处理。\n能否再见他曾经的模样：编辑器打开或直接运行；恶意脚本中的 sed 替换是混淆特征。\n危险程度：低——命令本身安全；作为恶意混淆组件出现时注意上下文。"
+  - id: applescript
+    family: interpreted
+    name: "AppleScript"
+    born: "1993（Apple）"
+    purpose: "macOS 自动化"
+    risk: "MEDIUM：可执行（macOS 恶意自动化）"
+    ext: [applescript, scpt]
+    sig:
+      pos:
+        - '^\s*tell\s+application\s+'
+        - '^\s*on\s+run\b'
+        - '^\s*(set|display dialog|display alert|open|close)\b'
+        - '^\s*tell\s+\w+\s+to\s+'
+        - '^--'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(Sub|Function)\b'
+      struct:
+        - "tell application 块；on run 处理器；-- 注释；display dialog"
+    note: "这是什么：AppleScript——macOS 的自动化脚本，tell application 块 + on run 处理器 + -- 注释，控制 Mac 应用。\n历史渊源：1993 年随 System 7 发布，苹果生态的自动化语言；配合 Automator 让 Mac 用户自动化工作流。\n他为什么会在这：macOS 自动化脚本、恶意载荷（macOS 恶意软件用 AppleScript 下载执行）；Mac 恶意分析。\n能否再见他曾经的模样：编辑器打开；恶意特征：do shell script（命令执行）、下载 URL、tell application 控制 Safari。\n危险程度：中——macOS 恶意软件（下载器/间谍）常嵌 AppleScript；分析 .applescript/.scpt 时看 shell 调用。"
+  - id: autohotkey
+    family: macro_autoexec
+    name: "AutoHotkey"
+    born: "2003（Chris Mallet）"
+    purpose: "Windows 自动化（信息窃取恶意脚本常用）"
+    risk: "HIGH：可执行；窃密/键盘记录脚本重灾区"
+    ext: [ahk]
+    sig:
+      pos:
+        - '^::[^:]*::'
+        - '^\s*Send(Input|Event|Play)?\b'
+        - '^\s*Win(Activate|Close|Kill|Wait)\b'
+        - '^\s*#Persistent|^#SingleInstance'
+        - '^\s*Run\b'
+        - '^\s*Hotkey\s+\w+'
+        - '^::'
+        - '^\^?!?[A-Za-z]+::'
+        - '^#\w+'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(Sub|Function)\b'
+      struct:
+        - "::热键::动作；Send 键鼠模拟；Win 系列窗口操作；# 指令"
+    note: "这是什么：AutoHotkey——Windows 自动化脚本，::热键::动作 + Send 键鼠模拟 + Win 系列窗口操作，个人自动化神器。\n历史渊源：2003 年 Chris Mallet 开发（AutoIt 的 fork），让普通用户写热键脚本；游戏宏、办公自动化的最爱。\n他为什么会在这：个人脚本、游戏宏、恶意脚本（信息窃取/键盘记录器伪装成热键工具）；恶意场景：AHK 窃密木马（银行凭证窃取）真实存在。\n能否再见他曾经的模样：编辑器打开或 AHK 编译器解包；恶意 AHK 特征：Send 输入捕获、UrlDownloadToFile、加密载荷段。\n危险程度：高——可执行；AHK 窃密木马（2020s 活跃）常打包成 exe，分析时先还原脚本再查行为。"
+  - id: autoit
+    family: macro_autoexec
+    name: "AutoIt"
+    born: "1999（Jonathan Bennett）"
+    purpose: "Windows 自动化（恶意软件打包器常用）"
+    risk: "CRITICAL：恶意软件（勒索/窃密/下载器）大量使用 AutoIt 打包"
+    ext: [au3]
+    sig:
+      pos:
+        - '^#include\s*<'
+        - '^\s*(Func|EndFunc)\s+\w+'
+        - '^\s*Run(Wait)?\s*\('
+        - '^\s*MsgBox\s*\('
+        - '^\s*(FileWrite|InetGet|TrayTip|Opt)\s*\('
+        - '^\s*;'
+        - '\(format\s+t\b'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*#include\s*<[a-z]+\.h>'
+      struct:
+        - "Func/EndFunc 函数；Run/InetGet 执行与下载；MsgBox；; 注释"
+    note: "这是什么：AutoIt——Windows 自动化脚本，Func/EndFunc 函数 + Run/MsgBox + #include，模拟键鼠操作。\n历史渊源：1999 年 Jonathan Bennett 开发（AutoHotkey 的前身），自动化安装/操作 Windows；后被恶意软件大量用于打包载荷。\n他为什么会在这：恶意软件打包器（勒索/窃密/下载器用 AutoIt 编译成 exe）、自动化脚本；恶意样本分析的高频语言。\n能否再见他曾经的模样：Aut2Exe 解包工具还原源码；恶意 AutoIt 特征：FileInstall 释放、InetGet 下载、字符串拼接混淆。\n危险程度：极高——恶意软件打包重灾区（2020s 的 AutoIt 恶意家族大量存在）；识别编译特征（UPX/AutoIt 壳）后解包还原。"
+  - id: ida_idc
+    family: special_text
+    name: "IDA IDC 脚本"
+    born: "1991（Hex-Rays）"
+    purpose: "IDA Pro 自动化脚本（逆向）"
+    risk: "SAFE-LOW：分析脚本"
+    ext: [idc]
+    sig:
+      pos:
+        - '^#include\s*<idc\.idc>'
+        - '^\s*static\s+main\s*\('
+        - '^\s*Message\s*\('
+        - '^\s*(GetFunctionName|SegByName|MakeName|PatchByte|GetManyBytes)\s*\('
+        - '^\s*auto\s+\w+'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*Run\s*\('
+      struct:
+        - "#include <idc.idc>；static main()；Message 输出；Get*/Make* 分析 API"
+    note: "这是什么：IDA IDC 脚本——IDA Pro 的自动化脚本，#include <idc.idc> + static main() + Get*/Make* API，批量分析二进制。\n历史渊源：1991 年 Hex-Rays 发布 IDA（最初叫 IDA Pro）；IDC 是其内置脚本语言（后来被 IDAPython 取代但保留）。\n他为什么会在这：逆向分析脚本、恶意样本批量处理、CTF 自动化；逆向人员的工作脚本。\n能否再见他曾经的模样：编辑器打开；IDC 是分析辅助，本身无风险。\n危险程度：安全——分析脚本；但脚本可能被投毒（加载恶意插件），来源不明时检查。"
+  - id: cisco_ios
+    family: config_kvp
+    name: "Cisco IOS 配置"
+    born: "1984（Cisco）"
+    purpose: "网络设备配置（设备审计）"
+    risk: "MEDIUM：配置含口令/ACL（设备取证实操）"
+    ext: [cfg, conf, ios]
+    sig:
+      pos:
+        - '^(hostname|enable|banner|line|username|password|secret)\b'
+        - '^\s*interface\s+(GigabitEthernet|FastEthernet|Serial|Loopback|Vlan)\d+'
+        - '^\s*ip\s+(address|route|access-list|nat|domain|name-server)\b'
+        - '^\s*(access-list|route-map|ipv6|router)\s+\w+'
+        - '^!$'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*[A-Za-z0-9_]+=\S'
+      struct:
+        - "interface 配置段；ip address/access-list 命令；! 分隔符；行首无缩进"
+    note: "这是什么：Cisco IOS 配置——网络设备的命令行配置，hostname/interface/ip address/access-list 分层命令，设备行为的完整描述。\n历史渊源：1984 年 Cisco 发布 IOS（Internetwork Operating System），路由器配置语言的事实标准；互联网骨干设备的操作系统。\n他为什么会在这：网络设备备份、配置审计、被黑设备取证；设备配置取证（后门账号/ACL 篡改）核心。\n能否再见他曾经的模样：编辑器打开；恶意特征：隐藏 enable 密码、额外 loopback 接口、可疑 VPN/隧道配置——设备被入侵的取证标志。\n危险程度：中——配置含口令/ACL；设备后门取证（思科设备攻击案例）时它是第一手证据。"
+  - id: lolcode
+    family: esoteric
+    name: "LOLCODE"
+    born: "2007（Adam Lindsay）"
+    purpose: "玩笑语言（CTF/考古）"
+    risk: "LOW"
+    ext: [lol]
+    sig:
+      pos:
+        - '^HAI\s+\d'
+        - '^KTHXBYE'
+        - '^\s*BTW\b'
+        - '^\s*I\s+HAS\s+A\s+\w+'
+        - '^\s*(VISIBLE|R|GIMMEH|O RLY\?|YA RLY|NO WAI)\b'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(PRINT|INPUT)\b'
+      struct:
+        - "HAI/KTHXBYE 包裹；VISIBLE 输出；I HAS A 变量；BTW 注释"
+    note: "这是什么：LOLCODE——玩笑编程语言，HAI/KTHXBYE 包裹 + VISIBLE 输出 + I HAS A 变量，网络迷因文化。\n历史渊源：2007 年 Adam Lindsay 设计，致敬 2007 年 LOLcats 迷因；CTF 与 esolang 圈的欢乐元素。\n他为什么会在这：CTF 题目、玩笑项目、考古；逆向挑战的混淆层。\n能否再见他曾经的模样：专用解释器运行；CTF 中作为混淆出现。\n危险程度：低——无现实执行能力；CTF 混淆分析。"
+  - id: befunge
+    family: esoteric
+    name: "Befunge"
+    born: "1993（Chris Pressey）"
+    purpose: "2D 网格编程（考古）"
+    risk: "LOW"
+    ext: [b98, bf]
+    sig:
+      pos:
+        - '^\s*[<>^v@#]'
+        - '^\s*[<>^v@#].*[<>^v@#]\s*$'
+        - '^\s*\"\s*[^\"]*\"\s*$'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(LDA|STA|LD)\b'
+      struct:
+        - "二维网格指令；<>^v 方向控制；@ 结束；\" 字符串模式"
+    note: "这是什么：Befunge——二维网格编程语言，<>^v 方向指令在网格上游走，@ 结束，指针在代码上移动。\n历史渊源：1993 年 Chris Pressey 设计（目标是\"让编译器难写\"）；二维 esolang 的开山之作，Funge-2 标准。\n他为什么会在这：CTF 题目、esolang 考古、混淆载荷（Befunge 混淆的恶意代码极端案例）；逆向挑战。\n能否再见他曾经的模样：专用解释器运行；CTF 中作为混淆层。\n危险程度：低——无现实执行能力；作为混淆层出现时代表刻意隐藏。"
+  - id: malbolge
+    family: esoteric
+    name: "Malbolge"
+    born: "1998（Ben Olmstead）"
+    purpose: "最难的编程语言（CTF）"
+    risk: "LOW"
+    ext: [mal, mb]
+    sig:
+      pos:
+        - '^\(<'
+        - '^\(<[jio+*<>=@v/]+'
+        - '^\s*[jio*+<>=@v]/'
+        - '^\s*\w+='
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^\s*(SELECT|INSERT)\b'
+      struct:
+        - "括号包裹；(< 程序开头；字符码 j i o * + < > = @ v /；无注释"
+    note: "这是什么：Malbolge——号称最难编程语言，字符集 jio*+<>=@v/ 加自修改指令，程序写出来几乎没人能读。\n历史渊源：1998 年 Ben Olmstead 设计（以《神曲》地狱篇命名）；首个\"反人类\"语言，写 Hello World 花了两年。\n他为什么会在这：CTF 题目（逆向 Malbolge 程序）、esolang 极致考古；逆向挑战。\n能否再见他曾经的模样：专用解释器运行；CTF 中作为混淆层出现。\n危险程度：低——无现实执行能力；出现即代表极端混淆意图。"
+  - id: vrml
+    family: document
+    name: "VRML 虚拟现实场景"
+    born: "1994（VRML 1.0）"
+    purpose: "三维场景描述/老式 VR 网页"
+    risk: "LOW：纯文本场景描述；可引用外部资源"
+    ext: [wrl, vrml]
+    sig:
+      pos:
+        - '^#VRML V2\.0 utf8'
+        - '^#VRML V1\.0 ascii'
+        - '^\s*(Transform|Group|Shape)\s*\{'
+      neg:
+        - '^\s*(import|from|def|class)\b'
+      struct:
+        - "#VRML 头；Transform/Shape 节点；花括号嵌套"
+    note: "这是什么：VRML——虚拟现实建模语言，纯文本三维场景，#VRML V2.0 utf8 头，90 年代的“网页 3D”标准。
+历史渊源：1994 年 VRML 1.0 发布（基于 Open Inventor），1997 年 2.0 成 ISO 标准；后被 X3D 取代，是 Web3D 先驱。
+他为什么会在这：老式 VR 内容、工程场景文件、数字博物馆资源；分析多为考古或提取场景结构。
+能否再见他曾经的模样：文本编辑器直接读；FreeWRL/X3D 浏览器可渲染回 3D。
+危险程度：低——纯文本无执行能力；但 Inline/Anchor 可引用外部资源，注意 URL 指向。"
+  - id: subtitle_ass
+    family: special_text
+    name: "ASS/SSA 字幕"
+    born: "1996（SSA 4.0）/2002（ASS）"
+    purpose: "影视字幕脚本"
+    risk: "LOW：纯文本字幕；可被播放器解析执行样式指令"
+    ext: [ass, ssa]
+    sig:
+      pos:
+        - '^\[Script Info\]'
+        - '^\[V4\+? Styles\]'
+        - '^Dialogue:\s*\d+'
+      neg:
+        - '^\[(Section|Unit|Interface)\]'
+      struct:
+        - "[Script Info] 头；Dialogue: 对话行；事件/样式分段"
+    note: "这是什么：ASS/SSA——高级字幕脚本，[Script Info] 头 + Dialogue: 事件行，支持卡拉 OK/样式/特效指令。
+历史渊源：1996 年 SSA 4.0 由 CS 工作室发布，2002 年 ASS 扩展；至今是 Anime 字幕组的标准格式。
+他为什么会在这：影视字幕文件；逆向分析中出现多为捆绑包携带或下载残留，本身无执行能力。
+能否再见他曾经的模样：文本编辑器直接读；Aegisub 可编辑渲染预览。
+危险程度：低——纯文本；个别播放器样式指令有解析风险，但极罕见。"
+  - id: pam_netpbm
+    family: special_text
+    name: "Netpbm 文本图像（PBM/PGM/PPM/PAM）"
+    born: "1988（Netpbm 工具链）"
+    purpose: "便携位图/灰度/彩色/任意图"
+    risk: "LOW：纯文本图像头；数据段二进制"
+    ext: [pam, pbm, pgm, ppm]
+    sig:
+      pos:
+        - '^P[1-7]\s'
+        - '^P[1-7]\r\n'
+      neg:
+        - '^%!PS'
+        - '^BM'
+        - '^\x89PNG'
+      struct:
+        - "P1-P7 魔数字母 + 宽度/高度/最大值参数"
+    note: "这是什么：Netpbm——最简便携图像格式族，P1-P6 是 PBM/PGM/PPM（1-2 值位图/灰度/彩色），P7 是 PAM（任意图）。
+历史渊源：1988 年 Jef Poskanzer 的 Netpbm 工具链定义，UNIX 图像处理的“通用语”，几乎所有图像库都支持。
+他为什么会在这：老脚本输出、科学计算可视化、嵌入式测试图；分析它是数据处理残留。
+能否再见他曾经的模样：文本头直接读尺寸；ImageMagick 可转任意格式。
+危险程度：低——无执行能力；头后二进制段可能藏载荷，分析时检查数据段。"
+  - id: postscript_pfa
+    family: document
+    name: "PostScript Type1（ASCII）"
+    born: "1985（Adobe Type 1）"
+    purpose: "轮廓字体（ASCII 文本版）"
+    risk: "LOW-MEDIUM：字体文本；恶意字体历史漏洞"
+    ext: [pfa]
+    sig:
+      pos:
+        - '^%!FontType1'
+        - '^%!PS-AdobeFont'
+      neg:
+        - '^\x00'
+        - '^BM'
+      struct:
+        - "%!FontType1 头；eexec 加密段；ASCII hex 数据"
+    note: "这是什么：PostScript Type1——Adobe 轮廓字体，%!FontType1 头，含 eexec 加密的字形数据；.pfa 是 ASCII 文本版（.pfb 为二进制版）。
+历史渊源：1985 年 Adobe 随 PostScript 发布 Type 1，90 年代桌面印刷标准；2000 年后被 TrueType/OpenType 取代。
+他为什么会在这：老排版系统、字体包、印刷厂遗留；分析多为字体考古或恶意字体排查。
+能否再见他曾经的模样：文本打开可见结构；FontForge 可转 OTF/TTF。
+危险程度：中——恶意字体（T1 解析漏洞）历史上真实存在，老系统解析 eexec 段时需隔离。"
+  - id: mbox_mail
+    family: special_text
+    name: "mbox 邮箱"
+    born: "1979（BSD Mail）"
+    purpose: "UNIX 邮箱存储格式"
+    risk: "MEDIUM：邮件文本；钓鱼/恶意附件载体"
+    ext: [mbox]
+    sig:
+      pos:
+        - '^From\s+\S+\s+\w{3}\s+\w{3}\s+\d{1,2}\s+\d{1,2}:\d{2}:\d{2}'
+        - '^Return-Path:\s*\S+'
+      neg:
+        - '^From:\s'
+        - '^Subject:\s'
+      struct:
+        - "From_ 分隔行（From 发件人 星期 月 日 时间）；Return-Path 头"
+    note: "这是什么：mbox——最古老的邮箱格式，一封封邮件以 From_ 分隔行串成一个文本文件，从 1979 年 BSD Mail 一直用到今天。
+历史渊源：1979 年随 BSD 邮件系统诞生，成为 UNIX 邮箱事实标准；Gmail 早期导出、各类邮件归档仍在用。
+他为什么会在这：邮件导出、取证镜像、钓鱼样本压缩包；分析它是数字取证的高价值目标。
+能否再见他曾经的模样：文本直接读；Thunderbird/Mutt 可导入查看完整邮件。
+危险程度：中——邮件本体常携带钓鱼链接与恶意附件，分析时逐封检查 URL 与附件类型。"
+  - id: gettext_po
+    family: special_text
+    name: "gettext PO 翻译"
+    born: "1995（GNU gettext）"
+    purpose: "软件国际化翻译文件"
+    risk: "LOW：纯文本翻译；无执行能力"
+    ext: [po]
+    sig:
+      pos:
+        - '^msgid\s+'
+        - '^msgstr\s+'
+        - '^#\.?\s*'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '^From\s'
+      struct:
+        - "msgid/msgstr 成对；#. 注释；po 头含 MIME-Version"
+    note: "这是什么：gettext PO——GNU 国际化翻译文件，msgid（原文）/msgstr（译文）成对，是 Linux 软件本地化的通用格式。
+历史渊源：1995 年 GNU gettext 工具链定义，至今是开源软件翻译的事实标准；编译后成 .mo。
+他为什么会在这：软件语言包目录；分析它可还原软件界面文案，或发现恶意翻译覆盖（罕见）。
+能否再见他曾经的模样：文本直接读；Poedit 可视化编辑。
+危险程度：低——纯文本；与 .mo 成对出现，重点看 msgstr 是否有异常长字符串。"
+  - id: ldif_ldap
+    family: data_exchange
+    name: "LDIF 目录交换"
+    born: "1993（RFC 2849）"
+    purpose: "LDAP 目录数据交换"
+    risk: "LOW：纯文本目录记录；凭据/敏感属性载体"
+    ext: [ldif]
+    sig:
+      pos:
+        - '^dn:\s*\S'
+        - '^version:\s*1\s*$'
+        - '^(uid|cn|mail|objectClass):\s*\S'
+      neg:
+        - '^From\s'
+        - '^msgid'
+      struct:
+        - "dn: 记录头；属性: 值 每行一条；空行分隔记录"
+    note: "这是什么：LDIF——LDAP 目录交换格式，dn: 开头一条条目录记录，属性: 值逐行列出，是目录数据的文本导出。
+历史渊源：1993 年随 LDAP 规范定义（RFC 2849），企业目录（AD/OpenLDAP）导出/备份的标准。
+他为什么会在这：目录导出、用户数据迁移、取证中的账户导出；分析时注意 userPassword 等敏感属性。
+能否再见他曾经的模样：文本直接读；ldapmodify 可导入。
+危险程度：低-中——纯文本；若含 userPassword（哈希或明文）即高价值敏感数据。"
+  - id: kindle_clippings
+    family: special_text
+    name: "Kindle 笔记剪贴"
+    born: "2007（Kindle 固件）"
+    purpose: "电子书划线笔记导出"
+    risk: "LOW：纯文本读书笔记；无执行能力"
+    ext: [clippings]
+    sig:
+      pos:
+        - '^=========='
+        - '^[\w\s（）()\-——]+\s*\([^)]*Amazon Kindle[^)]*\)\s*$'
+      neg:
+        - '^From\s'
+        - '^dn:\s'
+      struct:
+        - "========== 分隔线；书名（作者）头；位置/日期行"
+    note: "这是什么：Kindle 笔记——Kindle 的 My Clippings.txt 同类结构，书名/位置/日期 + 划线正文，========== 分隔每条。
+历史渊源：2007 年 Kindle 发布后固件内置划线与笔记导出，clippings 是 Kindle 阅读数据的标准形态。
+他为什么会在这：Kindle 设备导出、读书笔记分享包；分析多为数据整理与取证（阅读痕迹）。
+能否再见他曾经的模样：文本直接读；Calibre 可整理归档。
+危险程度：低——纯文本；阅读痕迹数据，隐私敏感但无执行风险。"

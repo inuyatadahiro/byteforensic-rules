@@ -1,0 +1,205 @@
+# =====================================================================
+# maldoc_signals.yaml —— 恶意文档信号词典 v1（SCHEMA 试点本）
+# 序列法医引擎 | 2026-09-16
+#
+# 【SCHEMA 约定 —— 冻结前试点，跑通后 pe_struct / container_risks /
+#   timestamp_rules 沿用同一结构】
+#   analyzer : 分析器注册名（必须与 AnalyzerDispatcher 一致）
+#   family   : 触发该分析器的家族键（引擎冻结取值：data/image/archive/
+#              exec/doc/text/audio/video）
+#   gate     : 门控级别（L0/L1 任何级别都跑；L2/L3 仅类别确定后跑）
+#   signals  : 信号列表
+#     id     : 信号 ID（evidence 块的词典引用键）
+#     name   : 人类可读名
+#     scope  : pdf | ole | ooxml | generic（子格式范围）
+#     risk   : LOW | MEDIUM | HIGH | CRITICAL（引擎只透传，不判级）
+#     where  : 结构/位置提示（引擎据此定位）
+#     note   : 知识库四段式（这是什么/历史渊源/为何在此/如何处理）
+#
+# 【字段门控】所有字段可选。解析器必须防御缺失字段（getOrNull 语义），
+#   新增字段不影响旧解析器；风险级改档只改本文件。
+# =====================================================================
+
+analyzer: maldoc
+family: [doc]
+gate: "L2"
+
+signals:
+  # ======================= PDF =======================
+  - id: pdf_openaction_js
+    name: "PDF 打开即执行 JavaScript"
+    scope: pdf
+    risk: "CRITICAL"
+    where: "文档目录 /OpenAction 与 /JavaScript(/JS) 同时存在"
+    note: "这是什么：PDF 打开动作（OpenAction）直接触发内嵌 JavaScript——用户一打开文档脚本就运行，无需任何交互。\n历史渊源：2000s-2010s 恶意 PDF 泛滥期的头号形态，Adobe Reader 0day（CVE-2009-0658 等）配合 OpenAction+JS 构成钓鱼附件主力；至今仍是水坑与鱼叉攻击的经典载荷。\n为何在此：正常 PDF 极少带 OpenAction+JS 组合；出现即指向攻击意图，无论脚本内容看起来多无害。\n如何处理：提取 JS 文本分析（多数是混淆的 exp 或下载器）；隔离环境中用 pdfid/pdf-parser 类工具展开，勿在真实 Reader 打开。"
+  - id: pdf_launch_action
+    name: "PDF Launch 启动外部程序"
+    scope: pdf
+    risk: "CRITICAL"
+    where: "动作树 /Launch 项"
+    note: "这是什么：PDF Launch 动作可在打开时启动外部程序（Windows 的 calc 到任意 exe），是文档逃逸到系统执行的最直接通道。\n历史渊源：Launch 动作从 PDF 1.1 就有，本意是文档内嵌外部资源按钮；因直接映射到操作系统执行，成为恶意 PDF 的经典 POC 与钓鱼载荷。\n为何在此：正常业务 PDF 几乎不用 Launch；出现即高危，即使参数看似无害。\n如何处理：记录被启动路径与参数；绝不在真实环境触发，沙箱中验证。"
+  - id: pdf_aa_actions
+    name: "PDF 附加动作（Additional Actions）"
+    scope: pdf
+    risk: "HIGH"
+    where: "页面/文档对象 /AA 字典"
+    note: "这是什么：附加动作（/AA）把脚本绑定到页面打开、关闭、鼠标事件等，无需文档级 OpenAction 也能在查看器渲染时触发。\n历史渊源：恶意 PDF 作者用它绕过\"只查 /OpenAction\"的检测——页面级 AA 在部分查看器中翻页即触发。\n为何在此：正常 PDF 的 AA 极少见（表单交互才用）；与 JS 组合出现即攻击信号。\n如何处理：枚举所有对象字典中的 /AA，列出绑定事件与动作类型，逐条提取脚本。"
+  - id: pdf_js_any
+    name: "PDF 存在 JavaScript（无触发动作）"
+    scope: pdf
+    risk: "MEDIUM"
+    where: "任意对象中的 /JavaScript(/JS) 流"
+    note: "这是什么：文档任意位置存在 JavaScript 流，即使未绑定触发动作。\n历史渊源：PDF 脚本本用于表单校验与交互（Acrobat 的文档级 JS API）；恶意样本常先铺 JS 再挂触发点，静态扫描只看\"有没有 JS\"是第一道闸。\n为何在此：正常 PDF 带 JS 的比例极低；无触发点的 JS 也可能是攻击链待挂载的部分。\n如何处理：全部 JS 流提取列出（数量/长度/位置），有则进一步还原其调用目标（app.* API、util.*、shell 相关）。"
+  - id: pdf_embedded_file
+    name: "PDF 嵌入文件"
+    scope: pdf
+    risk: "MEDIUM"
+    where: "/EmbeddedFile 流（含 /EF 引用）"
+    note: "这是什么：PDF 可内嵌任意文件（附件），查看器可提取或自动打开。\n历史渊源：嵌入文件是 PDF 分发副件的合法功能，也是恶意载荷（shellcode、dropper、钓鱼附件本体）的常见载体。\n为何在此：钓鱼 PDF 常内嵌可执行/脚本/文档作为攻击链下一环。\n如何处理：列出嵌入文件清单（名称/大小/类型/压缩方式），对嵌入体单独跑格式识别。"
+  - id: pdf_richmedia
+    name: "PDF 嵌入多媒体（RichMedia）"
+    scope: pdf
+    risk: "MEDIUM"
+    where: "/RichMedia 对象"
+    note: "这是什么：RichMedia 注解用于嵌入 Flash/多媒体，是 Acrobat 与 Flash 联动的历史通道。\n历史渊源：2010s 的 Flash 漏洞浪潮（CVE-2010-2883 等）以 RichMedia PDF 为分发载体，至今老样本库中大量存在。\n为何在此：现代业务 PDF 不再嵌入 Flash；出现即遗产攻击面或历史样本。\n如何处理：识别内嵌 Flash 版本与漏洞代际，按 Flash 恶意样本流程分析。"
+  - id: pdf_xfa
+    name: "PDF XFA 表单"
+    scope: pdf
+    risk: "MEDIUM"
+    where: "/XFA 对象（XML 表单架构）"
+    note: "这是什么：XFA 是 Adobe 的动态表单架构（XML），曾被用于 CVE-2013-0641 等利用链，也是合法电子表单的组件。\n为何在此：恶意 PDF 用 XFA 藏脚本/载荷时，静态扫描 XFA 需要展开 XML 子树，比普通 JS 更绕。\n如何处理：提取 XFA 数据包（常见 2-4 个子流），展开 XML 查脚本与外部引用。"
+  - id: pdf_jbig2
+    name: "PDF JBIG2 图像流"
+    scope: pdf
+    risk: "MEDIUM"
+    where: "/JBIG2Decode 过滤器"
+    note: "这是什么：JBIG2 是有损二值图像压缩标准，PDF 用它压缩扫描件/传真图。\n历史渊源：JBIG2 解码器漏洞 CVE-2009-0658 让恶意 PDF 可\"图片里藏代码\"；且 JBIG2 编码本身可构造任意数据（连 0-day 都从它出过）。\n为何在此：扫描件 PDF 正常使用；与脚本/触发动作共存时按攻击链部件处理。\n如何处理：正常扫描件可忽略；异常组合（JBIG2+JS+OpenAction）转高危。"
+  - id: pdf_names_js
+    name: "PDF Names 树中的 JavaScript"
+    scope: pdf
+    risk: "HIGH"
+    where: "/Names 树的 /JavaScript 子树"
+    note: "这是什么：命名树（Names）可注册具名 JavaScript，配合 GoTo/OpenAction 跳转执行，比直接挂 JS 更隐蔽。\n历史渊源：恶意 PDF 用命名 JS 藏执行点，常规关键词扫描易漏（/JS 在子树深处）。\n为何在此：正常 PDF 不用具名 JS；出现即绕过尝试信号。\n如何处理：展开 Names 树列出具名脚本与引用它的动作。"
+  - id: pdf_encrypted_js
+    name: "PDF 加密 + 脚本组合"
+    scope: pdf
+    risk: "HIGH"
+    where: "/Encrypt 字典 + 任意 JS 流"
+    note: "这是什么：文档加密（口令/证书）与脚本共存——静态扫描看不到加密后的流内容。\n历史渊源：恶意 PDF 用加密藏 payload，让无口令的静态分析空手而归；部分样本口令为空但策略加密，多数扫描器不展开。\n为何在此：业务加密 PDF 极少带 JS；组合出现 = 静态绕过设计。\n如何处理：提示\"加密+脚本\"组合；尝试空口令/已知口令展开，否则标记需动态分析。"
+  - id: pdf_objstm_heavy
+    name: "PDF 对象流重度压缩"
+    scope: pdf
+    risk: "LOW"
+    where: "对象流（/ObjStm）占比异常"
+    note: "这是什么：对象流把多个对象打包压缩，是 PDF 1.5 起的合法优化。\n历史渊源：恶意 PDF 用多层压缩/对象流嵌套藏特征字符串，抬高静态扫描成本。\n为何在此：大量对象流本身不危险，但配合其他信号时是混淆证据。\n如何处理：作为\"混淆倾向\"旁证与其他信号叠加计权，不单独告警。"
+  - id: pdf_producer_anomaly
+    name: "PDF 元数据异常"
+    scope: pdf
+    risk: "LOW"
+    where: "Info 字典 /Producer /Creator 缺失或伪造"
+    note: "这是什么：PDF Info 字典声明生成工具；生成器名是溯源旁证。\n历史渊源：正常 PDF 必有 Producer；攻击者常清空或伪造（冒充 MS Word 生成）。\n为何在此：Producer 与真实结构不符（如声称 Word 生成却含 JS）是矛盾证据。\n如何处理：作为旁证输出；与真实生成器指纹（字体/结构习惯）对照。"
+  - id: pdf_uri_action
+    name: "PDF URI 动作"
+    scope: pdf
+    risk: "LOW"
+    where: "动作树 /URI 项"
+    note: "这是什么：URI 动作在交互时打开链接，是 PDF 超链接的底层实现。\n历史渊源：钓鱼 PDF 用它跳转钓鱼站/下载页，比直接嵌载荷更\"干净\"。\n为何在此：正常文档超链接常见；与 OpenAction 绑定（打开即跳转）才高危。\n如何处理：列出全部外链并做域名侧检查；绑定自动触发时升级告警。"
+  # ======================= OLE（doc/xls/ppt 二进制） =======================
+  - id: ole_vba_present
+    name: "OLE 含 VBA 宏"
+    scope: ole
+    risk: "MEDIUM"
+    where: "VBA 项目目录流（VBA/Project、\u0000VBA\u0000 签名）"
+    note: "这是什么：OLE 复合文档内嵌 VBA 工程（宏），双击文档即随宿主执行。\n历史渊源：宏病毒是 PC 病毒史的第一大族（1995 年 Concept 宏病毒起）；至今办公文档宏仍是企业渗透与钓鱼的第一入口。\n为何在此：正常企业文档带宏比例低；出现即需按宏分析流程走，无论宏内容看起来多无害。\n如何处理：列出宏模块清单；提取 VBA 源码（doc 需先解 obfuscation）；重点看自动执行宏与 API 调用。"
+  - id: ole_auto_macro
+    name: "OLE 自动触发宏"
+    scope: ole
+    risk: "HIGH"
+    where: "AutoOpen / AutoExec / Document_Open / Workbook_Open / Auto_Close 等"
+    note: "这是什么：自动宏在文档打开/关闭时无需用户操作即运行（Word 的 AutoOpen、Excel 的 Workbook_Open、PPT 的 Auto_Open）。\n历史渊源：宏病毒与恶意宏的标准入口；恶意文档几乎必用自动宏挂执行链。\n为何在此：正常宏用于工具化办公，自动宏极少；出现即高危。\n如何处理：优先提取自动宏源码全文，逐个列出其调用的 API 与外部动作。"
+  - id: ole_exec_primitives
+    name: "OLE 宏含执行原语"
+    scope: ole
+    risk: "HIGH"
+    where: "CreateObject / WScript.Shell / Shell / FileSystemObject / URLDownloadToFile 等"
+    note: "这是什么：宏内调用系统执行/文件/网络对象，是宏从\"文档逻辑\"到\"系统行为\"的桥。\n历史渊源：恶意宏下载器（Downloader）标准配方：CreateObject(WScript.Shell) + URLDownloadToFile + Shell 执行。\n为何在此：正常宏极少触碰这些 API；命中即基本坐实恶意。\n如何处理：列出全部执行原语调用及参数；提取下载 URL/写入路径。"
+  - id: ole_obfuscation
+    name: "OLE 宏混淆特征"
+    scope: ole
+    risk: "MEDIUM"
+    where: "Chr( 拼接 / StrReverse / 大量 & 连接 / Base64 解码函数"
+    note: "这是什么：宏内字符串拼接/反转/编码解码，使静态文本扫描看不到明文。\n历史渊源：恶意宏从 2000s 起用 Chr() 拼字符串绕杀软；如今演进出 Base64/多轮解码。\n为何在此：正常宏代码可读，混淆即回避意图。\n如何处理：作为恶意概率加成信号；还原解码链后重新扫描明文特征。"
+  - id: ole_xlm_macro
+    name: "OLE XLM 宏（Excel 4.0）"
+    scope: ole
+    risk: "HIGH"
+    where: "EXCEL 4.0 宏表 / ExecuteExcel4Macro 调用"
+    note: "这是什么：XLM 是 Excel 4.0 时代的宏语言，存于宏表而非 VBA 工程，无 VBA 特征可扫。\n历史渊源：恶意样本用 XLM 绕\"检测 VBA\"的扫描器，2017 年后大量出现（XLM 钓鱼/勒索载荷）；EXCEL4 宏函数（EXEC/CALL/REGISTER）可直接执行。\n为何在此：现代正常工作簿不使用 XLM；出现即高度可疑。\n如何处理：提取宏表单元格公式；识别 EXEC/CALL/REGISTER 等执行函数。"
+  - id: ole_equation_native
+    name: "OLE 公式编辑器对象（Equation Native）"
+    scope: ole
+    risk: "MEDIUM"
+    where: "Equation Native 流（Eqt 对象）"
+    note: "这是什么：公式编辑器（Equation Editor）的嵌入对象流，老 Office 自带组件。\n历史渊源：CVE-2017-11882 等公式编辑器栈溢出漏洞，让恶意 OLE 文档通过 Eqt 对象静默执行——2017 年 Office 漏洞利用的明星载体。\n为何在此：正常文档几乎不含 Equation Native；出现即遗产漏洞面。\n如何处理：按 CVE-2017-11882 家族特征核对流内容（MTEF 头 + 溢出偏移）。"
+  - id: ole_embedded_object
+    name: "OLE 嵌入对象（Ole10Native）"
+    scope: ole
+    risk: "MEDIUM"
+    where: "Ole10Native 流 / 嵌入 OLE 对象"
+    note: "这是什么：OLE 文档可内嵌其他 OLE 对象（嵌入文件/表格/可执行）。\n历史渊源：恶意文档用嵌入对象藏第二阶段载荷（内嵌 exe 或另一个恶意文档）。\n为何在此：正常文档嵌入对象少；出现即需提取分析。\n如何处理：列出嵌入对象清单；提取内嵌体单独跑格式识别与哈希。"
+  - id: ole_encrypted_macro
+    name: "OLE 宏加密（保护工程）"
+    scope: ole
+    risk: "MEDIUM"
+    where: "VBA 工程加密标志（保护视图绕过）"
+    note: "这是什么：VBA 工程设置密码保护后源码加密存储，静态工具读不到明文。\n历史渊源：恶意宏作者用工程保护拖延分析；也有\"加密宏+弱口令\"的经典戏码。\n为何在此：正常宏保护少见；加密宏 + 自动执行组合 = 高可疑。\n如何处理：提示需解保护/动态提取；尝试空口令与常见口令，失败则标记动态分析。"
+  - id: ole_external_link
+    name: "OLE 外部链接"
+    scope: ole
+    risk: "LOW"
+    where: "外部引用/链接字段"
+    note: "这是什么：文档对外部文件/URL 的引用（链接字段、外部源）。\n历史渊源：恶意文档用外部链接拉取远程模板/载荷（如 2017 年\"远程模板注入\"）。\n为何在此：正常文档外链少；与外联行为组合时是攻击链线索。\n如何处理：列出全部外部引用目标；按域名/IP 侧做威胁对照。"
+  - id: ole_dde
+    name: "OLE DDE 字段"
+    scope: ole
+    risk: "HIGH"
+    where: "DDEAUTO / DDE 命令字段"
+    note: "这是什么：DDE（动态数据交换）字段可让文档请求外部程序执行命令。\n历史渊源：CVE-2017-0199 后 DDE 钓鱼盛行——Word 文档内嵌 DDEAUTO cmd 执行，无需宏，2017-2018 年 Office 钓鱼主力之一。\n为何在此：现代文档不用 DDE；出现即攻击载荷。\n如何处理：提取 DDE 命令全文；记录目标程序与参数。"
+  - id: ole_suspicious_module
+    name: "OLE 可疑宏模块名"
+    scope: ole
+    risk: "HIGH"
+    where: "模块名含 Shell / Download / Inject / Payload 等"
+    note: "这是什么：VBA 工程模块命名包含执行/下载/注入类关键词。\n历史渊源：恶意宏作者命名常直白（Module1 里放 DownloadAndRun）；模块名是低成本强信号。\n为何在此：正常模块名是业务描述；恶意命名出现即加分。\n如何处理：作为加成信号与其他宏信号叠加，不单独定性。"
+  # ======================= OOXML（docx/xlsx/pptx） =======================
+  - id: ooxml_vba_bin
+    name: "OOXML 含 vbaProject.bin"
+    scope: ooxml
+    risk: "HIGH"
+    where: "word/vbaProject.bin 或 xl/vbaProject.bin"
+    note: "这是什么：现代 Office（docx/xlsx/pptx）本质是 ZIP，宏以 vbaProject.bin（OLE 封装 VBA）存放在包内。\n历史渊源：Office 2007 起宏文档用此结构；恶意宏从老 OLE 迁移到 OOXML 包，检测点变为 ZIP 内条目。\n为何在此：OOXML 带 vbaProject.bin = 带宏；无宏的普通 docx 绝无此条目。\n如何处理：从 ZIP 中提取 vbaProject.bin 后按 OLE VBA 流程继续（模块/自动宏/执行原语）。"
+  - id: ooxml_external_rels
+    name: "OOXML 外部关系"
+    scope: ooxml
+    risk: "MEDIUM"
+    where: "*.rels 中的 External Relationship"
+    note: "这是什么：OOXML 包通过 .rels 声明对外部资源（URL/文件）的引用。\n历史渊源：\"远程模板注入\"（2017）即用 external rels 指向攻击者服务器上的宏模板，诱导打开即拉取执行。\n为何在此：正常文档外部关系极少；出现即攻击链线索。\n如何处理：列出全部外部关系目标与类型；标记指向非常规域名的条目。"
+  - id: ooxml_docx_package
+    name: "OOXML 包结构异常"
+    scope: ooxml
+    risk: "LOW"
+    where: "缺少 [Content_Types].xml / 条目路径异常"
+    note: "这是什么：合法 OOXML 必须含 [Content_Types].xml 与根关系；结构缺失说明包被手工构造或损坏。\n历史渊源：手工构造的恶意 OOXML 常漏标准条目；也有\"伪装 docx 的 zip\"。\n为何在此：结构异常是构造痕迹证据。\n如何处理：作为旁证输出；核对包内条目与声明的 Content-Type 一致性。"
+  # ======================= 通用 =======================
+  - id: doc_mismatch_ext
+    name: "文档扩展名与真实格式不符"
+    scope: generic
+    risk: "HIGH"
+    where: "魔数判定格式 ≠ 扩展名声明的格式"
+    note: "这是什么：文件真实格式（魔数/结构判定）与扩展名不一致。\n历史渊源：钓鱼附件的经典伪装——exe 改名 pdf、HTML 改名 docx，诱骗用户按扩展名信任。\n为何在此：扩展名伪装是社工第一环；命中即提示\"按真实格式处理\"。\n如何处理：报告真实格式与扩展名对照；若真实格式为可执行/脚本则直接高危。"
+  - id: doc_high_entropy_embedded
+    name: "文档内嵌高熵数据段"
+    scope: generic
+    risk: "MEDIUM"
+    where: "文档流中熵 > 7.5 的连续段"
+    note: "这是什么：文档内部存在高熵（近似随机）连续数据段，正常文本/结构数据不具备。\n历史渊源：内嵌 shellcode、加密载荷、压缩 payload 均为高熵；熵扫描是文档恶意内容的通用探针。\n为何在此：正常文档的图片/压缩对象也有高熵，需结合位置判断（脚本流内/嵌入对象内更可疑）。\n如何处理：输出高熵段偏移与长度；结合其他信号定级，不单独定性。"

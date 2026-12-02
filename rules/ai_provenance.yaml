@@ -1,0 +1,449 @@
+# AI 生成溯源说明词典
+# 用途：报告里「AI 生成指纹」区块的文案来源。检测数据在 provenance.yaml → ai_image_markers，
+#      本文件负责解释——怎么发现的、什么原理、为什么不能百分百确定、可能是谁生成的、怎么去除。
+# 硬约束：MiniYaml 不支持多行标量（> 与 |），所有长文本一律单行双引号。
+# 原则：只陈述可验证的事实；不确定的地方明确标注为不确定。
+
+version: "1.0"
+generated: "2026-09-15"
+
+# ============================================================
+# 一、我们是怎么发现的
+# ============================================================
+detection_methods:
+  -
+    id: c2pa_container
+    name: "C2PA 内容凭证容器"
+    where: "JPEG APP11(0xFFEB) / PNG caBX 块 / WebP 与 AVIF 的 JUMBF box / MP4 的 moov"
+    how: "读文件里的 JUMBF 容器，取出内嵌的 C2PA manifest"
+    strength: "high"
+    explain: "C2PA（内容来源与真实性联盟）是一套开放标准，让生成工具在产出文件时写入一份可验证的来源声明，记录由谁生成、用什么工具生成、经过哪些编辑。Gemini、DALL-E、Firefly 等主流生成器都已接入。这份声明被塞在一个叫 JUMBF 的容器里，挂在图片的元数据区——JPEG 放在 APP11 段，PNG 放在 caBX 块。"
+    why: "这不是我们猜的，是生成器自己写进去的自述。"
+
+  -
+    id: c2pa_assertion
+    name: "C2PA 断言字段"
+    where: "C2PA manifest 内部"
+    how: "在声明里找 digitalSourceType 等标准字段"
+    strength: "high"
+    explain: "manifest 内部按规范填写断言。其中 digitalSourceType 是国际新闻电信理事会（IPTC）定义的受控词表，专门标注内容的生成方式：trainedAlgorithmicMedia 表示完全由 AI 生成；compositeWithTrainedAlgorithmicMedia 表示以真实影像为底、由 AI 增强或合成；compositeSynthetic 表示混合内容里含 AI 成分。"
+    why: "这三个值是规范里的标准取值，生成器按规范填写，语义明确。"
+
+  -
+    id: generator_declaration
+    name: "生成器自述"
+    where: "C2PA 的 claim_generator 字段"
+    how: "拿声明里的生成器名去比对已知名单"
+    strength: "high"
+    explain: "生成器会在 claim_generator 里写下自己的名字，例如 Google C2PA Core Generator Library、DALL-E 3、Adobe Firefly。这等于文件在自我介绍：我是谁生成的。"
+    why: "直接命中的是生成器自己写的名字，不是推测。"
+
+  -
+    id: tc260_signal
+    name: "TC260 隐式标识（中国国标）"
+    where: "四种载体——JPEG 的 EXIF UserComment、PNG 的自定义 chunk（type=AIGC）、XMP 的 XMP-TC260 命名空间、以及字节系额外签的 C2PA"
+    how: "在采样内搜标识关键词（TC260 / ContentProducer / AIGC chunk type），命中后取出附录 E 的 JSON 字段"
+    strength: "medium"
+    explain: "中国《人工智能生成合成内容标识办法》自 2025-09-01 施行，配套国标 GB 45438-2025 把隐式标识的格式、字段、载体全部定死。国内已过审的生成服务（豆包、即梦、通义万相、混元、文心一言）按同一格式打标，所以不存在西方那种各厂商自定混乱。标识本体是一段固定字段的 JSON：Label 是分级位（1=内容属于 AI 生成合成，2=可能，3=疑似），ContentProducer 是生成服务提供者（名称或统一社会信用代码），ProduceID 是内容唯一制作编号，ContentPropagator 与 PropagateID 留给传播平台填写。注意 XMP 载体里的 JSON 以 HTML 实体转义形态存储（&quot;Label&quot; 而不是 \"Label\"），明文搜不到，取值时必须同时兼容两种形式。"
+    why: "与 C2PA 同理，是生成方按国标自己写进去的。但这套标识没有密码学签名——实测把 Label 从 1 改成 0 不会引起任何告警，所以命中只能判「疑似」，权重封顶低于 C2PA。"
+
+  -
+    id: tc260_tamperable
+    name: "为什么 TC260 命中只算「疑似」"
+    where: "TC260 标识本身"
+    how: "对标记字段的可篡改性做评估"
+    strength: "medium"
+    explain: "C2PA 的声明带密码学签名链，改一个字节就验不过。TC260 这套标识是明文字段，没有签名保护——Label 可以被改成 0 或整段删除，改动后文件照常打开、没有任何报错。这意味着「检出 TC260」是强信号（普通文件不会平白无故带这些字段），但「没检出」完全不能反推内容真实，而「Label=1」本身也不能当作不可辩驳的证据。"
+    why: "把不可靠性说在前面，比事后被用户发现更值得信任。"
+
+  -
+    id: xmp_signals
+    name: "XMP 元数据字段"
+    where: "图片的 XMP 区块"
+    how: "在 XMP 里找 AI 相关字段"
+    strength: "medium"
+    explain: "XMP 是 Adobe 主导的元数据格式，很多工具都会写。AI 相关字段包括：photoshop:Credit 写成 Made with Google AI；IPTC 在 2025.1 版新增的 AISystemUsed（用了哪个 AI 系统）、AISystemVersionUsed（版本）、AIPromptInformation（生成用的提示词）。"
+    why: "这些字段带明确的 AI 语义，但属于各厂商自行填写，规范性不如 C2PA。"
+
+  -
+    id: png_param_chunks
+    name: "PNG 生成参数块"
+    where: "PNG 的 tEXt / iTXt 块"
+    how: "在文本块里找 key 为 parameters、prompt、sd-metadata 的条目"
+    strength: "high"
+    explain: "本地部署的生成工具会把完整参数写进 PNG 文本块：Stable Diffusion WebUI（Automatic1111）写一个 parameters 块，里面连提示词、模型哈希、采样器、步数、CFG、随机种子都在；ComfyUI 写一个 prompt 块，内容就是工作流 JSON。"
+    why: "这类参数块是本地生成工具的固定行为，普通人拍照不可能产生。"
+
+  -
+    id: exif_software
+    name: "EXIF 软件标识"
+    where: "EXIF 的 Software 字段"
+    how: "比对已知的生成工具名"
+    strength: "medium"
+    explain: "部分生成器（尤其是不写 C2PA 的早期版本）只在 EXIF Software 里留个名字，例如 Midjourney、Stable Diffusion、NovelAI。"
+    why: "属于旁证——EXIF Software 字段本身任何人都能改，不是强证据。"
+
+  -
+    id: filename_pattern
+    name: "文件名特征"
+    where: "文件名本身"
+    how: "匹配已知的导出命名规则"
+    strength: "low"
+    explain: "平台和工具导出时会留下固定命名，例如 Gemini 网页版导出的文件常叫 Gemini_Generated_Image_xxx.jpg。"
+    why: "只是弱提示，单独不作为证据——文件名可以随意改。"
+
+  -
+    id: pixel_watermark
+    name: "像素级隐水印（SynthID）"
+    where: "像素数据本身"
+    how: "需要厂商的解码器才能读出"
+    strength: "unknown"
+    explain: "Google DeepMind 的 SynthID 把水印直接编进像素，不依赖元数据，所以裁剪、重编码、截图都带不走它。但它的问题同样明显：解码器未公开，第三方无法在本地验证。"
+    why: "我们只能提示可能含水印，无法给出验证结论。"
+
+  -
+    id: visible_watermark
+    name: "可见水印（国内合规显式标识）"
+    where: "画面右下角等固定位置，肉眼可见"
+    how: "字节层不做模板匹配，只作存在性提示；识别需要图像解码层"
+    strength: "unknown"
+    explain: "《人工智能生成合成内容标识办法》要求显式标识与隐式标识并存：隐式标识写进元数据（TC260），显式标识直接画在画面上。国内厂商的显式标识都在画面右下角——豆包是一条半透明文字条，即梦是四芒星加「即梦AI」字样的 wordmark。这类水印肉眼就能看见，不需要任何工具。"
+    why: "它与元数据标识是两条独立的链：裁掉水印不会动到元数据，删掉元数据也不会动到水印，报告里必须分开说，免得用户以为处理了一处就干净了。"
+
+  -
+    id: producer_code_rule
+    name: "ContentProducer 编码规则"
+    where: "TC260:AIGC JSON 的 ContentProducer 字段"
+    how: "按固定位长切分取值，再拿机构码反查厂商"
+    strength: "medium"
+    explain: "ContentProducer 允许填服务提供者名称，也允许填编码。编码规则（阿里云官方指南引用《网络安全标准实践指南》）是：2 位格式定义码固定 00 + 1 位主体类型（1 组织 / 2 个人）+ 1 位绑码标识（组织用统一社会信用代码时为 1）+ 18 位统一社会信用代码 + 1 位用途（1 生产合成 / 2 内容传播）+ 4 位服务或模型编号。实测通义万相的 001191330106MA2CFLDG4R10001 完全吻合：00 + 1 + 1 + 91330106MA2CFLDG4R（浙江杭州）+ 1 + 0001。"
+    why: "两种形态并存——有厂商老老实实填机构码（001191 开头），豆包直接填品牌名 doubao，所以反查必须同时支持编码与品牌名，且要做前缀匹配（库里可能只收到机构码前缀）。"
+
+# ============================================================
+# 二、为什么不能百分之百确定
+# ============================================================
+limits:
+  -
+    id: screenshot_strips
+    title: "截图会剥离全部元数据"
+    detail: "截图只保留屏幕上看得见的像素，所有元数据（C2PA、XMP、EXIF、PNG 文本块）一概不带。这是最彻底的剥离方式，也是日常最常见的。"
+    impact: "一张 AI 生成图截图之后就再也查不出来。"
+
+  -
+    id: platform_transcode
+    title: "平台转码会重写文件"
+    detail: "微信、微博、社交平台、图片托管站通常会对上传的图片重新编码，压缩画质的同时把原有元数据丢掉，有时还会换上平台自己的版权信息。"
+    impact: "经过一次平台往返，原始生成标记基本不剩。"
+
+  -
+    id: re_edit
+    title: "二次编辑会清掉来源信息"
+    detail: "用 Photoshop、GIMP 等工具打开再另存，编辑器通常不会保留原来的 C2PA manifest。加滤镜、裁剪、调色都可能触发重写。"
+    impact: "即使只做了一点修改，来源声明也可能整块消失。"
+
+  -
+    id: generator_not_implemented
+    title: "不是所有生成器都写标记"
+    detail: "C2PA 需要生成器主动接入。很多工具（尤其是开源与本地部署方案）默认不写任何来源声明；部分厂商只在特定版本、特定渠道才写入。"
+    impact: "有标记能说明是 AI；没有标记不能说明不是。"
+
+  -
+    id: user_removed
+    title: "用户可以主动清除"
+    detail: "元数据是文件的一部分，用 exiftool 之类的工具一条命令就能全部删掉，把图片另存为不含元数据也是常规操作。"
+    impact: "标记的缺失本身就是常态，不能反推内容真实。"
+
+  -
+    id: text_match_false_positive
+    title: "文本匹配存在假阳性"
+    detail: "我们的检测靠字节串匹配。如果一张普通照片的元数据里恰好出现 DALL-E、Midjourney 这样的词——比如摄影师的备注里提到了它——也会被判为命中。"
+    impact: "单一弱信号命中时，我们会标注为疑似而不是断言。"
+
+  -
+    id: forgeable
+    title: "标记是可以伪造的"
+    detail: "C2PA 的完整性依赖密码学签名，但签名需要可信证书；未签名的 manifest 可以被人手工写入。也就是说，一份声称由 AI 生成的声明本身也可能是假的。"
+    impact: "反向同样成立——声称是 AI 不等于真的是 AI。"
+
+  -
+    id: two_standards
+    title: "标识体系不是一套，而是两套并行"
+    detail: "国际上是 C2PA（内容来源与真实性联盟），国内是 TC260 / GB 45438-2025。国内厂商基本只写后者，国外厂商基本只写前者，少数两头都写。只覆盖一套，就会对另一套体系的产出物完全失明。"
+    impact: "检测必须两套都做，否则会漏掉半个世界的 AI 内容。"
+
+  -
+    id: producer_code_unstandardized
+    title: "厂商编码没按同一套规则填"
+    detail: "国标允许 ContentProducer 填服务提供者名称或统一社会信用代码，结果两种形态并存：通义万相填标准机构码 001191330106MA2CFLDG4R10001，豆包直接填品牌名 doubao，另有一批厂商标 0011914403 这类不完整前缀。同一条规则下三种写法，任何单一匹配方式都会漏。"
+    impact: "我们的反查同时支持完整编码、前缀码与品牌名；但库里没有的厂家编码一律只显示原始值，不猜厂商——宁可不认，也不编一个厂名给用户。"
+
+  -
+    id: watermark_two_chains
+    title: "可见水印与元数据标识是两条独立的链"
+    detail: "显式标识画在画面上，隐式标识写在元数据里，两者互不依赖。裁掉右下角水印不影响元数据，用 exiftool 删元数据也不会让画面上的字条消失。很多人只处理了其中一处，就以为清理干净了。"
+    impact: "报告把两种水印分开陈述，并各自给出对应手段，不合并成一句话。"
+
+  -
+    id: watermark_unverifiable
+    title: "像素水印我们验证不了"
+    detail: "SynthID 这类方案把水印编进像素，检测需要厂商的解码器。解码器未公开，我们既无法确认水印存在，也无法否认它存在。"
+    impact: "报告中只作提示，不给结论。"
+
+# ============================================================
+# 三、这可能是哪个 AI 产出的
+# 匹配方式：优先用「观测到的 ContentProducer 原始值 / claim_generator 原始值」
+#          去比对 code（支持前缀与品牌名），命中即定；未命中显示原始值、不猜。
+#          提示性文字（SynthID 等通用说明）不得进入匹配源。
+# ============================================================
+generators:
+  -
+    vendor: "字节跳动"
+    code: "doubao|jimeng|0011914403"
+    products: "豆包 / 即梦 Dreamina"
+    media: "image"
+    signals: "TC260 隐式标识（ContentProducer=doubao 实测；即梦为 0011914403 前缀机构码）；右下角可见水印（豆包文字条 / 即梦 wordmark）；豆包另带 C2PA（签发者 ByteDance Volcano Engine）"
+    note: "国内痕迹最全的一家：可见水印 + TC260 + C2PA 三套齐上。"
+  -
+    vendor: "阿里云"
+    code: "001191330106MA2CFLDG4R10001|wan"
+    products: "通义万相 Wan / 通义千问"
+    media: "image"
+    signals: "TC260 隐式标识，ContentProducer=001191330106MA2CFLDG4R10001（机构码，18 位信用代码指向浙江杭州阿里系主体）"
+    note: "编码规范最标准的一家，机构码能反推出主体所在地。"
+  -
+    vendor: "Google"
+    code: "google c2pa core generator library|gemini_|made with google ai"
+    products: "Gemini/Imagen"
+    media: "image"
+    signals: "claim_generator=Google C2PA Core Generator Library；XMP photoshop:Credit=Made with Google AI；文件名含 Gemini_Generated_Image"
+    note: "以上为观测到对应字段时才成立；SynthID 像素水印仅作提示、无法本地验证。"
+  -
+    vendor: "OpenAI"
+    code: "dall-e|gpt-image|sora"
+    products: "DALL-E/ChatGPT/Sora"
+    media: "image"
+    signals: "claim_generator=DALL-E；EXIF Software 含 DALL-E；C2PA 由 OpenAI 签发"
+    note: "早期 DALL-E 只在 EXIF 留名，新版走 C2PA。"
+  -
+    vendor: "Adobe"
+    code: "adobe firefly"
+    products: "Firefly/Photoshop 生成填充"
+    media: "image"
+    signals: "claim_generator=Adobe Firefly；EXIF Software 含 Adobe Firefly"
+    note: "用 Photoshop 生成填充处理过的真实照片，落在以真实影像为底、AI 增强一类。"
+  -
+    vendor: "Microsoft"
+    code: "bing image creator|microsoft designer"
+    products: "Bing Image Creator/Designer/Copilot"
+    media: "image"
+    signals: "claim_generator 含 Bing Image Creator 或 Microsoft Designer"
+    note: "痕迹以 C2PA 为主。"
+  -
+    vendor: "xAI"
+    code: "grok|aurora"
+    products: "Grok/Aurora"
+    media: "image"
+    signals: "自定义 XMP 加密 prompt 字段"
+    note: "未走标准 C2PA，靠私有 XMP 字段识别。"
+  -
+    vendor: "Stability AI"
+    code: "stable diffusion|sd xl|sd3"
+    products: "Stable Diffusion 系列"
+    media: "image"
+    signals: "PNG tEXt 块 key=parameters（A1111）；PNG iTXt 块 key=prompt（ComfyUI）；EXIF Software 含 Stable Diffusion"
+    note: "本地部署方案不写 C2PA，参数块信息量最大。"
+  -
+    vendor: "Midjourney"
+    code: "midjourney"
+    products: "Midjourney"
+    media: "image"
+    signals: "EXIF Software 含 Midjourney"
+    note: "不写 C2PA，只能靠 EXIF 旁证。"
+  -
+    vendor: "NovelAI"
+    code: "novelai"
+    products: "NovelAI"
+    media: "image"
+    signals: "PNG tEXt 块 key=sd-metadata；EXIF Software 含 NovelAI"
+    note: "沿用 Stable Diffusion 系参数块写法。"
+  -
+    vendor: "Suno"
+    code: "sunoai"
+    products: "Suno"
+    media: "audio"
+    signals: "TC260 隐式标识（ContentProducer=sunoai，品牌名形式）；ProduceID=generate- 开头"
+    note: "音频生成头部厂商；编码为品牌名形式，与豆包同模式。"
+  -
+    vendor: "Udio"
+    code: "udio"
+    products: "Udio"
+    media: "audio"
+    signals: "TC260 隐式标识（ContentProducer=udio 预期，待实测）"
+    note: "音频生成；编码未公开实测，待回源。"
+  -
+    vendor: "快手"
+    code: "kling|可灵"
+    products: "可灵 Kling"
+    media: "video"
+    signals: "TC260 隐式标识（编码未公开实测）；画面右下角可见水印"
+    note: "视频生成头部；编码值待回源。"
+  -
+    vendor: "生数科技"
+    code: "vidu"
+    products: "Vidu"
+    media: "video"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "视频生成；编码值待回源。"
+  -
+    vendor: "爱诗科技"
+    code: "pixverse"
+    products: "PixVerse"
+    media: "video"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "视频生成；阿里 B 轮投资；编码值待回源。"
+  -
+    vendor: "腾讯"
+    code: "hunyuan|混元"
+    products: "混元"
+    media: "image"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "编码值待回源。"
+  -
+    vendor: "百度"
+    code: "ernie|wenxin|文心"
+    products: "文心一格/文心一言"
+    media: "image"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "编码值待回源。"
+  -
+    vendor: "智谱"
+    code: "cogview|chatglm"
+    products: "CogView/ChatGLM/清影"
+    media: "image"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "编码值待回源。"
+  -
+    vendor: "MiniMax"
+    code: "hailuo|minimax|abab"
+    products: "海螺 AI/Hailuo"
+    media: "video"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "编码值待回源。"
+  -
+    vendor: "月之暗面"
+    code: "kimi"
+    products: "Kimi"
+    media: "text"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "编码值待回源。"
+  -
+    vendor: "DeepSeek"
+    code: "deepseek"
+    products: "DeepSeek"
+    media: "text"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "编码值待回源。"
+  -
+    vendor: "阶跃星辰"
+    code: "step|跃问"
+    products: "Step/跃问"
+    media: "image"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "编码值待回源。"
+  -
+    vendor: "商汤"
+    code: "sensechat|日日新|秒画"
+    products: "日日新/秒画"
+    media: "image"
+    signals: "TC260 隐式标识（编码未公开实测）"
+    note: "编码值待回源。"
+
+# ============================================================
+# 四、怎么去掉这些标记（思路级说明）
+# 原则：只讲「常规方法类别」与「效果」，不给具体工具/命令/参数步骤。
+#       media 字段限定适用文件类型(image/audio/video/all)。
+#       ⚠ 合规边界：AI 生成内容标识受《人工智能生成合成内容标识办法》
+#       约束，擅自移除可能违规；本工具定位取证分析，不提供移除能力，
+#       清除标记会破坏来源证据。
+# ============================================================
+removal_methods:
+  -
+    id: screenshot
+    name: "截图（画面重取）"
+    media: "image"
+    how: "重新截取画面另存"
+    effect: "元数据全部丢失"
+    difficulty: "最容易"
+    residual: "像素水印仍在，截不掉"
+    note: "日常最常见的传播形态，也是为什么流传的 AI 图大多查无痕迹。"
+  -
+    id: re_encode
+    name: "重新编码"
+    media: "all"
+    how: "打开后重新编码另存为通用格式"
+    effect: "元数据大多丢失，部分方案保留 ICC 等附属块"
+    difficulty: "容易"
+    residual: "像素/音频水印视方案而定，通常仍在"
+    note: "属于常规媒体处理，画质有轻微损失。"
+  -
+    id: strip_metadata
+    name: "元数据清理"
+    media: "all"
+    how: "使用通用元数据清理工具清空元数据段"
+    effect: "精确删除全部元数据，媒体数据不动"
+    difficulty: "容易（命令行工具）"
+    residual: "像素/音频水印仍在"
+    note: "同一条路也用于隐私保护（去拍摄地点与设备信息）。"
+  -
+    id: platform_roundtrip
+    name: "平台往返"
+    media: "all"
+    how: "经社交平台上传再下载"
+    effect: "平台转码时丢弃原有元数据，换上平台自己的"
+    difficulty: "最容易"
+    residual: "像素/音频水印仍在"
+    note: "代价是画质被平台压缩，且带上平台处理痕迹。"
+  -
+    id: metadata_editor
+    name: "元数据编辑"
+    media: "all"
+    how: "用图形化工具逐项编辑或删除字段"
+    effect: "可控留删"
+    difficulty: "中等"
+    residual: "像素/音频水印仍在"
+    note: "适合需要保留部分元数据（如版权信息）的场景。"
+  -
+    id: visible_crop
+    name: "裁剪或修补可见水印"
+    media: "image"
+    how: "裁掉水印区域，或用修补类手段覆盖"
+    effect: "画面层面的水印消失"
+    difficulty: "容易"
+    residual: "元数据标识（TC260/C2PA/XMP）一点没动，仍可检出"
+    note: "针对右下角显式标识（豆包/即梦等）；与元数据是两条独立链，只裁水印不算清理干净。"
+  -
+    id: audio_transform
+    name: "常规音频处理"
+    media: "audio"
+    how: "重采样、重编码、变速变调等常规处理"
+    effect: "可能破坏较脆弱的音频水印"
+    difficulty: "中等"
+    residual: "元数据标识仍在；强水印是否存活不确定"
+    note: "音频隐水印（如 SynthID 音频）强度因方案而异，无法一概而论。"
+  -
+    id: pixel_level
+    name: "像素重建"
+    media: "all"
+    how: "加噪、重绘、超分辨率重建、生成式重绘等"
+    effect: "有机会破坏像素/音频级水印"
+    difficulty: "困难"
+    residual: "不确定——SynthID 声称能抵抗一定程度的图像处理"
+    note: "唯一可能对付像素水印的思路；普通元数据方法对它无效。"
+
+# ============================================================
+# 结论口径（报告固定文案）
+# ============================================================
+verdict_wording:
+  hit: "检测到 AI 生成痕迹，来源与判据见下"
+  miss: "未检测到 AI 生成痕迹 —— 但这不等于确认非 AI"
+  miss_detail: "截图、平台转码、二次编辑与主动清除都会剥离这些标记，而多数生成器默认根本不写。所以没检测到只说明我们没有证据，不说明图片来自相机。"

@@ -1,0 +1,1242 @@
+# =====================================================================
+# syntax_sig_tier1.yaml —— 判别式语法签名库（Tier 1 核心）
+# 2026-09-16  |  序列法医引擎  |  v1
+#
+# 设计原则（判别式，不是匹配式）：
+#   pos   正特征：命中加分（regex, 多行模式）
+#   neg   负特征：命中强排除（-3 权重），是防误判的关键
+#   struct 结构约束：命中则要求满足（不满足降级）
+# 核心规则：config_kvp 系家族全部声明「代码关键字即排除」，
+#   否则 tscn/脚本/DSL 会因 [段头] 撞 INI 误判。
+#
+# 引擎侧：全家族同时打分，取最高分；分差 < 阈值时按 detect_order 兜底。
+# =====================================================================
+
+version: 1
+
+sigs:
+  # ==========================================================
+  # 配置/键值对（误判重灾区：一切 [段头] 都会撞这里）
+  # ==========================================================
+  - id: ini
+    family: config_kvp
+    name: "INI 配置"
+    born: "1980s（Windows 3.x 配置）"
+    purpose: "软件/系统/游戏配置文件"
+    risk: "LOW：纯键值配置；但可被宿主程序加载，恶意条目可能触发敏感行为"
+    ext: [ini, cfg, conf, inf, desktop, url]
+    sig:
+      pos:
+        - '^\s*\[[^\]]+\]\s*$'
+        - '^\s*[A-Za-z0-9_.\-]+\s*=\s*\S'
+        - '^\s*;'
+      neg:
+        - '^\s*(var|def|func|function|class|extends|import|using|namespace)\s+\w'
+        - '\{[^\n]*\}'
+        - '^\s{2,}\S'
+        - '^\s*(Exec|Restart|WantedBy|After|Description)\s*='
+      struct:
+        - "段头 [] 闭合；键值对行首无缩进"
+    note: "这是什么：INI 配置——最古老的键值对配置格式，段头 [中括号] 括起分区，键=值一行一条，从上世纪 Windows 3.x 一直活到今天。\n历史渊源：1980 年代随 Windows 3.x 普及，几乎所有 Windows 软件、游戏、老系统配置都靠它；ini 即 \"initialization\"，理念是让用户能直接改文本调配置，是图形界面时代最早的\"人类可读配置\"。\n他为什么会在这：配置类文件几乎必然存在——软件目录、用户目录、游戏存档旁边；逆向分析时它常是定位程序行为开关（调试标志、隐藏功能、恶意持久化项）的第一站。\n能否再见他曾经的模样：任何文本编辑器都能打开，记事本即可；改坏大不了删掉让程序重建，但分析时先看有没有可疑的 Run/启动项或加密值。\n危险程度：低——纯键值，本身不执行；但宿主程序可能加载恶意条目（如自启动路径），分析时留意键名和值指向的可执行位置。"
+
+  - id: java_properties
+    family: config_kvp
+    name: "Java Properties"
+    born: "1995（JDK 1.0）"
+    purpose: "Java 应用配置（键值对，无段头）"
+    risk: "LOW"
+    ext: [properties, props]
+    sig:
+      pos:
+        - '^\s*[A-Za-z0-9_.\-]+\s*=\s*\S'
+        - '^\s*#'
+      neg:
+        - '^\s*\['
+        - '^\s*(var|def|func|class|import)\s+\w'
+        - '\{[^\n]*\}'
+      struct:
+        - "无 [段头]（区别于 INI）；键值对无缩进"
+    note: "这是什么：Java Properties——Java 生态的键值对配置，等号或冒号分隔，中文常写成 \\uXXXX 转义，一行一条。\n历史渊源：1995 年随 Java 诞生，用于 JVM 应用的配置文件与国际化资源包（.properties 是 ResourceBundle 的后备格式）；“# 或 ! 开头是注释”的惯例也来自这里。\n他为什么会在这：安卓应用（Android 本身是 Java 系）、老 Java 服务端、Gradle 工程里常见；分析 APK 资源时可能遇到。\n能否再见他曾经的模样：文本编辑器直接打开；\\uXXXX 需要工具还原成中文看真实值；注意属性名如 db.password、api.key 是敏感信息高发区。\n危险程度：中——配置文件本身不执行，但可能藏数据库口令、API 密钥、内网地址；逆向时优先翻。"
+
+  - id: hosts_fstab
+    family: config_kvp
+    name: "hosts/fstab 系统表"
+    born: "1980s（Unix）"
+    purpose: "主机名映射/挂载表"
+    risk: "LOW；但 hosts 被恶意改写可劫持流量"
+    ext: [hosts, fstab, mtab]
+    sig:
+      pos:
+        - '^\s*\d{1,3}(\.\d{1,3}){3}\s+\S'
+        - '^\s*(/dev/|UUID=|LABEL=)'
+        - '^\s*#'
+      neg:
+        - '^\s*\['
+        - '^\s*(var|def|func)\s+\w'
+      struct:
+        - "行首 IP 或设备路径；无缩进嵌套"
+    note: "这是什么：hosts/fstab 系统表——主机名映射表和文件系统挂载表，Linux/Windows 内核级读取的关键文本配置。\n历史渊源：hosts 源自 ARPANET 时代（1980s 前），互联网还没 DNS 时靠它做域名解析，至今保留为最高优先级的本地解析；fstab 是 Unix 的挂载清单，源自 1970s。\n他为什么会在这：系统目录（/etc/hosts、/etc/fstab）被导出/备份/取证镜像时出现；恶意软件常改 hosts 劫持域名（银行、更新服务器）。\n能否再见他曾经的模样：文本编辑器打开；hosts 里出现可疑 IP+域名映射（尤其是支付/银行/更新域）就是劫持证据，比对官方 hosts 基线即可定位。\n危险程度：中高——hosts 被改是经典持久化/流量劫持手法；取证时它的时间戳和内容改动是重要线索。"
+
+  - id: nginx_conf
+    family: config_kvp
+    name: "Nginx/Apache 配置"
+    born: "2004（Nginx）"
+    purpose: "Web 服务器配置（指令+块）"
+    risk: "MEDIUM：配置错误可致服务暴露/路径穿越"
+    ext: [conf]
+    sig:
+      pos:
+        - '^\s*(server|location|upstream|http|events)\s*\{'
+        - '^\s*(listen|server_name|root|proxy_pass|allow|deny)\s+\S'
+        - '^\s*#'
+      neg:
+        - '^\s*\['
+        - '^\s*(var|def|func|class)\s+\w'
+      struct:
+        - "指令 + 花括号块；无分号语言结构"
+    note: "这是什么：Nginx/Apache 配置——Web 服务器的主配置或站点配置，指令行+大括号块，server/location 段控制路由。\n历史渊源：Apache 1995 年开源统治 Web 十年；Nginx 2004 年以事件驱动架构接管高并发场景，如今全球三成以上站点跑 Nginx。\n他为什么会在这：服务器被攻破后的取证现场、容器镜像、备份配置里；攻击者常往配置里塞反向代理、重定向、恶意 location 规则。\n能否再见他曾经的模样：编辑器打开检查 server_name、proxy_pass、location 的 rewrite；恶意配置多表现为指向陌生 IP 的 proxy_pass 或偷加的上游块。\n危险程度：中高——错误配置=开放代理/路径穿越；被篡改的配置=流量劫持后门，取证必查项。"
+
+  - id: unreal_ini
+    family: game_dsl
+    name: "Unreal Engine 配置"
+    born: "1998（Unreal 1）"
+    purpose: "UE 游戏配置（标准 INI 变体，[/Script/] 段）"
+    risk: "MEDIUM：被游戏引擎加载，插件/模组入口"
+    ext: [ini]
+    sig:
+      pos:
+        - '^\s*\[/Script/|^\s*\[/Engine/|^\s*\[/Game/'
+        - '^\s*\+?[A-Za-z0-9_.]+='
+        - '^\s*;'
+      neg:
+        - '^\s*(var|def|func|function)\s+\w'
+      struct:
+        - "段头 + 键值对；键可带 + 前缀（追加语义）"
+    note: "这是什么：Unreal Engine 配置——虚幻引擎的 ini 风格配置文件，[段头] 下键=值，通常带 UnrealEngineVersion 等专属键。\n历史渊源：Epic Games 1998 年发布虚幻引擎，UE 用 ini 做工程与运行时配置，从虚幻 1 到虚幻 5 延续至今；也用于玩家存档和模组设置。\n他为什么会在这：UE 游戏的项目目录、Saved/Config 文件夹；逆向游戏、分析模组、游戏取证时常见。\n能否再见他曾经的模样：编辑器打开；注意 [/Script/...] 段的类配置项，恶意模组会改这里注入逻辑或改存档作弊。\n危险程度：低中——配置不执行，但被篡改可改变游戏行为/加载路径；分析模组时留意引用的外部路径。"
+
+  # ==========================================================
+  # 数据交换（JSON/YAML/TOML/CSV —— 文本层最常见）
+  # ==========================================================
+  - id: json
+    family: data_exchange
+    name: "JSON"
+    born: "2001（Douglas Crockford）"
+    purpose: "数据交换/配置文件/API 载荷"
+    risk: "LOW：纯数据；但反序列化漏洞（如 unsafe eval）是高危面"
+    ext: [json, geojson, har]
+    sig:
+      pos:
+        - '^\s*\{'
+        - '\"[^\"]+\"\s*:'
+        - '^\s*\}'
+      neg:
+        - "^\\s*[A-Za-z0-9_]+\\s*:\\s*\\S"      # YAML 样式无引号键
+        - "^\\s*[A-Za-z0-9_]+\\s*="              # INI 样式
+        - "^---"
+      struct:
+        - "引号键 + 冒号；花括号配对；无缩进语义"
+    note: "这是什么：JSON——JavaScript Object Notation，花括号+键值对+数组的通用数据交换格式，今天互联网数据交换的事实标准。\n历史渊源：2001 年 Douglas Crockford 从 JavaScript 对象字面量提炼而来，定位是\"比 XML 更轻的传输格式\"；2013 年起 ECMA-404 标准化，如今 API、配置、存档全用它。\n他为什么会在这：任何联网应用、配置文件、游戏存档、浏览器数据都可能出现；分析时它是信息密度最高的数据结构。\n能否再见他曾经的模样：任何编辑器可读，格式化后更清晰；解析失败先查是不是 JSONC/带注释变体或超大嵌套。\n危险程度：中——数据本身不执行，但恶意软件用它做 C2 通信载荷（命令、回传数据）；JSON 注入/原型污染是 Web 侧经典攻击面。"
+
+  - id: yaml
+    family: data_exchange
+    name: "YAML"
+    born: "2001（Clark Evans）"
+    purpose: "配置/Kubernetes/CI/CD/注解"
+    risk: "MEDIUM：!! 标签反序列化（YAML 炸弹/代码执行）历史高危"
+    ext: [yaml, yml]
+    sig:
+      pos:
+        - '^\s*[A-Za-z0-9_\-.]+\s*:\s*\S'
+        - '^\s*-\s+\S'
+        - '^\s*#'
+        - "^---"
+      neg:
+        - "\"[^\"]+\"\\s*:"                        # JSON 样式引号键
+        - '^\s*\{'
+        - "^\\s*[A-Za-z0-9_]+\\s*="                # INI 样式
+      struct:
+        - "键值对冒号分隔；列表 - 前缀；缩进语义（2/4 空格）"
+    note: "这是什么：YAML——YAML Ain't Markup Language，用缩进表达嵌套结构的配置格式，冒号+空格定义键值，破折号定义列表。\n历史渊源：2001 年由 Clark Evans 等人设计，目标是\"比 JSON 更像人类写的配置\"；如今 Docker/K8s/CI 流水线/Ansible 全用它，是 DevOps 的事实标准。\n他为什么会在这：容器编排、CI 配置、应用配置（docker-compose.yml、k8s manifest）里；恶意场景中 Kubernetes 渗透、供应链投毒配置都长这样。\n能否再见他曾经的模样：编辑器打开，注意缩进决定结构；小心别名锚点（&/*）——解析时可能触发复杂对象构造攻击（如 PyYAML 反序列化 RCE）。\n危险程度：中高——YAML 反序列化漏洞（CVE 历史一堆）能把配置变成代码执行；分析陌生 YAML 时警惕 !!python/object 这类显式标签。"
+
+  - id: toml
+    family: data_exchange
+    name: "TOML"
+    born: "2013（Tom Preston-Werner）"
+    purpose: "现代项目配置（Cargo/Cargo.toml、pyproject）"
+    risk: "LOW"
+    ext: [toml]
+    sig:
+      pos:
+        - '^\s*\[[^\]]+\]\s*$'
+        - '^\s*[A-Za-z0-9_.\-]+\s*=\s*["\'']'
+        - '^\s*#'
+      neg:
+        - "^\\s*\\S+\\s*:\\s*\\S"                  # 不是冒号分隔
+        - '^\s*(var|def|func|class)\s+\w'
+      struct:
+        - "段头 + 键=值（等号必须）；区分于 INI 的 = 两侧无空格要求"
+    note: "这是什么：TOML——Tom's Obvious Minimal Language，段头+键=值+数组/内联表，注释用 #，目标是\"一眼可读的配置\"。\n历史渊源：2013 年 Tom Preston-Werner（GitHub 创始人）设计，因 Cargo.toml/pyproject.toml 的采用而流行，是 Rust 与 Python 生态的配置标准。\n他为什么会在这：Rust/Python 项目的配置文件、发行版打包元数据；分析开源项目、审计依赖时常见。\n能否再见他曾经的模样：编辑器打开；注意它区分 \"引号字符串\" 和裸值，与 INI 的差异就在等号两侧的空格规则。\n危险程度：低——纯配置，无执行面；但里面的路径/命令字段值得留意。"
+
+  - id: csv
+    family: data_exchange
+    name: "CSV/TSV"
+    born: "1970s（RFC 4180 2005）"
+    purpose: "表格数据交换/导出"
+    risk: "LOW；公式注入（=cmd）与 CSV 注入是安全面"
+    ext: [csv, tsv]
+    sig:
+      pos:
+        - '^[^\n,]+,[^\n,]+'
+        - '^\s*\"[^\"]*\",'
+        - '^[^\t]+\t[^\t]+'
+      neg:
+        - "^\\s*[A-Za-z0-9_]+\\s*[=:]\\s*\\S"     # 键值对样式
+        - '^\s*\[|^\s*\{|^\s*<'
+      struct:
+        - "每行等列数（引擎可校验）"
+    note: "这是什么：CSV/TSV——逗号或制表符分隔的表格数据，一行一条记录，纯文本承载结构化数据。\n历史渊源：1970s 随关系数据库与电子表格普及，是数据交换最朴素的形态；RFC 4180 直到 2005 年才标准化，此前各软件各写各的。\n他为什么会在这：导出数据、账单、通讯录、取证导出的表（如浏览器历史、短信记录）都可能是 CSV。\n能否再见他曾经的模样：Excel/WPS 打开或文本查看；注意公式注入——单元格以 = 开头可能在 Excel 中执行，恶意 CSV 会这么干。\n危险程度：中——CSV 公式注入（CVE 系列）是钓鱼常用手法，=cmd|'/c ...' 这类单元格要当心；导出取证数据时别在危险环境直接双击。"
+
+  # ==========================================================
+  # 标记语言
+  # ==========================================================
+  - id: xml
+    family: markup
+    name: "XML"
+    born: "1996（W3C）"
+    purpose: "标记/配置/文档/SVG 等"
+    risk: "MEDIUM：XXE（外部实体）是经典注入面；XSLT 可执行"
+    ext: [xml, xaml, plist, svg, xslt, wsdl, pom]
+    sig:
+      pos:
+        - '^\s*<\?xml'
+        - '^\s*<[a-zA-Z_:][^>]*>'
+        - '^\s*</[a-zA-Z_:][^>]*>'
+      neg:
+        - '^\s*#'
+        - '^\s*[A-Za-z0-9_]+\s*[=:]\s*\S'
+        - '<hta:application'
+        - "\\{[^\\n]*\\}"                           # 排除 CSS/JS 混排
+        - '^\s*<html'
+      struct:
+        - "标签闭合配对；单根元素"
+    note: "这是什么：XML——可扩展标记语言，尖括号标签树，1996 年 W3C 为数据交换设计的\"更严格 HTML\"。\n历史渊源：1996 年诞生，曾试图统一互联网数据交换；后被 JSON 抢走主流地位，但 XAML/plist/SVG/Office 文档/WSDL/Android 布局仍在用。\n他为什么会在这：配置文件、文档（docx 内部就是 XML 包）、Android 资源、SVG 图、老系统数据；逆向安卓 APK 时 manifest 和资源 XML 必看。\n能否再见他曾经的模样：编辑器打开；分析时重点看 DOCTYPE——XXE 漏洞（外部实体注入）能读本地文件/内网探测，是 XML 最经典的攻击面。\n危险程度：中高——XXE 可读文件、SSRF；XSLT 处理可执行代码；恶意 SVG 可携带脚本，取证/审计时先看有没有外部实体引用。"
+
+  - id: html
+    family: markup
+    name: "HTML"
+    born: "1993（Tim Berners-Lee）"
+    purpose: "网页/邮件/文档"
+    risk: "MEDIUM-HIGH：内嵌脚本（XSS/钓鱼页）"
+    ext: [html, htm, xhtml]
+    sig:
+      pos:
+        - '<!DOCTYPE\s+html'
+        - "<html[^>]*>|<body[^>]*>|<head[^>]*>"
+        - "<script[^>]*>|<iframe[^>]*>"
+      neg:
+        - '^\s*<\?xml'
+        - '^\s*[A-Za-z0-9_]+\s*[=:]\s*\S'
+        - '<hta:application'
+      struct:
+        - "标签配对宽松（浏览器容错）；DOCTYPE 可选"
+    note: "这是什么：HTML——超文本标记语言，网页的骨架，标签配对宽松（浏览器容错）。\n历史渊源：1993 年 Tim Berners-Lee 在 CERN 发明，万维网的第一块砖；从静态文档演化到承载 JS/CSS 的应用平台，至今仍是互联网的主体。\n他为什么会在这：网页源码、邮件附件、钓鱼页面、离线存档；恶意场景里 HTML 是钓鱼、挂马、水坑攻击的入口。\n能否再见他曾经的模样：浏览器打开或编辑器查看；先看 script 标签、iframe、meta refresh——恶意页面靠这些做跳转和载荷加载。\n危险程度：中高——内嵌脚本可窃取信息/跳转恶意站点；钓鱼页几乎都是 HTML，分析邮件附件和下载文件时高度警惕。"
+
+  # ==========================================================
+  # 文档/排版
+  # ==========================================================
+  - id: markdown
+    family: document
+    name: "Markdown"
+    born: "2004（John Gruber）"
+    purpose: "文档/README/笔记"
+    risk: "LOW；但内嵌 HTML/链接可钓鱼"
+    ext: [md, markdown, mdx]
+    sig:
+      pos:
+        - '^#{1,6}\s+\S'
+        - '^\s*[-*+]\s+\S'
+        - '^\s*\d+\.\s+\S'
+        - '\[([^\]]*)\]\([^)]*\)'
+      neg:
+        - "^\\s*[A-Za-z0-9_]+\\s*:\\s*\\S"         # YAML front matter 除外
+        - '^\s*<[a-zA-Z][^>]*>'
+      struct:
+        - "无缩进语义；空行分块"
+    note: "这是什么：Markdown——轻量标记语言，井号标题、星号强调、方括号链接，纯文本直出结构。\n历史渊源：2004 年 John Gruber 设计，目标\"易读易写的纯文本格式\"；如今 README、文档、笔记、论坛全用它，程序员的事实写作格式。\n他为什么会在这：项目 README、文档、说明文件；恶意场景中钓鱼 README（伪装安装说明诱导跑命令）在开源投毒里出现过。\n能否再见他曾经的模样：任何编辑器直接读；注意其中的代码块和链接——恶意 README 会诱导复制粘贴执行恶意命令。\n危险程度：低中——本身无执行面，但内容可诱导操作；审计开源项目时先扫 README 里的可疑安装命令。"
+
+  - id: latex
+    family: document
+    name: "LaTeX"
+    born: "1984（Leslie Lamport，基于 TeX 1978）"
+    purpose: "学术论文/科技排版"
+    risk: "LOW-MEDIUM：\\write18 与宏包执行历史漏洞"
+    ext: [tex, sty, cls, bib]
+    sig:
+      pos:
+        - '\\documentclass'
+        - '\\begin\{[a-zA-Z]+\}'
+        - '\\section\{|\\subsection\{'
+        - '^\s*%'
+      neg:
+        - '^\s*#'
+        - '^\s*[A-Za-z0-9_]+\s*[=:]\s*\S'
+        - '<hta:application'
+      struct:
+        - '反斜杠命令；% 注释；\begin/\end 配对'
+    note: "这是什么：LaTeX——基于 TeX 的学术排版语言，反斜杠命令+花括号参数，编译成 PDF 的文档系统。\n历史渊源：1978 年 Donald Knuth 因排版质量不满发明 TeX；1984 年 Leslie Lamport 在其上做 LaTeX，成为学术界论文的事实标准。\n他为什么会在这：论文、报告、简历源码；恶意场景罕见但存在——LaTeX 的 \\write18 可执行系统命令，恶意 .tex 模板会中招。\n能否再见他曾经的模样：编辑器打开，可编译成 PDF；警惕 \\write18、\\input 外部文件、\\usepackage 加载恶意宏包。\n危险程度：中——\\write18 是命令执行面（需 -shell-escape）；LaTeX 投毒在学术圈的钓鱼中真实存在。"
+
+  # ==========================================================
+  # Shell / 宏（高危执行面）
+  # ==========================================================
+  - id: bash
+    family: shell
+    name: "Shell（bash/sh/zsh）"
+    born: "1989（bash；sh 1971）"
+    purpose: "系统脚本/运维/后渗透载荷"
+    risk: "HIGH：直接执行系统命令，恶意载荷重灾区"
+    ext: [sh, bash, zsh, ksh, .bashrc, .zshrc]
+    sig:
+      pos:
+        - "^#!.*(bash|sh|zsh|dash|ksh|ash)"
+        - '^\s*(if|then|fi|for|while|do|done|case|esac|function)\b'
+        - '\$\{?[A-Za-z_][A-Za-z0-9_]*'
+        - '^\s*#!'
+      neg:
+        - "^\\s*(def|class|import|from)\\s+\\w"      # Python
+        - "^\\s*(Get-|Set-|New-|Remove-)"            # PowerShell
+      struct:
+        - "关键字块成对（if/fi、case/esac、do/done）"
+    note: "这是什么：Shell 脚本——bash/sh/zsh 的命令行脚本，shebang 开头，if/for/while + 管道 + 变量组合成自动化。\n历史渊源：1971 年 Thompson shell 起步；1989 年 Brian Fox 为 GNU 写 bash，成为 Linux 默认 shell，是系统管理员的母语。\n他为什么会在这：Linux 系统的自动化脚本、启动项、cron 任务、恶意载荷（恶意 bash 脚本是 Linux 攻击主载体之一）。\n能否再见他曾经的模样：编辑器打开逐行读；恶意脚本常带混淆（base64、变量拼接、下载执行），先看 curl|sh 和 /dev/tcp 这类外联。\n危险程度：高——bash 能执行任意命令；恶意 bash 脚本（挖矿、后门、横向移动）是 Linux 取证最常见对象。"
+
+  - id: powershell
+    family: shell
+    name: "PowerShell"
+    born: "2006（Microsoft）"
+    purpose: "Windows 管理/渗透/免杀"
+    risk: "HIGH：Windows 原生执行面，恶意脚本重灾区（AmSI 绕过话题）"
+    ext: [ps1, psm1, psd1]
+    sig:
+      pos:
+        - "^#!.*pwsh|^#!.*powershell"
+        - '^\s*(Get-|Set-|New-|Remove-|Invoke-|Add-|Out-|Start-|Stop-)\w+'
+        - '^\s*\$[A-Za-z_]\w*\s*='
+        - '^\s*\[CmdletBinding'
+      neg:
+        - '^\s*(def|class|import)\s+\w'
+        - "^\\s*(if|then|fi|esac)\\b"                # bash
+      struct:
+        - "$ 变量；cmdlet 动-名结构；管道 |"
+    note: "这是什么：PowerShell——微软的命令行+脚本框架，cmdlet 用 动词-名词 命名，对象管道，.ps1 脚本。\n历史渊源：2006 年微软为替代 cmd 发布，基于 .NET 框架；2016 年开源跨平台（pwsh），成为 Windows 攻击的\"瑞士军刀\"。\n他为什么会在这：Windows 系统的脚本、运维自动化；恶意场景中是公认的\"无文件攻击\"首选（PowerShell 恶意载荷占 Windows 攻击大半）。\n能否再见他曾经的模样：编辑器打开；重点看 IEX（Invoke-Expression）、DownloadString、Base64 解码、混淆字符串——全是恶意标志。\n危险程度：极高——PowerShell 恶意载荷（Empire、Cobalt Strike 的 PS 版）泛滥；分析时先解码混淆再判断行为。"
+
+  - id: bat_cmd
+    family: macro_autoexec
+    name: "批处理（BAT/CMD）"
+    born: "1981（MS-DOS）"
+    purpose: "Windows 批处理"
+    risk: "HIGH：双击即执行，宏病毒/勒索入口"
+    ext: [bat, cmd, bt]
+    sig:
+      pos:
+        - '^@echo\s+off'
+        - '^\s*(echo|set|if|for|goto|call|start|del|copy|reg)\b'
+        - '^\s*rem\b|^\s*::'
+      neg:
+        - "^#!.*"
+        - '^\s*(def|var|func)\s+\w'
+      struct:
+        - "无缩进语义；命令大写/小写均可；%var% 引用"
+    note: "这是什么：批处理——BAT/CMD 批处理脚本，纯文本命令序列，@echo off 开头，% 变量，GOTO 跳转。\n历史渊源：1981 年随 MS-DOS 出现，是个人电脑最早的自动化方式；Windows 至今兼容，老系统运维和恶搞脚本都靠它。\n他为什么会在这：Windows 目录、软件安装器、压缩包附件；恶意场景中它常是下载器/持久化的一环（schtasks/reg add 自启动）。\n能否再见他曾经的模样：记事本打开逐行看；恶意批处理爱用混淆（字符替换、延迟展开、certutil 下载），先看外联与自启动写入。\n危险程度：中高——能执行任意命令；批处理恶意脚本（尤其配合 certutil/powershell 下载）是邮件附件的常见形态。"
+
+  - id: vbs_vba
+    family: macro_autoexec
+    name: "VBScript/VBA"
+    born: "1996（VBScript）；1993（VBA）"
+    purpose: "Office 宏/脚本（恶意宏重灾区）"
+    risk: "CRITICAL：Office 宏自动执行，恶意载荷最经典入口"
+    ext: [vbs, vbe, bas, cls, frm, vba]
+    sig:
+      pos:
+        - '^\s*(Sub|Function|Dim|Set|Const)\b'
+        - '^\s*(Option Explicit|On Error)'
+        - '\bCreateObject\s*\('
+        - '^\s*'''
+      neg:
+        - '^\s*(def|import)\s+\w'
+        - '^\s*\['
+      struct:
+        - "Sub/End Sub、Function/End Function 配对"
+    note: "这是什么：VBScript/VBA——微软的脚本语言，Basic 语法，VBS 跑在 WSH，VBA 嵌在 Office 宏里。\n历史渊源：1996 年 VBScript 随 IE3 发布；1997 年 VBA 5.0 进入 Office，2000s 的 Melissa/ILOVEYOU 蠕虫让\"宏病毒\"成为时代记忆。\n他为什么会在这：Office 文档宏（钓鱼附件）、Windows 脚本、老系统自动化；恶意宏至今是邮件钓鱼的高频载荷。\n能否再见他曾经的模样：编辑器打开或宏查看器；恶意宏特征：AutoOpen/Workbook_Open 入口、Shell/Download 调用、字符串拼接混淆。\n危险程度：极高——宏病毒历史最悠久且仍在活跃；VBS 恶意脚本（配合 WScript）可执行任意代码，先隔离再分析。"
+
+  # ==========================================================
+  # 解释型通用（恶意载荷高频）
+  # ==========================================================
+  - id: python
+    family: interpreted
+    name: "Python"
+    born: "1991（Guido van Rossum）"
+    purpose: "通用/数据/安全工具/恶意软件（PyInstaller 打包）"
+    risk: "HIGH：任意代码执行；混淆生态成熟"
+    ext: [py, pyw, pyi]
+    sig:
+      pos:
+        - "^#!.*python"
+        - '^\s*(def|class)\s+\w+\s*\('
+        - '^\s*(import|from)\s+[A-Za-z_]+'
+        - "^\\s{4}\\S"                                # 缩进块（关键）
+      neg:
+        - "^\\s*(fi|then|do|done|esac|case)\\b"         # bash
+        - "^\\s*end\\b"                                # ruby/lua
+        - "\\{[^\\n]*\\}"                              # C 系（排除大括号块语言）
+        - '^\s*\.(class|method|locals)'
+      struct:
+        - "缩进定义块；行尾无分号；def/class 后冒号"
+    note: "这是什么：Python——缩进定义代码块的通用编程语言，1991 年 Guido van Rossum 创造，以\"可读性\"为核心理念。\n历史渊源：1991 年发布，\"人生苦短，我用 Python\"；如今 AI/数据/安全工具/渗透脚本的第一语言，恶意软件（PyInstaller 打包）也大量使用。\n他为什么会在这：脚本、工具、安全测试框架（Empire 等）、恶意载荷；安卓取证里可能是 PC 端分析脚本被导入，或 APK 内嵌的 Python 服务。\n能否再见他曾经的模样：编辑器打开；恶意 Python 特征：requests/urllib 外联、base64/exec 混淆、socket 反弹、PyInstaller 解包后的核心 pyc。\n危险程度：高——任意代码执行，混淆生态成熟；先看 import 和网络调用，pyc 文件可反编译还原逻辑。"
+
+  - id: javascript
+    family: web_script
+    name: "JavaScript"
+    born: "1995（Brendan Eich）"
+    purpose: "网页/Node/浏览器扩展/恶意网页脚本"
+    risk: "HIGH：浏览器自动执行；钓鱼/挖矿/混淆生态成熟"
+    ext: [js, mjs, cjs, jsx]
+    sig:
+      pos:
+        - '^\s*(const|let|var)\s+\w+\s*='
+        - '\bfunction\s*\w*\s*\('
+        - '=>\s*[\{\(]'
+        - '^\s*console\.\w+'
+      neg:
+        - "^\\s*(def|import)\\s+\\w+\\s*\\("          # python 差异
+        - "^#!.*"
+      struct:
+        - "大括号块；分号可选；function/=> 配对"
+    note: "这是什么：JavaScript——浏览器与 Node 的脚本语言，function/const/箭头函数，事件驱动。\n历史渊源：1995 年 Brendan Eich 用 10 天设计出来，最初只是网页小脚本；如今是 Web 的通用语言，前后端通吃。\n他为什么会在这：网页、浏览器扩展、Node 应用、恶意载荷；浏览器攻击（XSS、挖矿脚本、偷密码）和勒索页全是 JS。\n能否再见他曾经的模样：编辑器打开；恶意 JS 特征：eval/Function 动态执行、atob/base64、document.cookie 窃取、混淆字符串数组。\n危险程度：高——JS 混淆生态极其成熟（webpack 打包/自研混淆），浏览器恶意脚本取证需要先反混淆再读逻辑。"
+
+  - id: typescript
+    family: web_script
+    name: "TypeScript"
+    born: "2012（Anders Hejlsberg）"
+    purpose: "大型前端工程（JS 超集）"
+    risk: "HIGH（同 JS，编译后即 JS）"
+    ext: [ts, tsx]
+    sig:
+      pos:
+        - '^\s*(interface|type|enum)\s+\w'
+        - ':\s*(string|number|boolean|any|void|unknown)\b'
+        - '^\s*(const|let)\s+\w+\s*:\s*\w+'
+      neg:
+        - '=>\s*[\{\(]'
+      struct:
+        - "类型注解冒号；interface/type 声明"
+    note: "这是什么：TypeScript——JavaScript 的超集，加了类型系统，编译回 JS 执行。\n历史渊源：2012 年微软开源，解决大型 JS 项目维护难；如今前端工程的事实标准，React/Vue 生态默认 TS。\n他为什么会在这：现代前端项目源码、npm 包；供应链投毒里恶意 npm 包源码可能是 TS 写的。\n能否再见他曾经的模样：编辑器打开；类型注解是它的标志（: string、interface），编译后变 JS，分析最终产物按 JS 处理。\n危险程度：中——源码本身不执行，但编译产物是 JS；审计 npm 包时看 postinstall 脚本更关键。"
+
+  - id: php
+    family: interpreted
+    name: "PHP"
+    born: "1995（Rasmus Lerdorf）"
+    purpose: "Web 后端/WebShell 重灾区"
+    risk: "HIGH：WebShell/一句话木马首选"
+    ext: [php, php3, php4, php5, phtml]
+    sig:
+      pos:
+        - '^<\?php'
+        - '^\s*\$[A-Za-z_]\w*\s*'
+        - '^\s*(function|class|namespace|use)\b'
+        - '$\w+\s*->|->\w+\s*\('
+        - '$\w+\s*='
+        - '\b(echo|print|isset|require|include)\b'
+      neg:
+        - "^#!.*"
+      struct:
+        - "<?php 开标签；$ 变量；; 结尾"
+    note: "这是什么：PHP——Web 后端脚本语言，<?php ?> 标签包裹，$ 变量，点号拼接，90 年代动态网页的霸主。\n历史渊源：1995 年 Rasmus Lerdorf 随手写的个人工具，意外成为全球最大动态网站语言（WordPress 的底座）；如今份额下降但存量巨大。\n他为什么会在这：服务器源码、WebShell、CMS 网站文件；恶意场景中 PHP WebShell（一句话木马）是攻破服务器后最常落地的后门。\n能否再见他曾经的模样：编辑器打开；WebShell 特征：eval($_POST)、assert、base64_decode、GIF89a 图片头伪装——识别后门必查。\n危险程度：极高——WebShell/一句话木马重灾区，全球被黑服务器上的头号后门形态；发现即视为服务器已被入侵。"
+
+  - id: ruby
+    family: interpreted
+    name: "Ruby"
+    born: "1995（Yukihiro Matsumoto）"
+    purpose: "Web(Rails)/脚本"
+    risk: "HIGH：Metasploit 载荷 Ruby 版常用"
+    ext: [rb, ruby, rake]
+    sig:
+      pos:
+        - '^\s*(def|class|module|require|attr_)\b'
+        - '^\s*end\b'
+        - '^\s*#'
+        - "=>"
+      neg:
+        - "^\\s*(def|class)\\s+\\w+\\s*\\("            # python 带括号
+        # (python 缩进特征已从 ruby 移除：ruby 也用缩进，end 才是语义边界)
+      struct:
+        - "def/class 无括号参数也可；end 闭合块"
+    note: "这是什么：Ruby——优雅的面向对象脚本语言，everything is an object，end 结束块。\n历史渊源：1995 年松本行弘发布，追求\"程序员幸福感\"；2005 年 Rails 框架让它统治 Web 开发数年（Twitter 早期用 Ruby）。\n他为什么会在这：Ruby 应用、脚本、Gem 包、metasploit 框架（MSF 的模块就是 Ruby 写的）；渗透工具里大量出现。\n能否再见他曾经的模样：编辑器打开；分析 MSF 模块或恶意 Gem 时看 require 和网络调用。\n危险程度：中高——可执行；metasploit 生态让 Ruby 在安全领域常见，恶意 Gem 投毒也出现过。"
+
+  - id: perl
+    family: interpreted
+    name: "Perl"
+    born: "1987（Larry Wall）"
+    purpose: "文本处理/系统管理/后渗透脚本"
+    risk: "HIGH"
+    ext: [pl, pm, t]
+    sig:
+      pos:
+        - '^\s*use\s+\w+'
+        - '^\s*(sub|my|our|local)\b'
+        - '\$[A-Za-z_]\w*\s*[=;]'
+        - '^\s*#'
+      neg:
+        - "^#!.*(bash|sh)"
+        - '^\s*(def|class)\s+\w+'
+      struct:
+        - "$/@/% 变量前缀；use 导入；sub 定义"
+    note: "这是什么：Perl——\"胶水语言\"，正则内建、符号变量（$@%），文本处理之王。\n历史渊源：1987 年 Larry Wall 发布，统治 90 年代 CGI 与系统管理；\"There's more than one way to do it\"（TMTOWTDI）是其哲学。\n他为什么会在这：老系统脚本、CGI 遗留、系统管理工具；恶意场景中 Perl 反向 shell 在老旧 Linux 系统（未装 python）上常见。\n能否再见他曾经的模样：编辑器打开；看 socket/exec/system 调用，Perl 一句话反弹 shell 是经典。\n危险程度：中高——可执行任意命令；老系统上的 Perl 恶意脚本（尤其配合 socket）要重视。"
+
+  - id: lua
+    family: interpreted
+    name: "Lua"
+    born: "1993（PUC-Rio）"
+    purpose: "游戏脚本/嵌入（WoW/Nginx/Wireshark）"
+    risk: "MEDIUM-HIGH：嵌入宿主可被滥用"
+    ext: [lua, luac]
+    sig:
+      pos:
+        - '^\s*(function|local|end|return|require)\b'
+        - "--"
+        - '^\s*local\s+\w+\s*='
+      neg:
+        - "^\\s*(def|class|import)\\s+\\w"             # python
+        - "^\\s*(if|fi|then)\\b"                       # bash
+      struct:
+        - "function/end 配对；-- 注释；无大括号块"
+    note: "这是什么：Lua——轻量嵌入式脚本，table 为核心数据结构，常用于游戏/软件内嵌扩展。\n历史渊源：1993 年巴西 PUC-Rio 团队开发，设计目标\"最小可嵌入\"；魔兽世界插件、NGINX 扩展、Redis 脚本、大量游戏 Mod 都靠它。\n他为什么会在这：游戏 Mod、软件插件、嵌入式配置；恶意场景：游戏外挂、恶意 Mod、僵尸网络（Mirai 变体的 Lua 版本存在）。\n能否再见他曾经的模样：编辑器打开；恶意 Lua 看 require 外部文件、io.popen/os.execute、socket 外联。\n危险程度：中——多数沙箱内执行，但 os.execute/io.popen 可逃逸到系统；游戏反作弊分析里常见。"
+
+  # ==========================================================
+  # JVM 系
+  # ==========================================================
+  - id: java
+    family: jvm
+    name: "Java"
+    born: "1995（Sun，James Gosling）"
+    purpose: "企业应用/安卓/中间件"
+    risk: "HIGH：可执行；反序列化漏洞（fastjson/ysoserial）高危"
+    ext: [java, jsp]
+    sig:
+      pos:
+        - '^\s*(public|private|protected)\s+(static\s+)?(class|interface|enum)\b'
+        - '^\s*(public|private|protected)\s+(static\s+)?[A-Za-z_][\w<>\[\]]*\s+\w+\s*\('
+        - '^\s*package\s+\S+;'
+        - 'System\.out|@Override|implements|extends'
+      neg:
+        - "^\\s*(def|func|var)\\s+\\w"                 # 非 Python/Go
+        - "::"                                          # C++/Rust
+      struct:
+        - "类声明 + 大括号块；语句分号结尾；package/import 头"
+    note: "这是什么：Java——JVM 平台语言，class/interface 声明，跨平台\"一次编写到处运行\"。\n历史渊源：1995 年 Sun 发布，2000s 企业级统治地位；Android 应用（早期）也用 Java 写，如今是安卓逆向的主要语言之一。\n他为什么会在这：服务端代码、Android 应用源码、中间件；恶意场景：反序列化漏洞利用（fastjson/ysoserial）是 Java 服务沦陷主路径。\n能否再见他曾经的模样：编辑器打开或反编译 .class；分析时重点看 ObjectInputStream.readObject（反序列化入口）和 Runtime.exec。\n危险程度：高——反序列化 RCE 历史漏洞极多（CVE-2015-4852 等），恶意利用链代码常以 Java 形式出现。"
+
+  - id: kotlin
+    family: jvm
+    name: "Kotlin"
+    born: "2011（JetBrains）；2019 安卓官方"
+    purpose: "安卓/后端"
+    risk: "HIGH"
+    ext: [kt, kts]
+    sig:
+      pos:
+        - '^\s*(fun|val|var|class|object|interface|data class|sealed class)\b'
+        - '^\s*package\s+\S+'
+        - '^\s*import\s+\S+'
+        - ':\s*(Int|String|Boolean|Float|Double|Long|Short|Byte|Char|List|Map|Set|Unit|Any|Nothing)\b'
+      neg:
+        - "\\b(System\\.out|public static void main)"   # Java
+      struct:
+        - "fun 声明；类型后置（: Type）；无分号强制"
+    note: "这是什么：Kotlin——JVM 现代语言，空安全、协程、简洁语法，与 Java 互操作。\n历史渊源：2011 年 JetBrains 开发，2017 年 Google 定为 Android 官方语言；如今新 Android 应用几乎全用它。\n他为什么会在这：Android 应用源码（你的序列法医自己就是 Kotlin+Compose）；安卓逆向的源码层主要语言。\n能否再见他曾经的模样：编辑器打开；分析 Android 样本源码时看协程和网络层，恶意逻辑常藏在 OkHttp/协程回调里。\n危险程度：中——编译成字节码后按 smali 分析；源码本身用于理解逻辑。"
+
+  - id: scala
+    family: jvm
+    name: "Scala"
+    born: "2004（Martin Odersky）"
+    purpose: "函数式 JVM/Spark 大数据"
+    risk: "HIGH"
+    ext: [scala, sc]
+    sig:
+      pos:
+        - '^\s*(object|class|trait|def|val|var|case class)\b'
+        - '\bprintln\s*\('
+        - '\b\w+\s*::\s*\w+\b'
+      neg:
+        - "^\\s*(fun|data class)\\b"                   # Kotlin
+      struct:
+        - "object/class/trait；def 参数列表；无分号强制"
+    note: "这是什么：Scala——JVM 函数式+面向对象混合语言，object/class/trait，case class 模式匹配。\n历史渊源：2004 年 Martin Odersky（Java 泛型作者）发布，Spark 大数据生态的主力语言。\n他为什么会在这：Spark 作业、大数据分析代码、老 JVM 项目；恶意场景少，但分析大数据平台投毒代码时可能遇到。\n能否再见他曾经的模样：编辑器打开；编译产物进 JVM 字节码，反编译按 Java 处理。\n危险程度：低中——可执行但场景集中在数据平台；关注反序列化利用链（Scala 对象也走 Java 序列化）。"
+
+  - id: groovy
+    family: jvm
+    name: "Groovy"
+    born: "2003（Apache）"
+    purpose: "JVM 脚本/Jenkins Pipeline"
+    risk: "HIGH：Jenkins 恶意 Pipeline 是供应链攻击入口"
+    ext: [groovy, gvy, jenkinsfile]
+    sig:
+      pos:
+        - '^\s*(class|def|import)\b'
+        - '\bprintln\s*\('
+        - '\$\{[^}]+\}'
+      neg:
+        - "^\\s*(fun|val)\\b"                          # Kotlin
+        - "^\\s*(object|trait)\\b"                     # Scala
+      struct:
+        - "def 无类型声明；GString ${}"
+    note: "这是什么：Groovy——JVM 动态语言，Java 语法的简化版，常用于 Jenkins 流水线和 Gradle 构建脚本。\n历史渊源：2003 年诞生，2007 年成为 JVM 动态语言代表；Jenkinsfile 和 Gradle 构建脚本让它进入每个 CI/CD 工程师的视野。\n他为什么会在这：CI 流水线脚本、构建配置；恶意场景：供应链攻击改 Jenkinsfile/Gradle 脚本注入下载执行（近年真实案例）。\n能否再见他曾经的模样：编辑器打开；看 sh/exec/http 调用，CI 投毒脚本常藏在 post 钩子或依赖阶段。\n危险程度：中高——CI 环境权限极大，Groovy 投毒可控制构建产物影响下游；审计流水线脚本时必查。"
+
+  # ==========================================================
+  # .NET 系
+  # ==========================================================
+  - id: csharp
+    family: dotnet
+    name: "C#"
+    born: "2000（Microsoft，Anders Hejlsberg）"
+    purpose: ".NET 应用/Unity/恶意软件（C# 载荷流行）"
+    risk: "HIGH：可执行；C# 免杀载荷近年高发"
+    ext: [cs, csx]
+    sig:
+      pos:
+        - '^\s*(public|private|internal)\s+(static\s+)?(class|interface|enum)\b'
+        - '^\s*using\s+System'
+        - '\b(namespace|new|var|await|async)\b'
+        - '\bConsole\.\w+'
+      neg:
+        - "\\b(implements|extends)\\b"                 # Java
+        - "^\\s*(fun|val)\\b"                          # Kotlin
+      struct:
+        - "namespace 块 + using 头；属性 { get; set; }；分号结尾"
+    note: "这是什么：C#——.NET 平台主力语言，类+属性+事件，现代强类型。\n历史渊源：2000 年微软为 .NET 设计（Anders Hejlsberg 领衔）；如今 Windows 应用、Unity 游戏、服务端全用它。\n他为什么会在这：.NET 应用、Unity 游戏逻辑（C# 脚本）、Windows 恶意软件（.NET 恶意样本是常见家族，如 AsyncRAT 的 .NET 版）。\n能否再见他曾经的模样：编辑器打开或 dnSpy 反编译 DLL；.NET 程序集可直接反编译成近乎源码，恶意逻辑清晰可见。\n危险程度：高——.NET 恶意软件（加载器、RAT）家族庞大，且反编译容易，是恶意软件分析的高频对象。"
+
+  - id: fsharp
+    family: dotnet
+    name: "F#"
+    born: "2005（Microsoft）"
+    purpose: ".NET 函数式"
+    risk: "HIGH"
+    ext: [fs, fsx, fsi]
+    sig:
+      pos:
+        - '^\s*(let|type|module|open)\b'
+        - '^\s*let\s+\w+\s*='
+        - ";;"
+      neg:
+        - '^\s*(def|fun|class)\b'
+      struct:
+        - "let 绑定；| 模式匹配；;; 交互结尾"
+    note: "这是什么：F#——.NET 平台函数式语言，let 绑定、管道操作符、类型推断。\n历史渊源：2005 年微软研究院发布，源自 OCaml 的 .NET 移植，学术与金融领域使用。\n他为什么会在这：.NET 项目、科研代码；恶意场景极少见。\n能否再见他曾经的模样：编辑器打开；编译成 .NET 程序集，反编译按 C# 处理。\n危险程度：低——少见但仍是 .NET 可执行，按 .NET 恶意样本流程处理。"
+
+  - id: vbnet
+    family: dotnet
+    name: "VB.NET"
+    born: "2002（Microsoft）"
+    purpose: "Windows 应用/宏体系"
+    risk: "HIGH"
+    ext: [vb, vbs]
+    sig:
+      pos:
+        - '^\s*(Sub|Function|Class|Module|End)\b'
+        - '^\s*(Imports|Option|Dim)\b'
+        - '^\s*'''
+      neg:
+        - '^\s*(def|import)\s+\w'
+      struct:
+        - "Sub/End Sub、Class/End Class 配对；' 注释"
+    note: "这是什么：VB.NET——Visual Basic 的 .NET 版，Sub/Function 结构，' 单引号注释，Windows 应用语言。\n历史渊源：2002 年随 .NET 发布，VB6 的继承者；老 Windows 应用和宏体系的大量遗产。\n他为什么会在这：老 Windows 应用源码、.NET 程序集；恶意 VB.NET 样本（配合 PowerShell/宏）存在。\n能否再见他曾经的模样：编辑器打开；.NET 程序集反编译后按 C# 逻辑阅读。\n危险程度：中——可执行；VB.NET 恶意样本较 C# 少，但宏体系（VBA）关联使其在钓鱼链中常见。"
+
+  # ==========================================================
+  # 编译型系统（C 系核心）
+  # ==========================================================
+  - id: c
+    family: compiled
+    name: "C"
+    born: "1972（Dennis Ritchie）"
+    purpose: "系统/内核/嵌入式/恶意软件底层"
+    risk: "HIGH：内存安全漏洞源头；恶意样本底层语言"
+    ext: [c, h]
+    sig:
+      pos:
+        - '^\s*#include\s*[<\"][^>\"]+[>\"]'
+        - '^\s*#define\s+\w+'
+        - '\b(int|char|long|unsigned|struct|typedef|void)\s+\w+\s*\('
+      neg:
+        - "^\\s*(package|namespace|import)\\s+\\w"     # Java/C#/Go
+        - "\\b(class|public|private)\\s+\\w+\\s*\\{"   # C++/C# 类
+      struct:
+        - "函数声明 类型+名(参数)；大括号块；预处理 #"
+    note: "这是什么：C——最底层的系统编程语言，指针、结构体、手动内存管理，操作系统与嵌入式的主语。\n历史渊源：1972 年 Dennis Ritchie 在贝尔实验室为写 Unix 而发明；至今仍是 Linux 内核、驱动、嵌入式、恶意软件（C 系恶意样本占多数）的核心语言。\n他为什么会在这：系统源码、驱动、固件、嵌入式程序、恶意软件样本；安卓逆向中 native 层（.so）就是 C/C++。\n能否再见他曾经的模样：编辑器打开；恶意 C 代码看系统调用（socket/execve）和内存操作，编译产物用 IDA/Ghidra 反汇编。\n危险程度：高——C 恶意软件（Linux 后门、蠕虫、IoT 僵尸）是安全分析主战场；内存破坏漏洞也多在 C 代码里。"
+
+  - id: cpp
+    family: compiled
+    name: "C++"
+    born: "1985（Bjarne Stroustrup）"
+    purpose: "高性能/游戏/引擎/恶意软件"
+    risk: "HIGH"
+    ext: [cpp, cc, cxx, hpp, hh, hxx]
+    sig:
+      pos:
+        - '^\s*#include\s*[<\"][^>\"]+[>\"]'
+        - '\b(class|namespace|template)\b'
+        - '\b(public|private|protected)\s*:'
+        - "std::|->|::"
+        - '\b(std::cout|std::cin|std::endl|using namespace)\b'
+      neg:
+        - '^\s*(package|import)\s+\w'
+      struct:
+        - "类声明 public:/private:；模板 <>；std:: 限定"
+    note: "这是什么：C++——C 的面向对象扩展，类/模板/STL，性能与抽象兼得。\n历史渊源：1985 年 Bjarne Stroustrup 发布，\"C with Classes\"演化而来；游戏引擎（虚幻）、浏览器、恶意软件（复杂载荷）都爱用它。\n他为什么会在这：游戏逻辑、引擎、客户端软件、复杂恶意样本；安卓 .so 逆向常见 C++（STL 字符串特征明显）。\n能否再见他曾经的模样：编辑器打开；恶意 C++ 样本的 STL/异常特征（如 std::string 布局）是反汇编识别语言的关键。\n危险程度：高——C++ 恶意软件家族（远控、加载器）众多，逆向时识别 new/delete 与 vtable 能加速分析。"
+
+  - id: rust
+    family: compiled
+    name: "Rust"
+    born: "2010（Graydon Hoare）；2015 1.0"
+    purpose: "系统/安全工具/区块链"
+    risk: "HIGH"
+    ext: [rs]
+    sig:
+      pos:
+        - '^\s*(fn|pub fn|let mut|let|struct|enum|impl|trait)\b'
+        - '^\s*use\s+\w+::'
+        - '\b(match|unsafe|Box<|Vec<|Option<|Result<)\b'
+        - '\bprintln!\s*\('
+        - '^\s*fn\s+\w+\s*\([^)]*\)\s*->'
+      neg:
+        - '^\s*(package|class|def)\b'
+        - "\\b(void|int|char)\\s+\\w+\\s*\\("          # C
+      struct:
+        - "fn 声明；模式匹配 match；生命周期 'a；无继承"
+    note: "这是什么：Rust——内存安全系统语言，所有权机制，fn main、模式匹配、无 GC。\n历史渊源：2015 年 Mozilla 发布 1.0，目标替代 C/C++ 且无内存安全漏洞；如今被 Linux 内核、Windows、云巨头采纳，恶意软件（如 BlackCat 勒索）也开始使用。\n他为什么会在这：现代系统工具、浏览器组件、新恶意样本（Rust 恶意软件是 2020s 新趋势）；无 GC 导致二进制特征独特。\n能否再见他曾经的模样：编辑器打开；Rust 二进制的符号特征（std::、alloc::）可识别，逆向时按 Rust ABI 处理。\n危险程度：中高——Rust 恶意样本（勒索/挖矿）增长快，二进制分析时要识别 Rust 标准库特征避免误判为 C++。"
+
+  - id: go
+    family: compiled
+    name: "Go"
+    born: "2009（Google，Rob Pike）"
+    purpose: "云原生/网络/恶意工具（Golang 免杀流行）"
+    risk: "HIGH：Golang 恶意样本近年爆发"
+    ext: [go]
+    sig:
+      pos:
+        - '^\s*package\s+\w+'
+        - '^\s*func\s+\w+\s*\('
+        - '\b(go func|chan|interface\s*\{|defer|:=)\b'
+        - '^\s*import\s*\('
+      neg:
+        - '^\s*(def|class)\b'
+        - "\\b(void|int)\\s+\\w+\\s*\\("               # C
+      struct:
+        - "package 头；func 声明；:= 短声明；无类继承"
+    note: "这是什么：Go——Golang，Google 的系统编程语言，goroutine 并发、垃圾回收、静态链接。\n历史渊源：2009 年 Google 发布（Rob Pike 等），解决大型系统构建痛点；云原生（Docker/K8s）全用 Go，恶意软件（勒索、僵尸网络）也大量使用。\n他为什么会在这：云原生工具、服务端、恶意样本；Go 恶意软件静态链接体积大、符号可剥离，是近年分析热点。\n能否再见他曾经的模样：编辑器打开；Go 二进制特征（runtime.main、.gopclntab）可识别版本与函数，GoReSym 工具可恢复符号。\n危险程度：中高——Go 恶意样本（挖矿、DDoS 僵尸）激增，静态链接使其逆向难度高于 C，但工具链已成熟。"
+
+  - id: swift
+    family: compiled
+    name: "Swift"
+    born: "2014（Apple，Chris Lattner）"
+    purpose: "Apple 应用"
+    risk: "HIGH"
+    ext: [swift]
+    sig:
+      pos:
+        - '^\s*(import Swift|func|var|let|class|struct|enum|protocol|extension)\b'
+        - '\b(guard|defer|print)\b'
+      neg:
+        - '^\s*(def|fun)\b'
+      struct:
+        - "func 声明；guard/if let；无分号强制"
+    note: "这是什么：Swift——苹果的现代语言，iOS/macOS 应用主力，类型安全、协议导向。\n历史渊源：2014 年苹果发布（Chris Lattner 领衔），取代 Objective-C；如今 iOS 应用基本全 Swift。\n他为什么会在这：iOS/macOS 应用源码、越狱工具链脚本；iOS 恶意样本（间谍软件）分析涉及。\n能否再见他曾经的模样：编辑器打开；编译产物 Mach-O 逆向用 Hopper/Ghidra。\n危险程度：中——iOS 生态封闭，恶意样本少于 Android；但间谍软件（如 Pegasus 相关）分析是高价值场景。"
+
+  # ==========================================================
+  # 游戏引擎 DSL（tscn 关键案例）
+  # ==========================================================
+  - id: godot_tscn
+    family: game_dsl
+    name: "Godot 场景/资源（tscn/tres）"
+    born: "2014（Godot 3.0 文本场景格式）"
+    purpose: "Godot 游戏场景节点树/资源描述"
+    risk: "LOW-MEDIUM：文本描述；但被引擎加载时引用资源路径，恶意场景可诱导加载"
+    ext: [tscn, tres]
+    sig:
+      pos:
+        - '^\[gd_scene'
+        - '^\[gd_resource'
+        - '^\[ext_resource'
+        - '^\[node\s+name=\"[^\"]*\"'
+        - '^\s*var\s+\w+\s*='
+        - '^\s*extends\s+\S+'
+        - '^\s*func\s+\w+\s*\('
+      neg:
+        - "^\\s*[A-Za-z0-9_.]+\\s*=\\s*\\S"            # 纯 INI 键值（无段内键值主导）
+      struct:
+        - "[gd_scene 头 + ext_resource + node 段；var/extends/func 关键字；缩进分层"
+    note: "这是什么：Godot 场景/资源（tscn/tres）——Godot 引擎的文本场景格式，[gd_scene] 头 + [node] 节点块，描述场景树与资源引用。\n历史渊源：2014 年 Godot 引擎开源（Juan Linietsky 与 Ariel Manzur 开发，前身是阿根廷的 Larvtech 引擎）；tscn 文本化设计让版本控制友好，是开源游戏引擎里少见的\"人类可读场景\"。\n他为什么会在这：Godot 游戏项目目录、发行版 .pck 解包后、Steam/itch.io 游戏资源；分析开源游戏、恶意 Mod、Godot 游戏逆向时必见。\n能否再见他曾经的模样：文本编辑器直接打开，或用 Godot 编辑器可视化；恶意场景少，但 Mod 可引用外部脚本路径，检查 ext_resource 的 path 指向。\n危险程度：低中——场景本身不执行，但引用的 .gd 脚本会执行；分析 Mod 时先看 ext_resource 与 script 绑定。"
+
+  - id: gdscript
+    family: game_dsl
+    name: "GDScript"
+    born: "2014（Godot）"
+    purpose: "Godot 游戏逻辑脚本"
+    risk: "HIGH：可执行游戏逻辑（恶意 Mod 可加载）"
+    ext: [gd]
+    sig:
+      pos:
+        - '^\s*(extends|class_name|signal|enum|const|var|func|if|for|while)\b'
+        - '^\s*func\s+\w+\s*\('
+        - '\b(print|queue_free|get_node|preload|export)\b'
+        - '^\s*#'
+      neg:
+        - "^\\s*(def|import|from)\\s+\\w"              # Python
+        - "\\{[^\\n]*\\}"                              # C 系
+      struct:
+        - "func/if/for 后冒号 + 缩进（类 Python）；extends 开头"
+    note: "这是什么：GDScript——Godot 引擎的原生脚本语言，类 Python 缩进语法，extends 继承、func 函数、信号系统。\n历史渊源：2014 年随 Godot 开源发布，专为游戏逻辑设计，比 Python 更轻、比 Lua 更结构化；Godot 社区用它写 90% 的游戏逻辑。\n他为什么会在这：Godot 游戏项目、Mod、独立游戏发行包；逆向 Godot 游戏（尤其 .pck 解包后）时脚本层就是它。\n能否再见他曾经的模样：编辑器打开；恶意 Mod/外挂会注入 GDScript 逻辑（autoload、远程调用），检查 extends 与信号连接。\n危险程度：中——脚本可执行；Godot 游戏 Mod 投毒和外挂（尤其配合工具链）真实存在，分析时注意网络调用（HTTPRequest 节点）。"
+
+  - id: unity_yaml
+    family: game_dsl
+    name: "Unity YAML 场景/预制体"
+    born: "2005（Unity 序列化格式）"
+    purpose: "Unity 场景/预制体/资产"
+    risk: "LOW-MEDIUM：YAML 文本；引用脚本 GUID，恶意资产可诱导加载"
+    ext: [unity, prefab, asset, scene, anim, controller]
+    sig:
+      pos:
+        - "^%YAML 1.1"
+        - '^--- !u!\d+ &\d+'
+        - '^\s*m_(Name|Script|GameObject|Component|Enabled):'
+        - '^\s*GameObject:|^\s*MonoBehaviour:'
+      neg:
+        - "^\\s*[A-Za-z0-9_]+\\s*:\\s*\\S"             # 普通 YAML 无 !u! 标记
+      struct:
+        - "%YAML 头 + --- !u! 锚点 + m_ 字段；缩进分层"
+    note: "这是什么：Unity YAML 场景/预制体——Unity 引擎的序列化场景格式，%YAML 1.1 头 + GUID 引用，MonoBehaviour 组件块。\n历史渊源：2005 年 Unity Technologies 发布引擎，用文本 YAML 存场景/预制体/资源，靠 GUID 做跨平台引用；如今是全球用户最多的游戏引擎。\n他为什么会在这：Unity 游戏的项目目录、解包的 Assets 资源；Unity 游戏逆向（AssetStudio 等工具）与 Mod 分析必见。\n能否再见他曾经的模样：文本编辑器打开或 Unity 编辑器；恶意 Mod 改场景 GUID 引用或注入组件，分析时看 MonoBehaviour 的 script GUID 映射。\n危险程度：中——场景数据本身不执行，但引用的脚本（.cs 编译 DLL）会执行；Unity 游戏外挂/Mod 分析的核心对象。"
+
+  # ==========================================================
+  # 数据库
+  # ==========================================================
+  - id: sql
+    family: query_db
+    name: "SQL"
+    born: "1974（IBM SEQUEL）；SQL:1986 标准"
+    purpose: "数据库查询/脚本/注入载荷"
+    risk: "MEDIUM-HIGH：SQL 注入是 Web 漏洞之王；存储过程可执行"
+    ext: [sql, ddl, dml]
+    sig:
+      pos:
+        - '^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|BEGIN|COMMIT|GRANT)\b'
+        - '\b(FROM|WHERE|JOIN|GROUP BY|ORDER BY|HAVING|UNION)\b'
+        - '--|/\*'
+      neg:
+        - '^\s*(def|class|import)\b'
+        - '\{[^\n]*\}'
+      struct:
+        - "关键字大写或小写一致；语句 ; 结尾；无大括号块"
+    note: "这是什么：SQL——结构化查询语言，SELECT/INSERT/UPDATE 操作关系数据库，声明式查询。\n历史渊源：1974 年 IBM 的 Donald Chamberlin 设计（SEQUEL），1986 年成为 ANSI 标准；数据库世界的通用语，50 年不变。\n他为什么会在这：数据库导出、应用日志、SQLite 文件（安卓应用标配）、SQL 注入载荷；安卓取证里 SQLite 数据库到处是。\n能否再见他曾经的模样：编辑器或数据库工具打开；恶意 SQL 特征：UNION SELECT、sleep()、注释混淆——SQL 注入攻击载荷。\n危险程度：高——SQL 注入是 Web 攻击头号漏洞；恶意 .sql 脚本可被社会工程诱导执行，分析时先看语句意图。"
+
+  # ==========================================================
+  # 科学计算
+  # ==========================================================
+  - id: r_lang
+    family: scientific
+    name: "R"
+    born: "1993（Ross Ihaka & Robert Gentleman）"
+    purpose: "统计/数据分析"
+    risk: "MEDIUM-HIGH：R 包可执行代码（供应链投毒）"
+    ext: [r, rmd, rdata]
+    sig:
+      pos:
+        - '^\s*(library|require|function|data\.frame)\b'
+        - '\b(ggplot|read\.csv|lm\(|summary\(|head\()\b'
+        - "<-"
+      neg:
+        - '^\s*(def|import)\b'
+      struct:
+        - "<- 赋值；# 注释；函数调用链 %>%"
+    note: "这是什么：R——统计计算语言，向量化操作、数据框、ggplot 绘图，统计学家的工作语言。\n历史渊源：1993 年 Ross Ihaka 与 Robert Gentleman 发布，S 语言的自由实现；如今统计、生物信息、数据科学的标配。\n他为什么会在这：数据分析脚本、科研代码、数据科学项目；恶意场景极少（R 包投毒理论存在）。\n能否再见他曾经的模样：编辑器打开；R 包投毒案例（下载执行）审计时看 download.file/system 调用。\n危险程度：低——可执行但场景小众；审计 R 包时关注 install 阶段的外部调用。"
+
+  - id: matlab
+    family: scientific
+    name: "MATLAB/Octave"
+    born: "1984（MathWorks）"
+    purpose: "数值计算/仿真"
+    risk: "MEDIUM"
+    ext: [m]
+    sig:
+      pos:
+        - '^\s*(function|end|if|for|while)\b'
+        - '^\s*%'
+        - '\b(disp|plot|zeros|ones|length|fprintf)\b'
+      neg:
+        - '^\s*(def|class)\b'
+      struct:
+        - "function/end 配对；% 注释；矩阵 [ ] 语法"
+    note: "这是什么：MATLAB/Octave——矩阵计算语言，% 注释，分号抑制输出，科学计算专用。\n历史渊源：1984 年 MathWorks 发布 MATLAB（矩阵实验室），工程师与科研人员的计算环境；Octave 是其开源替代。\n他为什么会在这：科研代码、工程仿真脚本、学术项目；恶意场景罕见（漏洞利用脚本偶见，如老 CVE PoC 用 MATLAB 写）。\n能否再见他曾经的模样：编辑器打开；恶意 PoC 看 system 调用与文件操作。\n危险程度：低——执行面局限，但 PoC 脚本可被误运行，注意隔离。"
+
+  - id: julia
+    family: scientific
+    name: "Julia"
+    born: "2012（MIT）"
+    purpose: "科学计算/数值分析"
+    risk: "MEDIUM"
+    ext: [jl]
+    sig:
+      pos:
+        - '^\s*(function|end|struct|module|using|import)\b'
+        - '\b(println|push!|length|sum|mean)\b'
+        - '^\s*#'
+      neg:
+        - '^\s*(def|class)\b'
+      struct:
+        - "function/end 配对；! 变体函数；无大括号块"
+    note: "这是什么：Julia——高性能科学计算语言，数学语法原生（π、LaTeX 符号），JIT 编译。\n历史渊源：2012 年 MIT 团队发布，目标是\"像 Python 一样写、像 C 一样快\"；科学计算新锐。\n他为什么会在这：科研代码、数值计算项目；恶意场景极罕见。\n能否再见他曾经的模样：编辑器打开。\n危险程度：低。"
+
+  # ==========================================================
+  # 函数式
+  # ==========================================================
+  - id: haskell
+    family: functional
+    name: "Haskell"
+    born: "1990（Haskell 1.0）"
+    purpose: "学术/函数式生产"
+    risk: "MEDIUM"
+    ext: [hs, lhs]
+    sig:
+      pos:
+        - '^\s*(module|import|data|type|class|instance)\b'
+        - '\w+\s*::\s*\S'
+        - '\w+\s*->\s*\w+'
+      neg:
+        - '^\s*(def|fun|end)\b'
+      struct:
+        - "签名 ::；模式定义；缩进敏感"
+    note: "这是什么：Haskell——纯函数式语言，类型签名 ::、惰性求值、无副作用纯度。\n历史渊源：1990 年学术社区以 Haskell Curry 命名发布，函数式编程的旗舰；金融、编译器、科研使用。\n他为什么会在这：学术项目、编译器源码、函数式代码库；恶意场景极罕见。\n能否再见他曾经的模样：编辑器打开；类型签名 :: 是核心特征，可读性靠理解类型流。\n危险程度：低——纯函数无副作用，但 IO 可执行；罕见恶意场景按脚本处理。"
+
+  - id: clojure
+    family: functional
+    name: "Clojure"
+    born: "2007（Rich Hickey）"
+    purpose: "JVM Lisp/并发"
+    risk: "MEDIUM-HIGH：JVM 上可执行（REPL 注入）"
+    ext: [clj, cljs, edn]
+    sig:
+      pos:
+        - '^\s*\(ns\s+\S+'
+        - '^\s*\(defn?\s+\w+'
+        - '\(def'
+        - '^\s*;'
+      neg:
+        - "^\\s*(def|fun)\\s+\\w+\\s*\\("              # 非 Python
+      struct:
+        - "括号前缀符号；ns/def/defn 表单"
+    note: "这是什么：Clojure——JVM 上的 Lisp 方言，S 表达式、(defn) 函数定义、不可变数据结构。\n历史渊源：2007 年 Rich Hickey 发布，目标\"并发友好的 Lisp\"；大数据与函数式后端使用。\n他为什么会在这：JVM 项目、数据平台代码；恶意场景极罕见。\n能否再见他曾经的模样：编辑器打开；括号嵌套是特征，编译成 JVM 字节码。\n危险程度：低——可执行但场景小众；按 JVM 恶意流程处理（反序列化链）。"
+
+  - id: erlang
+    family: functional
+    name: "Erlang"
+    born: "1986（Ericsson）"
+    purpose: "电信/容错系统"
+    risk: "MEDIUM"
+    ext: [erl, hrl]
+    sig:
+      pos:
+        - '^\s*-module\('
+        - '^\s*-export\('
+        - "->"
+        - '^\s*%'
+      neg:
+        - '^\s*(def|fun)\b'
+      struct:
+        - "-module/-export 头；-> 子句；. 结尾"
+    note: "这是什么：Erlang——电信级并发语言，进程模型、模式匹配、OTP 框架。\n历史渊源：1986 年 Ericsson 为电信交换机设计，容错并发理念超前；WhatsApp 的后端就是 Erlang（Ejabberd 系）。\n他为什么会在这：电信/消息后端代码、老系统；恶意场景极罕见。\n能否再见他曾经的模样：编辑器打开；-> 分支与模式匹配是特征。\n危险程度：低。"
+
+  - id: elixir
+    family: functional
+    name: "Elixir"
+    born: "2011（José Valim）"
+    purpose: "Web(Phoenix)/并发"
+    risk: "MEDIUM"
+    ext: [ex, exs]
+    sig:
+      pos:
+        - '^\s*(defmodule|def|defp|end)\b'
+        - '^\s*#'
+        - "->"
+      neg:
+        - '^\s*(defn|defun)\b'
+      struct:
+        - "defmodule/end 配对；def 定义；无分号"
+    note: "这是什么：Elixir——Erlang VM 上的现代语言，Ruby 风格语法 + 函数式并发。\n历史渊源：2011 年 José Valim 发布，Phoenix 框架让它成为 Web 新锐；与 Erlang 同 VM（BEAM）。\n他为什么会在这：Web 后端、实时应用；恶意场景极罕见。\n能否再见他曾经的模样：编辑器打开；defmodule/def 结构，end 收尾。\n危险程度：低。"
+
+  # ==========================================================
+  # 逻辑式
+  # ==========================================================
+  - id: prolog
+    family: logic
+    name: "Prolog"
+    born: "1972（Alain Colmerauer）"
+    purpose: "逻辑编程/AI 传统"
+    risk: "MEDIUM"
+    ext: [pro, pl, p]
+    sig:
+      pos:
+        - '^\s*[a-z]\w*\s*\([^)]*\)\s*:?-'
+        - '^\s*%'
+        - '^\s*:-\s*(use_module|module)\('
+      neg:
+        - '^\s*(def|fun)\b'
+      struct:
+        - "子句 :-(或:-)；% 注释；. 结尾"
+    note: "这是什么：Prolog——逻辑编程语言，事实+规则+查询，?- 查询提示符，声明式推理。\n历史渊源：1972 年 Alain Colmerauer 在法国马赛发明，人工智能早期的推理语言；专家系统与学术使用。\n他为什么会在这：AI 早期项目、专家系统、学术代码；恶意场景极罕见。\n能否再见他曾经的模样：编辑器打开；fact(rule) 与 :- 规则是特征。\n危险程度：低。"
+
+  # ==========================================================
+  # 汇编/硬件/着色器
+  # ==========================================================
+  - id: x86_asm
+    family: hardware_asm
+    name: "x86 汇编"
+    born: "1978（8086）"
+    purpose: "底层/逆向/恶意样本分析"
+    risk: "HIGH：恶意样本二进制对应文本（shellcode/asm）"
+    ext: [asm, s, inc]
+    sig:
+      pos:
+        - '^\s*(section|global|extern|entry)\b'
+        - '^\s*(mov|add|sub|push|pop|call|ret|jmp|je|jne|lea|xor)\b'
+        - '\b(eax|ebx|ecx|edx|esi|edi|esp|ebp|rax|rbx)\b'
+        - '^\s*;'
+      neg:
+        - '^\s*(def|func|class)\b'
+      struct:
+        - "助记符行；寄存器操作数；; 注释"
+    note: "这是什么：x86 汇编——Intel/AMD 处理器的机器语言文本形式，mov/push/call/jmp 指令，寄存器 eax/ebx 命名。\n历史渊源：1978 年 Intel 8086 定义指令集，40 年向后兼容；Windows/Linux 二进制的底层语言，恶意软件分析的主战场。\n他为什么会在这：反汇编产物（IDA/Ghidra 输出）、内嵌汇编源码、驱动源码；恶意样本分析几乎必见。\n能否再见他曾经的模样：反汇编器打开；分析恶意样本时看调用链（call/jmp）与字符串交叉引用，脱壳后这是核心工作。\n危险程度：高——汇编本身是描述，但它是恶意二进制分析的直接对象；混淆（花指令、控制流平坦化）在此层最常见。"
+
+  - id: arm_asm
+    family: hardware_asm
+    name: "ARM 汇编"
+    born: "1985（ARM1）"
+    purpose: "移动/嵌入式/恶意样本（Android 原生）"
+    risk: "HIGH：安卓恶意 native 层"
+    ext: [s, asm]
+    sig:
+      pos:
+        - '^\s*(\.text|\.data|\.global|\.extern)\b'
+        - '^\s*(mov|ldr|str|push|pop|bl|bx|add|sub|cmp|b)\b'
+        - '\b(r0|r1|r2|r3|r4|sp|lr|pc)\b'
+        - '^\s*@'
+      neg:
+        - "\\b(eax|ebx|ecx)\\b"                        # x86
+      struct:
+        - "助记符 + 寄存器；@ 注释（ARM 惯用）"
+    note: "这是什么：ARM 汇编——ARM 处理器指令集文本形式，ldr/str/bl/bx 指令，寄存器 r0-r15，安卓/iOS 原生层通用。\n历史渊源：1985 年 Acorn 设计 ARM 处理器，低功耗设计让它统治移动端；安卓 .so 与 iOS 二进制的底层语言。\n他为什么会在这：安卓 native 库（.so）、iOS 二进制、嵌入式固件的反汇编；移动恶意软件分析的必见对象。\n能否再见他曾经的模样：反汇编器打开；分析恶意 .so 时看 JNI 导出函数（Java_ 前缀）与系统调用。\n危险程度：高——移动恶意样本的 native 层都是它；ARM Thumb 指令（16 位）与 ARM 模式混用是分析难点。"
+
+  - id: verilog
+    family: hardware_asm
+    name: "Verilog/SystemVerilog"
+    born: "1984（Gateway Design）；IEEE 1364 1995"
+    purpose: "FPGA/ASIC 设计"
+    risk: "LOW-MEDIUM：硬件描述；仿真可执行"
+    ext: [v, sv, vh]
+    sig:
+      pos:
+        - '^\s*(module|endmodule|wire|reg|always|assign|input|output)\b'
+        - '\b(posedge|negedge|clk|rst)\b'
+        - "//"
+      neg:
+        - '^\s*(def|func)\b'
+      struct:
+        - "module/endmodule 配对；always @ 块"
+    note: "这是什么：Verilog/SystemVerilog——硬件描述语言（HDL），module/endmodule、always 块、reg/wire 描述数字电路。\n历史渊源：1984 年 Gateway Design Automation 开发，2009 年 SystemVerilog 标准化；FPGA/ASIC 设计的行业标准。\n他为什么会在这：FPGA 工程、芯片设计源码、硬件木马研究；恶意场景：硬件木马（HT）与供应链芯片投毒的分析对象。\n能否再见他曾经的模样：编辑器打开；硬件木马特征：后门触发器（特定输入组合激活恶意逻辑）。\n危险程度：中——硬件木马是供应链安全前沿，分析 FPGA/芯片源码时留意异常触发器。"
+
+  - id: vhdl
+    family: hardware_asm
+    name: "VHDL"
+    born: "1983（DoD）；IEEE 1076 1987"
+    purpose: "FPGA/ASIC 设计"
+    risk: "LOW-MEDIUM"
+    ext: [vhd, vhdl]
+    sig:
+      pos:
+        - '^\s*(library|use|entity|architecture|begin|end|signal|process|port)\b'
+        - '\b(std_logic|std_logic_vector|rising_edge)\b'
+        - "--"
+      neg:
+        - "^\\s*(module|always)\\b"                    # Verilog
+      struct:
+        - "entity/architecture/end 配对；signal 声明"
+    note: "这是什么：VHDL——另一种硬件描述语言，entity/architecture 结构，信号赋值 <=，军用与航天领域常用。\n历史渊源：1983 年美国国防部为 VHSIC 计划设计，1987 年成为 IEEE 标准；与 Verilog 并列为两大 HDL。\n他为什么会在这：军工/航天/汽车芯片设计、学术 HDL 工程；硬件安全研究可能遇到。\n能否再见他曾经的模样：编辑器打开；entity/architecture 双段结构是特征。\n危险程度：中——同 Verilog，硬件木马分析关注触发器。"
+
+  - id: glsl
+    family: hardware_asm
+    name: "GLSL/HLSL 着色器"
+    born: "2004（OpenGL 2.0 GLSL）"
+    purpose: "GPU 着色器（图形/恶意挖矿检测面）"
+    risk: "MEDIUM：着色器本身沙箱，但浏览器 WebGL 滥用面"
+    ext: [glsl, frag, vert, hlsl, shader, cg]
+    sig:
+      pos:
+        - '^\s*(#version|#include)\b'
+        - '\b(varying|uniform|attribute|in|out|layout)\b'
+        - '\b(void\s+main|gl_FragColor|gl_Position)\b'
+        - '\b(vec2|vec3|vec4|mat4|sampler2D)\b'
+        - '^\s*#ifdef\s+GL\w*'
+        - '^\s*#extension\s+GL_'
+        - '^\s*precision\s+(highp|mediump|lowp)\s+(float|int)\s*;'
+        - '\b(highp|mediump|lowp)\b'
+        - '^\s*layout\s*\(\s*(location|binding)\s*='
+      neg:
+        - '^\s*(def|class)\b'
+      struct:
+        - "main() 入口；GLSL 类型；#version 头"
+    note: "这是什么：GLSL/HLSL 着色器——GPU 着色器语言，main() 入口 + vec/mat 向量类型 + uniform 变量，控制像素与顶点渲染。\n历史渊源：2004 年 OpenGL 2.0 引入 GLSL；DirectX 的 HLSL 同源异构。如今 WebGL/游戏/桌面图形全用它，是 GPU 计算的编程入口。\n他为什么会在这：游戏 shader 文件（.frag/.vert）、图形素材包、3D 资源；恶意场景：浏览器 WebGL 滥用（挖矿渲染）、恶意游戏 Mod。\n能否再见他曾经的模样：文本编辑器打开；分析时看 uniform 与纹理采样——挖矿类 shader 的特征是大量循环计算与共享内存写入。\n危险程度：中——shader 本身沙箱受限，但 WebGL 滥用面存在（GPU 挖矿脚本）；游戏 Mod 分析时留意异常计算密集代码。"
+
+  - id: cuda
+    family: hardware_asm
+    name: "CUDA"
+    born: "2006（NVIDIA）"
+    purpose: "GPU 计算/挖矿内核"
+    risk: "MEDIUM-HIGH：挖矿恶意内核常用"
+    ext: [cu, cuh]
+    sig:
+      pos:
+        - '^\s*__global__\s+void'
+        - '^\s*__device__'
+        - '\b(threadIdx|blockIdx|blockDim|gridDim|__syncthreads)\b'
+      neg:
+        - '^\s*(def|class)\b'
+      struct:
+        - "__global__/__device__ 修饰；内核启动 <<<>>>"
+    note: "这是什么：CUDA——NVIDIA 的 GPU 编程语言，C 方言扩展，__global__ 内核函数，GPU 并行计算。\n历史渊源：2007 年 NVIDIA 发布，让 GPU 通用计算成为现实；AI 训练、科学计算、以及 GPU 挖矿（早期）都靠它。\n他为什么会在这：AI 代码、高性能计算工程、GPU 挖矿程序；恶意场景：GPU 挖矿载荷、GPU 加速暴力破解。\n能否再见他曾经的模样：编辑器打开；看内核启动配置（<<<>>>）与显存操作。\n危险程度：中——GPU 挖矿与破解工具常用 CUDA，分析时识别其计算目标。"
+
+  # ==========================================================
+  # 构建/部署
+  # ==========================================================
+  - id: makefile
+    family: compiled
+    name: "Makefile"
+    born: "1976（Stuart Feldman）"
+    purpose: "构建自动化"
+    risk: "MEDIUM：make 执行 shell 命令（恶意 Makefile 可执行载荷）"
+    ext: [mk, makefile, gnumakefile]
+    sig:
+      pos:
+        - '^[A-Za-z0-9_.%\-]+\s*:\s*[^=]'
+        - '^\t[^\n]*\$\('
+        - '^\s*(CC|CFLAGS|LDFLAGS|PREFIX|TARGET)\s*[:?+]?='
+      neg:
+        - '^\s*(def|class|import)\b'
+      struct:
+        - "目标:依赖 行首；规则体制表符缩进（关键）；$() 变量"
+    note: "这是什么：Makefile——构建自动化脚本，目标: 依赖 + Tab 缩进命令，GNU make 的配置格式。\n历史渊源：1976 年 Stuart Feldman 在贝尔实验室发明；至今仍是 C/C++ 项目的构建标准，几十年的基建。\n他为什么会在这：开源项目、C/C++ 工程、恶意软件构建脚本；供应链投毒改 Makefile 的案例存在。\n能否再见他曾经的模样：编辑器打开；注意 Tab 与空格的区别（make 对缩进敏感），看 install/clean 目标里的可疑命令。\n危险程度：中——Makefile 的 recipe 是 shell 命令，投毒时在 install 阶段执行下载/植入。"
+
+  - id: cmake
+    family: compiled
+    name: "CMake"
+    born: "2000（Kitware）"
+    purpose: "跨平台构建"
+    risk: "MEDIUM：CMake 可执行脚本命令"
+    ext: [cmake, cmake.in]
+    sig:
+      pos:
+        - '^\s*(cmake_minimum_required|project)\s*\('
+        - '^\s*(add_executable|add_library|target_link_libraries|install)\s*\('
+        - '^\s*(set|if|endif|foreach|endforeach)\s*\('
+        - '^\s*#\s*[A-Za-z]'
+      neg:
+        - '^\s*(def|class)\b'
+      struct:
+        - "命令(参数) 调用；if/endif 配对；# 注释"
+    note: "这是什么：CMake——跨平台构建系统，cmake_minimum_required + add_executable 声明式配置，生成各平台构建文件。\n历史渊源：2000 年 Kitware 发布，解决跨平台构建痛点；如今 C/C++ 项目的标准构建系统（LLVM、OpenCV 都用）。\n他为什么会在这：开源 C/C++ 项目、恶意软件源码树；供应链投毒改 CMakeLists.txt 的案例存在（下载执行）。\n能否再见他曾经的模样：编辑器打开；看 add_custom_command、ExternalProject 的下载 URL——投毒点常在这里。\n危险程度：中高——CMake 可执行脚本命令（add_custom_command 跑 shell），供应链攻击的高频修改点。"
+
+  - id: dockerfile
+    family: config_script
+    name: "Dockerfile"
+    born: "2013（Docker）"
+    purpose: "容器镜像构建"
+    risk: "MEDIUM-HIGH：RUN 执行任意命令（供应链镜像投毒）"
+    ext: [dockerfile, dockerfile.*]
+    sig:
+      pos:
+        - '^\s*(FROM|RUN|CMD|ENTRYPOINT|COPY|ADD|ENV|WORKDIR|EXPOSE|LABEL|USER)\b'
+        - '^\s*#'
+      neg:
+        - '^\s*(def|class)\b'
+      struct:
+        - "指令大写开头 + 参数；FROM 必为首"
+    note: "这是什么：Dockerfile——容器镜像构建脚本，FROM/COPY/RUN 指令逐层构建，描述镜像内容。\n历史渊源：2013 年 Docker 开源，容器化革命开始；Dockerfile 是镜像的\"配方\"，云原生时代的核心配置文件。\n他为什么会在这：容器项目、镜像仓库源码、供应链投毒现场；恶意镜像（挖矿、后门）的构建脚本。\n能否再见他曾经的模样：编辑器打开；看 RUN 里的下载命令、FROM 的基础镜像来源、ENTRYPOINT 启动项——投毒点全在这。\n危险程度：中高——恶意 Dockerfile 可植入挖矿/后门，基础镜像投毒影响下游；审计镜像时先读 Dockerfile。"
+
+  # ==========================================================
+  # 商业遗留
+  # ==========================================================
+  - id: cobol
+    family: legacy_business
+    name: "COBOL"
+    born: "1959（CODASYL）；COBOL-85 标准"
+    purpose: "金融/银行遗留系统"
+    risk: "LOW-MEDIUM：遗留系统，金融逻辑敏感"
+    ext: [cob, cbl, cpy]
+    sig:
+      pos:
+        - '^\s*(IDENTIFICATION|DATA|PROCEDURE|WORKING-STORAGE|LINKAGE)\s+DIVISION\.'
+        - '^\s*(PROGRAM-ID|DISPLAY|MOVE|ADD|SUBTRACT|PERFORM|IF|ELSE|END-IF)\b'
+        - '^\s*\d{4}\s+[A-Z0-9-]+'
+      neg:
+        - '^\s*(def|class|import)\b'
+      struct:
+        - "DIVISION 分节；区域 A/B（列 7/8/12 习惯）；. 结束语句"
+    note: "这是什么：COBOL——商业通用语言，DIVISION/SECTION/PARAGRAPH 四级结构，银行业务系统的主力。\n历史渊源：1959 年由 Grace Hopper 参与的委员会设计，至今 60 多年；全球银行核心系统（尤其美国）仍有千亿行 COBOL 在运行。\n他为什么会在这：银行/保险/政府遗留系统源码、旧主机数据；金融取证（洗钱案、系统审计）会遇到。\n能否再见他曾经的模样：编辑器打开；看 DATA DIVISION 与 PROCEDURE DIVISION 的变量定义与逻辑。\n危险程度：低中——可执行但场景封闭；金融系统审计价值高，Y2K 时期遗留代码常有隐藏逻辑。"
+
+  - id: fortran
+    family: legacy_business
+    name: "Fortran"
+    born: "1957（IBM）；Fortran 90 标准"
+    purpose: "科学计算/气象/物理遗留"
+    risk: "LOW-MEDIUM"
+    ext: [f, f90, f95, f03, for]
+    sig:
+      pos:
+        - '^\s*(PROGRAM|SUBROUTINE|FUNCTION|END|IF|DO|WRITE|READ|IMPLICIT)\b'
+        - '^\s*!'
+        - '^\s*\d+\s+(CONTINUE|WRITE|READ|CALL|DO|IF|END|STOP|RETURN|FORMAT|PROGRAM|SUBROUTINE|FUNCTION|IMPLICIT)\b'
+      neg:
+        - '^\s*(def|class)\b'
+      struct:
+        - "PROGRAM/END PROGRAM 配对；固定/自由格式区分"
+    note: "这是什么：Fortran——公式翻译语言，科学计算老祖宗，PROGRAM/SUBROUTINE 结构，固定格式列号。\n历史渊源：1957 年 IBM 的 John Backus 团队发布，第一个高级编程语言；气象、物理、核工程模拟至今依赖它。\n他为什么会在这：科研遗留代码、气象/物理模拟、老 HPC 工程；分析科学计算软件（尤其涉及安全敏感模拟）时可能遇到。\n能否再见他曾经的模样：编辑器打开；固定格式（列号）与自由格式（f90+）差异要注意。\n危险程度：低——执行面封闭；科学计算代码审计关注输入校验（数值软件漏洞）。"
+
+  - id: pascal
+    family: compiled
+    name: "Pascal/Delphi"
+    born: "1970（Niklaus Wirth）；Delphi 1995"
+    purpose: "教学/遗留/老软件"
+    risk: "MEDIUM：Delphi 恶意软件（勒索）存在"
+    ext: [pas, pp, dpr, dpk]
+    sig:
+      pos:
+        - '^\s*(program|begin|end|procedure|function|uses|var|type|const)\b'
+        - '\b(:=|writeln|readln)\b'
+        - '\{\s*\}'
+      neg:
+        - '^\s*(def|class|import)\b'
+      struct:
+        - "begin/end 配对；:= 赋值；分号结尾"
+    note: "这是什么：Pascal/Delphi——结构化教学语言，begin/end 块、procedure/function、强类型。\n历史渊源：1970 年 Niklaus Wirth 为教学设计；Delphi（1995）让 Object Pascal 成为 Windows 桌面开发利器，至今仍有商业软件。\n他为什么会在这：老 Windows 软件、Delphi 恶意软件（Delphi 写的 RAT/木马家族不少）、教学代码。\n能否再见他曾经的模样：编辑器打开；Delphi 二进制特征（VCL 库、包引用）可识别，恶意样本按此分析。\n危险程度：中——Delphi 恶意软件（如 DarkComet、njRAT 的 Delphi 变体）历史存在，二进制识别 VCL 特征加速分析。"
+
+  # ==========================================================
+  # 深奥
+  # ==========================================================
+  - id: brainfuck
+    family: esoteric
+    name: "Brainfuck"
+    born: "1993（Urban Müller）"
+    purpose: "深奥语言/混淆载体"
+    risk: "MEDIUM：恶意代码混淆载体（极简指令集）"
+    ext: [b, bf]
+    sig:
+      pos:
+        - '^[<>+\-.,\[\]]{20,}$'
+      neg:
+        - "\\S*(?![<>+\\-.,\\[\\]])"                   # 出现其他字符即排除
+      struct:
+        - "仅 8 个指令字符；无字母/数字"
+    note: "这是什么：Brainfuck——极简图灵完备语言，仅 8 个指令字符（><+-.,[]），内存指针模型。\n历史渊源：1993 年 Urban Müller 设计，目标是\"最小编译器\"（200 字节）；CTF 逆向题和 esolang 圈的经典。\n他为什么会在这：CTF 题目、混淆载荷（恶意代码用 Brainfuck 混淆的极端案例）；逆向挑战常见。\n能否再见他曾经的模样：专用解释器运行或手动模拟；CTF 中它常作为混淆层出现。\n危险程度：低中——本身无执行能力，但作为混淆层出现时代表攻击者刻意隐藏逻辑。"

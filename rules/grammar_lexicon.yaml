@@ -1,0 +1,1881 @@
+# =====================================================================
+# grammar_lexicon.yaml —— 语法词典（全人类已知编程语法词条档案）
+# 2026-09-16  |  序列法医引擎  |  v1
+#
+# 与 syntax_families.yaml 双重搭配：
+#   families 定义语法形态组; 本文件给每个语言建档。
+# 报告阶段输出: 命中了什么信号 -> 属于什么家族 -> 隶属哪个知识库 ->
+#               诞生时间 -> 创造者 -> 常用于 -> 危险评级。
+#
+# 危险分级 risk.level:
+#   CRITICAL  双击/加载即执行或自动执行面（宏/脚本宿主/文档内代码）
+#   HIGH      通用可执行语言（可跑任意代码, 恶意载荷常用）
+#   MEDIUM    有注入/反序列化/内嵌脚本面, 但本身非直接执行
+#   LOW       配置/数据格式, 理论风险低
+#   SAFE      纯数据, 无执行面
+#
+# L1=完整判别信号; L2=基础信号(扩展名+少量关键字); L3=登记(仅扩展名与档案)
+# =====================================================================
+
+version: 1
+
+languages:
+# ============================================================
+# L1 —— 核心语言（完整专属信号）
+# ============================================================
+
+  # ---- 脚本/解释型 ----
+  - id: python
+    name: Python
+    family: interpreted
+    ext: [py, pyw, pyi]
+    born: 1991
+    creator: "Guido van Rossum"
+    org: "Python Software Foundation"
+    kb: ["Wikipedia", "Rosetta Code", "Python 官方文档"]
+    purpose: "通用编程/脚本/数据科学/AI·ML/自动化/安全工具"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "恶意软件与免杀工具常用(PyInstaller 打包)", "混淆简单"]}
+    signals: {head: "^#!.*python", keyword: ["def ", "import ", "from ", "class ", "if __name__"], min_hits: 2, comment: "^\\s*#"}
+
+  - id: javascript
+    name: JavaScript
+    family: web_script
+    ext: [js, mjs, cjs]
+    born: 1995
+    creator: "Brendan Eich"
+    org: "ECMA / Node.js 基金会"
+    kb: ["Wikipedia", "MDN", "ECMA-262"]
+    purpose: "Web 前端交互/Node 后端/浏览器扩展/恶意网页脚本"
+    risk: {level: HIGH, reasons: ["浏览器内自动执行", "钓鱼/挖矿/勒索页面首选", "混淆生态极成熟"]}
+    signals: {keyword: ["function ", "const ", "let ", "=>", "document.", "console.log"], min_hits: 3, comment: "^\\s*//"}
+
+  - id: typescript
+    name: TypeScript
+    family: web_script
+    ext: [ts, tsx]
+    born: 2012
+    creator: "Anders Hejlsberg"
+    org: "Microsoft"
+    kb: ["Wikipedia", "TypeScript 官方文档"]
+    purpose: "大型前端/全栈工程, JS 超集"
+    risk: {level: HIGH, reasons: ["编译后即 JS, 继承 JS 全部执行面"]}
+    signals: {keyword: ["interface ", "type ", ": string", ": number", "export "], min_hits: 3, comment: "^\\s*//"}
+
+  - id: lua
+    name: Lua
+    family: interpreted
+    ext: [lua]
+    born: 1993
+    creator: "Roberto Ierusalimschy 等"
+    org: "PUC-Rio"
+    kb: ["Wikipedia", "Lua 官方文档", "Rosetta Code"]
+    purpose: "游戏脚本/嵌入式配置/NGINX·Redis 插件/恶意 Lua 载荷"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "木马常伪装为游戏/软件配置"]}
+    signals: {keyword: ["function ", "local ", "end", "print(", "--"], min_hits: 3, comment: "^\\s*--"}
+
+  - id: ruby
+    name: Ruby
+    family: interpreted
+    ext: [rb, ruby]
+    born: 1995
+    creator: "松本行弘"
+    org: "Ruby 社区"
+    kb: ["Wikipedia", "Ruby 官方文档"]
+    purpose: "Web(Rails)/脚本/自动化"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "Metasploit 载荷常以 Ruby 形式分发"]}
+    signals: {keyword: ["def ", "end", "require ", "attr_", "puts "], min_hits: 3, comment: "^\\s*#"}
+
+  - id: perl
+    name: Perl
+    family: interpreted
+    ext: [pl, pm, t]
+    born: 1987
+    creator: "Larry Wall"
+    org: "Perl 基金会"
+    kb: ["Wikipedia", "Perl 官方文档", "CPAN"]
+    purpose: "文本处理/系统管理/遗留 Web(CGI)/恶意脚本"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "混淆写法极多, 恶意代码常夹带"]}
+    signals: {head: "^#!.*perl", keyword: ["my $", "use strict", "print \"", "@ARGV"], min_hits: 3, comment: "^\\s*#"}
+
+  - id: php
+    name: PHP
+    family: interpreted
+    ext: [php, php3, php4, php5, phtml]
+    born: 1994
+    creator: "Rasmus Lerdorf"
+    org: "PHP 基金会"
+    kb: ["Wikipedia", "PHP 官方文档"]
+    purpose: "Web 后端/网页木马/一句话木马"
+    risk: {level: HIGH, reasons: ["Web 服务端执行", "网页木马(一句话/加密混淆)重灾区"]}
+    signals: {head: "^<\\?php", keyword: ["$_GET", "$_POST", "echo ", "function "], min_hits: 3, comment: "//|#|/*"}
+
+  - id: r
+    name: R
+    family: scientific
+    ext: [r, R]
+    born: 1993
+    creator: "Ross Ihaka / Robert Gentleman"
+    org: "R 基金会"
+    kb: ["Wikipedia", "R 官方文档", "CRAN"]
+    purpose: "统计/数据分析/生物信息"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "R 包供应链攻击有过案例"]}
+    signals: {keyword: ["library(", "data.frame", "ggplot", "function(", " <- "], min_hits: 3, comment: "^\\s*#"}
+
+  - id: matlab
+    name: "MATLAB / Octave"
+    family: scientific
+    ext: [m]
+    born: 1984
+    creator: "Cleve Moler"
+    org: "MathWorks / GNU Octave"
+    kb: ["Wikipedia", "MATLAB 文档", "Octave 文档"]
+    purpose: "数值计算/信号处理/科研"
+    risk: {level: HIGH, reasons: ["可执行任意代码(科学计算载荷)"]}
+    signals: {keyword: ["function ", "end", "plot(", "figure", "zeros("], min_hits: 3, comment: "^\\s*%"}
+
+  - id: julia
+    name: Julia
+    family: scientific
+    ext: [jl]
+    born: 2012
+    creator: "Jeff Bezanson 等"
+    org: "JuliaLang"
+    kb: ["Wikipedia", "Julia 官方文档"]
+    purpose: "科学计算/数值分析/AI"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["function ", "end", "using ", "println(", "=>"], min_hits: 3, comment: "^\\s*#"}
+
+  - id: bash
+    name: "Bash / SH"
+    family: shell
+    ext: [sh, bash]
+    born: 1989
+    creator: "Brian Fox"
+    org: "GNU"
+    kb: ["Wikipedia", "Bash 手册", "POSIX"]
+    purpose: "系统管理/自动化/恶意下载器(curl|sh 经典载荷)"
+    risk: {level: HIGH, reasons: ["可执行任意命令", "恶意下载器 curl|sh 重灾区", "常被混淆隐藏"]}
+    signals: {head: "^#!\\s*/bin/(ba)?sh", keyword: ["if [", "fi", "echo ", "export ", "curl "], min_hits: 3, comment: "^\\s*#"}
+
+  - id: zsh
+    name: Zsh
+    family: shell
+    ext: [zsh]
+    born: 1990
+    creator: "Paul Falstad"
+    org: "Zsh 社区"
+    kb: ["Wikipedia", "Zsh 手册"]
+    purpose: "交互式 Shell/macOS 默认"
+    risk: {level: HIGH, reasons: ["可执行任意命令", "oh-my-zsh 插件供应链风险"]}
+    signals: {head: "^#!.*zsh", keyword: ["autoload ", "precmd", "p10k", "compdef"], min_hits: 2, comment: "^\\s*#"}
+
+  - id: fish
+    name: Fish
+    family: shell
+    ext: [fish]
+    born: 2005
+    creator: "Axel Liljencrantz"
+    org: "Fish 社区"
+    kb: ["Wikipedia", "Fish 文档"]
+    purpose: "交互式 Shell"
+    risk: {level: HIGH, reasons: ["可执行任意命令"]}
+    signals: {head: "^#!.*fish", keyword: ["function ", "end", "set ", "contains "], min_hits: 2, comment: "^\\s*#"}
+
+  - id: powershell
+    name: PowerShell
+    family: macro_autoexec
+    ext: [ps1, psm1, psd1]
+    born: 2006
+    creator: "Microsoft( Jeffrey Snover 等)"
+    org: "Microsoft"
+    kb: ["Wikipedia", "PowerShell 文档", "ATT&CK T1059.001"]
+    purpose: "Windows 管理/自动化/无文件攻击首选"
+    risk: {level: CRITICAL, reasons: ["内存执行无需落盘", "APT 与勒索软件首选载荷", "-enc 编码绕过杀软"]}
+    signals: {keyword: ["Write-Output", "Get-", "Set-", "$_", "Invoke-", "function "], min_hits: 3, comment: "^\\s*#"}
+
+  - id: batch
+    name: "Windows Batch"
+    family: macro_autoexec
+    ext: [bat, cmd]
+    born: 1981
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "cmd 文档"]
+    purpose: "Windows 批处理/恶意下载器与持久化常用"
+    risk: {level: CRITICAL, reasons: ["双击即执行", "恶意 bat 常嵌套 PowerShell/混淆"]}
+    signals: {head: "@echo off", keyword: ["echo ", "set ", "goto ", "if exist", "for %%"], min_hits: 2, comment: "^\\s*rem\\b"}
+
+  - id: vba
+    name: "VBA (Office 宏)"
+    family: macro_autoexec
+    ext: [bas, cls, frm, vba]
+    born: 1993
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "Office VBA 文档", "ATT&CK T1059.005"]
+    purpose: "Office 文档宏/宏病毒/钓鱼文档载荷"
+    risk: {level: CRITICAL, reasons: ["文档打开即执行(启用宏)", "宏病毒与钓鱼文档重灾区", "混淆/免杀成熟"]}
+    signals: {keyword: ["Sub ", "Function ", "Dim ", "AutoOpen", "Shell ", "CreateObject"], min_hits: 3, comment: "'"}
+
+  - id: vbs
+    name: VBScript
+    family: macro_autoexec
+    ext: [vbs, vbe]
+    born: 1996
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "ATT&CK T1059.005"]
+    purpose: "Windows 脚本/恶意下载器与键盘记录器常用"
+    risk: {level: CRITICAL, reasons: ["双击即执行(宿主 wscript)", "恶意载荷重灾区, 常混淆", "VBE 编码变体难以静态分析"]}
+    signals: {keyword: ["CreateObject", "WScript", "MsgBox", "On Error", "Execute "], min_hits: 3, comment: "'"}
+
+  - id: autohotkey
+    name: AutoHotkey
+    family: macro_autoexec
+    ext: [ahk, ah2]
+    born: 2003
+    creator: "Chris Mallett"
+    org: "AHK 社区"
+    kb: ["Wikipedia", "AutoHotkey 文档"]
+    purpose: "按键宏/自动化/游戏脚本/窃密木马(常打包为 exe)"
+    risk: {level: CRITICAL, reasons: ["可编译为独立 exe 分发", "键盘记录/剪贴板窃密脚本常见"]}
+    signals: {keyword: ["Send,", "::", "Hotkey", "Gui,", "MsgBox"], min_hits: 3, comment: ";|//"}
+
+  - id: applescript
+    name: AppleScript
+    family: macro_autoexec
+    ext: [applescript, scpt]
+    born: 1993
+    creator: "Apple"
+    org: "Apple"
+    kb: ["Wikipedia", "AppleScript 文档"]
+    purpose: "macOS 自动化/恶意脚本(AppleScript 钓载荷)"
+    risk: {level: HIGH, reasons: ["可执行任意命令(do shell script)", "macOS 恶意载荷常用"]}
+    signals: {keyword: ["tell application", "do shell script", "set ", "display dialog"], min_hits: 3, comment: "--"}
+
+  - id: tcl
+    name: Tcl
+    family: interpreted
+    ext: [tcl, tk]
+    born: 1988
+    creator: "John Ousterhout"
+    org: "Tcl 社区"
+    kb: ["Wikipedia", "Tcl 文档"]
+    purpose: "嵌入式脚本/网络设备(思科)/GUI(Tk)"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "网络设备配置脚本可能被执行"]}
+    signals: {keyword: ["proc ", "set ", "puts ", "package require"], min_hits: 3, comment: "^\\s*#"}
+
+  - id: awk
+    name: AWK / GAWK
+    family: interpreted
+    ext: [awk]
+    born: 1977
+    creator: "Aho / Weinberger / Kernighan"
+    org: "AT&T Bell Labs"
+    kb: ["Wikipedia", "GNU Awk 手册"]
+    purpose: "文本处理/单行脚本"
+    risk: {level: MEDIUM, reasons: ["可执行代码但通常只处理文本", "system() 可调用命令"]}
+    signals: {head: "^#!.*awk", keyword: ["BEGIN{", "END{", "print $", "NR", "FS="], min_hits: 3, comment: "^\\s*#"}
+
+  # ---- JVM ----
+  - id: java
+    name: Java
+    family: jvm
+    ext: [java, jsp]
+    born: 1995
+    creator: "James Gosling"
+    org: "Oracle / Eclipse Adoptium"
+    kb: ["Wikipedia", "Java 规范", "Rosetta Code"]
+    purpose: "企业后端/Android/金融服务/JSP 网页木马"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "JSP 一句话木马常见", "反编译混淆生态成熟"]}
+    signals: {keyword: ["public class", "import ", "public static void main", "System.out", "new String"], min_hits: 3, comment: "//|/*"}
+
+  - id: kotlin
+    name: Kotlin
+    family: jvm
+    ext: [kt, kts]
+    born: 2011
+    creator: "JetBrains"
+    org: "JetBrains / Kotlin 基金会"
+    kb: ["Wikipedia", "Kotlin 官方文档"]
+    purpose: "Android 开发/JVM 后端"
+    risk: {level: HIGH, reasons: ["可执行任意代码(Android APK 载荷)"]}
+    signals: {keyword: ["fun main", "class ", "val ", "var ", "import ", "data class"], min_hits: 3, comment: "//|/*"}
+
+  - id: scala
+    name: Scala
+    family: jvm
+    ext: [scala, sc]
+    born: 2003
+    creator: "Martin Odersky"
+    org: "EPFL / Scala 社区"
+    kb: ["Wikipedia", "Scala 文档"]
+    purpose: "大数据(Spark)/JVM 后端"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["object ", "def ", "case class", "val ", "import "], min_hits: 3, comment: "//|/*"}
+
+  - id: groovy
+    name: Groovy
+    family: jvm
+    ext: [groovy, gvy]
+    born: 2003
+    creator: "James Strachan"
+    org: "Apache"
+    kb: ["Wikipedia", "Groovy 文档"]
+    purpose: "Jenkins 流水线/JVM 脚本/供应链攻击载体"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "Jenkins 插件/流水线攻击面"]}
+    signals: {keyword: ["def ", "println", "class ", "pipeline {", "stages {"], min_hits: 3, comment: "//|/*"}
+
+  # ---- .NET ----
+  - id: csharp
+    name: "C#"
+    family: dotnet
+    ext: [cs, csx]
+    born: 2000
+    creator: "Anders Hejlsberg"
+    org: "Microsoft"
+    kb: ["Wikipedia", "C# 规范", "Rosetta Code"]
+    purpose: "Windows 应用/Unity 游戏/后端/恶意 .NET 载荷"
+    risk: {level: HIGH, reasons: ["可执行任意代码", ".NET 恶意载荷(Donut 等)常见"]}
+    signals: {keyword: ["namespace ", "using ", "class ", "public static void Main", "Console.WriteLine"], min_hits: 3, comment: "//|/*"}
+
+  - id: fsharp
+    name: "F#"
+    family: dotnet
+    ext: [fs, fsi, fsx]
+    born: 2005
+    creator: "Don Syme"
+    org: "Microsoft"
+    kb: ["Wikipedia", "F# 文档"]
+    purpose: ".NET 函数式/金融计算"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["let ", "module ", "printfn", "match ", "type "], min_hits: 3, comment: "//|(*"}
+
+  - id: vbnet
+    name: "VB.NET"
+    family: dotnet
+    ext: [vb, vbx]
+    born: 2001
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "VB.NET 文档"]
+    purpose: "Windows 桌面/遗留业务"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "恶意 .NET 载荷可伪装 VB"]}
+    signals: {keyword: ["Module ", "Sub ", "End Sub", "Console.WriteLine", "Dim "], min_hits: 3, comment: "'"}
+
+  # ---- 编译型系统 ----
+  - id: c
+    name: C
+    family: compiled
+    ext: [c, h]
+    born: 1972
+    creator: "Dennis Ritchie"
+    org: "ISO C 标准"
+    kb: ["Wikipedia", "C 标准", "Rosetta Code"]
+    purpose: "操作系统/驱动/嵌入式/恶意软件核心(勒索·远控)"
+    risk: {level: HIGH, reasons: ["可执行任意代码, 内存不安全", "恶意软件主体语言", "源码混淆(花指令)成熟"]}
+    signals: {keyword: ["#include", "int main", "printf(", "malloc(", "struct ", "void "], min_hits: 3, comment: "//|/*"}
+
+  - id: cpp
+    name: "C++"
+    family: compiled
+    ext: [cpp, cc, cxx, hpp, hh]
+    born: 1985
+    creator: "Bjarne Stroustrup"
+    org: "ISO C++ 标准"
+    kb: ["Wikipedia", "C++ 标准", "Rosetta Code"]
+    purpose: "游戏/高性能/系统/恶意软件"
+    risk: {level: HIGH, reasons: ["可执行任意代码, 内存不安全", "恶意载荷常见"]}
+    signals: {keyword: ["#include", "using namespace", "std::", "class ", "template", "cout <<"], min_hits: 3, comment: "//|/*"}
+
+  - id: rust
+    name: Rust
+    family: compiled
+    ext: [rs]
+    born: 2010
+    creator: "Graydon Hoare / Mozilla"
+    org: "Rust 基金会"
+    kb: ["Wikipedia", "Rust 文档", "Rosetta Code"]
+    purpose: "系统/区块链/WebAssembly/安全工具"
+    risk: {level: HIGH, reasons: ["可执行任意代码(内存安全但仍是恶意软件载体)"]}
+    signals: {keyword: ["fn main", "let mut", "use ", "impl ", "struct ", "cargo"], min_hits: 3, comment: "//|/*"}
+
+  - id: go
+    name: Go
+    family: compiled
+    ext: [go]
+    born: 2009
+    creator: "Rob Pike 等"
+    org: "Google"
+    kb: ["Wikipedia", "Go 文档", "Rosetta Code"]
+    purpose: "云原生/网络服务/恶意软件(Golang 木马增长快)"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "跨平台编译易, 勒索/僵尸网络变种常见"]}
+    signals: {keyword: ["package main", "func main", "import (", "fmt.Println", "go func"], min_hits: 3, comment: "//|/*"}
+
+  - id: zig
+    name: Zig
+    family: compiled
+    ext: [zig]
+    born: 2016
+    creator: "Andrew Kelley"
+    org: "Zig 社区"
+    kb: ["Wikipedia", "Zig 文档"]
+    purpose: "系统编程/C 替代"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["pub fn", "const ", "var ", "std.", "defer "], min_hits: 3, comment: "//|/*"}
+
+  - id: nim
+    name: Nim
+    family: compiled
+    ext: [nim, nims]
+    born: 2008
+    creator: "Andreas Rumpf"
+    org: "Nim 社区"
+    kb: ["Wikipedia", "Nim 文档"]
+    purpose: "系统/脚本/恶意软件(编译小体积载荷)"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "恶意软件作者偏爱(免杀/小体积)"]}
+    signals: {keyword: ["import ", "proc ", "var ", "echo ", "discard"], min_hits: 3, comment: "#"}
+
+  - id: ada
+    name: Ada
+    family: compiled
+    ext: [adb, ads]
+    born: 1980
+    creator: "Jean Ichbiah / CII Honeywell Bull"
+    org: "Ada 社区 / ISO"
+    kb: ["Wikipedia", "Ada 参考手册"]
+    purpose: "航空/军工/安全关键系统"
+    risk: {level: MEDIUM, reasons: ["可执行但主要用于安全关键领域, 恶意使用罕见"]}
+    signals: {keyword: ["procedure ", "with ", "end ", "function ", "package body"], min_hits: 3, comment: "--"}
+
+  - id: pascal
+    name: Pascal
+    family: compiled
+    ext: [pas, pp]
+    born: 1970
+    creator: "Niklaus Wirth"
+    org: "ISO 7185"
+    kb: ["Wikipedia", "Pascal 标准"]
+    purpose: "教学/遗留系统/Free Pascal 工具"
+    risk: {level: MEDIUM, reasons: ["可执行但恶意使用罕见"]}
+    signals: {keyword: ["program ", "begin", "end.", "writeln", "var "], min_hits: 3, comment: "//|{*}"}
+
+  - id: fortran
+    name: Fortran
+    family: compiled
+    ext: [f, f90, f95, f03, for]
+    born: 1957
+    creator: "John Backus / IBM"
+    org: "ISO/IEC 1539"
+    kb: ["Wikipedia", "Fortran 标准"]
+    purpose: "科学计算/气候模拟/HPC"
+    risk: {level: MEDIUM, reasons: ["可执行但领域专一, 恶意使用罕见"]}
+    signals: {keyword: ["program ", "implicit none", "real ::", "integer ::", "end program"], min_hits: 3, comment: "!"}
+
+  - id: cobol
+    name: COBOL
+    family: legacy_business
+    ext: [cob, cbl, cpy]
+    born: 1959
+    creator: "CODASYL"
+    org: "ISO/IEC 1989"
+    kb: ["Wikipedia", "COBOL 标准"]
+    purpose: "银行/保险/政府遗留系统"
+    risk: {level: MEDIUM, reasons: ["可执行, 银行系统目标, 数据泄露面"]}
+    signals: {keyword: ["IDENTIFICATION DIVISION", "PROGRAM-ID", "DATA DIVISION", "PROCEDURE DIVISION", "MOVE "], min_hits: 3, comment: "*>"}
+
+  - id: assembly
+    name: "汇编语言"
+    family: hardware_asm
+    ext: [asm, s, S, inc]
+    born: 1949
+    creator: "各厂商"
+    org: "ISA 规范(x86/ARM/RISC-V)"
+    kb: ["Wikipedia", "ISA 手册", "Rosetta Code"]
+    purpose: "引导/驱动/逆向工程/恶意软件免杀"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "恶意样本常嵌汇编 stub/反调试"]}
+    signals: {keyword: ["mov ", "push ", "pop ", "call ", "jmp ", "section ."], min_hits: 3, comment: ";|#"}
+
+  # ---- 函数式 ----
+  - id: haskell
+    name: Haskell
+    family: functional
+    ext: [hs, lhs]
+    born: 1990
+    creator: "Haskell 委员会"
+    org: "Haskell 社区"
+    kb: ["Wikipedia", "Haskell 报告", "Rosetta Code"]
+    purpose: "函数式/编译器/学术/金融"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码, 恶意使用罕见"]}
+    signals: {keyword: ["module ", "main =", "data ", "type ", "import "], min_hits: 3, comment: "--"}
+
+  - id: ocaml
+    name: OCaml
+    family: functional
+    ext: [ml, mli]
+    born: 1996
+    creator: "INRIA"
+    org: "INRIA"
+    kb: ["Wikipedia", "OCaml 文档"]
+    purpose: "编译器/金融/形式化验证"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码, 恶意使用罕见"]}
+    signals: {keyword: ["let ", "module ", "type ", "match ", ";;"], min_hits: 3, comment: "(*"}
+
+  - id: clojure
+    name: Clojure
+    family: functional
+    ext: [clj, cljs, edn]
+    born: 2007
+    creator: "Rich Hickey"
+    org: "Clojure 社区"
+    kb: ["Wikipedia", "Clojure 文档"]
+    purpose: "JVM 函数式/并发/数据"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码(JVM)"]}
+    signals: {keyword: ["(def ", "(defn ", "(ns ", "(let [", "(println"], min_hits: 3, comment: ";"}
+
+  - id: scheme
+    name: Scheme
+    family: functional
+    ext: [scm, ss, sls]
+    born: 1975
+    creator: "Guy Steele / Gerald Sussman"
+    org: "R7RS 标准"
+    kb: ["Wikipedia", "R7RS", "Rosetta Code"]
+    purpose: "教学/Lisp 方言/编辑器脚本"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["(define ", "(lambda ", "(let ", "car", "cdr"], min_hits: 3, comment: ";"}
+
+  - id: racket
+    name: Racket
+    family: functional
+    ext: [rkt]
+    born: 1995
+    creator: "PLT 团队"
+    org: "Racket 社区"
+    kb: ["Wikipedia", "Racket 文档"]
+    purpose: "教学/语言设计(DSL)"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["#lang", "(define ", "(define-syntax", "(require "], min_hits: 3, comment: ";"}
+
+  - id: elisp
+    name: "Emacs Lisp"
+    family: functional
+    ext: [el, elc]
+    born: 1985
+    creator: "Richard Stallman"
+    org: "GNU"
+    kb: ["Wikipedia", "Emacs Lisp 手册"]
+    purpose: "Emacs 扩展/恶意 .el 插件(供应链)"
+    risk: {level: HIGH, reasons: ["Emacs 启动即加载", "恶意包可窃取凭据/执行命令"]}
+    signals: {keyword: ["(defun ", "(setq ", "(require '", "(interactive", ";;"], min_hits: 3, comment: ";;"}
+
+  - id: erlang
+    name: Erlang
+    family: functional
+    ext: [erl, hrl]
+    born: 1986
+    creator: "Joe Armstrong 等"
+    org: "Ericsson / Erlang 社区"
+    kb: ["Wikipedia", "Erlang 文档"]
+    purpose: "电信/分布式/高并发"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码, 恶意使用罕见"]}
+    signals: {keyword: ["-module(", "-export(", "fun(", "receive", "spawn("], min_hits: 3, comment: "%"}
+
+  - id: elixir
+    name: Elixir
+    family: functional
+    ext: [ex, exs]
+    born: 2011
+    creator: "José Valim"
+    org: "Elixir 社区"
+    kb: ["Wikipedia", "Elixir 文档"]
+    purpose: "Web(Phoenix)/分布式"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码(BEAM)"]}
+    signals: {keyword: ["defmodule ", "def ", "defp ", "use ", "end", "IO.puts"], min_hits: 3, comment: "#"}
+
+  # ---- 逻辑式 ----
+  - id: prolog
+    name: Prolog
+    family: logic
+    ext: [pl, pro, prolog]
+    born: 1972
+    creator: "Alain Colmerauer / Robert Kowalski"
+    org: "ISO/IEC 13211"
+    kb: ["Wikipedia", "Prolog 标准"]
+    purpose: "AI/推理/规则引擎"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码(部分方言)"]}
+    signals: {keyword: ["?-", ":-", "fact(", "rule(", "assert("], min_hits: 3, comment: "%"}
+
+  # ---- Web 标记 ----
+  - id: html
+    name: HTML
+    family: markup
+    ext: [html, htm, xhtml, shtml]
+    born: 1993
+    creator: "Tim Berners-Lee"
+    org: "W3C / WHATWG"
+    kb: ["Wikipedia", "HTML 规范", "MDN"]
+    purpose: "Web 页面/钓鱼页/恶意重定向页"
+    risk: {level: HIGH, reasons: ["可内嵌 JS 自动执行", "钓鱼/挂马页面载体", "事件属性(onclick 等)可执行"]}
+    signals: {head: "<!doctype html|<html", keyword: ["<head", "<body", "<script", "<a href"], min_hits: 2, comment: "<!--"}
+
+  - id: css
+    name: CSS
+    family: markup
+    ext: [css, scss, less]
+    born: 1994
+    creator: "Håkon Wium Lie"
+    org: "W3C"
+    kb: ["Wikipedia", "CSS 规范"]
+    purpose: "页面样式/样式注入(数据窃取)"
+    risk: {level: MEDIUM, reasons: ["自身不执行, 但 url() 可外带数据", "CSS 注入窃取技术存在"]}
+    signals: {keyword: ["{", ":", ";", "@media", "font-family"], min_hits: 3, comment: "/*"}
+
+  - id: xml
+    name: XML
+    family: markup
+    ext: [xml, xsd, xsl, xslt, dtd, svg, xaml, plist, kml, csproj, vbproj, nuspec, pom, manifest]
+    born: 1996
+    creator: "W3C XML 工作组"
+    org: "W3C"
+    kb: ["Wikipedia", "XML 1.0 规范"]
+    purpose: "数据交换/配置/Office 文档内层/XXE 攻击载体"
+    risk: {level: MEDIUM, reasons: ["XXE 可读文件/内网探测", "DTD 可外部实体注入", "SVG 变体可内嵌脚本"]}
+    signals: {head: "^<\\?xml", keyword: ["<", "</", "encoding="], min_hits: 1, comment: "<!--"}
+
+  - id: svg
+    name: SVG
+    family: markup
+    ext: [svg, svgz]
+    born: 1999
+    creator: "W3C"
+    org: "W3C"
+    kb: ["Wikipedia", "SVG 规范"]
+    purpose: "矢量图/网页图标/钓鱼载体(可内嵌 JS)"
+    risk: {level: HIGH, reasons: ["可内嵌 <script> 自动执行", "XSS 载体, 上传过滤常漏"]}
+    signals: {head: "<svg", keyword: ["xmlns=", "<path", "<rect", "<circle", "viewBox"], min_hits: 2, comment: "<!--"}
+
+  - id: xaml
+    name: XAML
+    family: markup
+    ext: [xaml, axaml]
+    born: 2006
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "XAML 文档"]
+    purpose: ".NET UI 描述(可执行绑定)"
+    risk: {level: MEDIUM, reasons: ["特殊绑定可触发代码执行"]}
+    signals: {head: "<[A-Za-z]+ ", keyword: ["xmlns=", "<Grid", "<StackPanel", "x:Class"], min_hits: 2, comment: "<!--"}
+
+  # ---- 数据交换 ----
+  - id: json
+    name: JSON
+    family: data_exchange
+    ext: [json, geojson, topojson, ipynb, har, lock]
+    born: 2001
+    creator: "Douglas Crockford"
+    org: "IETF RFC 8259 / ECMA-404"
+    kb: ["Wikipedia", "JSON 规范", "JSON Schema"]
+    purpose: "数据交换/配置/API/日志/模型文件"
+    risk: {level: LOW, reasons: ["纯数据无执行面", "但反序列化漏洞常以 JSON 为载"]}
+    signals: {head: "^\\s*[{[]", keyword: ["\":", "{", "}"], min_hits: 1, comment: ""}
+
+  - id: yaml
+    name: YAML
+    family: data_exchange
+    ext: [yaml, yml]
+    born: 2001
+    creator: "Clark Evans 等"
+    org: "YAML 规范"
+    kb: ["Wikipedia", "YAML 1.2 规范"]
+    purpose: "配置/Kubernetes/Docker Compose/CI 流水线"
+    risk: {level: MEDIUM, reasons: ["反序列化可触发代码执行(pyyaml unsafe)", "K8s 配置可声明特权容器", "!!python 标签危险"]}
+    signals: {head: "^---", keyword: ["^\\s*[A-Za-z_][\\w.-]*\\s*:"], min_hits: 3, comment: "^\\s*#"}
+
+  - id: toml
+    name: TOML
+    family: data_exchange
+    ext: [toml, lock]
+    born: 2013
+    creator: "Tom Preston-Werner"
+    org: "TOML 规范"
+    kb: ["Wikipedia", "TOML v1.0 规范"]
+    purpose: "配置(Rust Cargo/Python pyproject)"
+    risk: {level: LOW, reasons: ["纯数据, 无执行面"]}
+    signals: {section_head: "^\\[[a-zA-Z0-9_.\"'-]+\\]$", keyword: ["=", "\""], min_hits: 1, comment: "^\\s*#"}
+
+  - id: ini
+    name: INI
+    family: config_kvp
+    ext: [ini, cfg, conf, inf, reg, policy]
+    born: 1980s
+    creator: "Windows 3.x 时代确立"
+    org: "Microsoft / 通用惯例"
+    kb: ["Wikipedia", "INI file"]
+    purpose: "配置(Windows/应用)"
+    risk: {level: LOW, reasons: ["纯配置, 无执行面", "但 .reg 导入可改注册表需留意"]}
+    signals: {require: ["纯段头[Name]且行内无=", "存在 key=value"], comment: "^\\s*[;#]"}
+
+  - id: properties
+    name: "Java Properties"
+    family: config_kvp
+    ext: [properties, props]
+    born: 1995
+    creator: "Java 规范"
+    org: "Oracle"
+    kb: ["Wikipedia", "Java Properties 文档"]
+    purpose: "Java 应用配置/i18n"
+    risk: {level: LOW, reasons: ["纯配置"]}
+    signals: {keyword: ["=", ":"], min_hits: 1, comment: "^\\s*[#!]"}
+
+  - id: env
+    name: "环境变量文件"
+    family: config_kvp
+    ext: [env, "*.env"]
+    born: 1970s
+    creator: "Unix 惯例"
+    org: "通用"
+    kb: ["dotenv 规范", "Unix 环境变量文档"]
+    purpose: "环境配置(密钥/开关)"
+    risk: {level: LOW, reasons: ["纯配置, 但可能含密钥(泄露面)"]}
+    signals: {keyword: ["^[A-Za-z_][A-Za-z0-9_]*="], min_hits: 2, comment: "^\\s*#"}
+
+  - id: csv
+    name: CSV / TSV
+    family: data_exchange
+    ext: [csv, tsv]
+    born: 1970s
+    creator: "通用惯例"
+    org: "RFC 4180"
+    kb: ["Wikipedia", "RFC 4180"]
+    purpose: "表格数据交换/导出"
+    risk: {level: MEDIUM, reasons: ["公式注入(=cmd)可触发 Excel 执行", "CSV 注入攻击面"]}
+    signals: {require: ["首行与数据行同分隔符且列数一致"], comment: ""}
+
+  - id: edn
+    name: EDN
+    family: data_exchange
+    ext: [edn]
+    born: 2012
+    creator: "Rich Hickey"
+    org: "Clojure 社区"
+    kb: ["Wikipedia", "EDN 规范"]
+    purpose: "Clojure 数据交换"
+    risk: {level: LOW, reasons: ["纯数据"]}
+    signals: {keyword: [":", "#{", "["], min_hits: 2, comment: ";"}
+
+  - id: sexpr
+    name: "S-表达式"
+    family: data_exchange
+    ext: [scm, lisp, el, ss]
+    born: 1958
+    creator: "John McCarthy"
+    org: "Lisp 传统"
+    kb: ["Wikipedia", "S-expression"]
+    purpose: "Lisp 代码与数据(同构)"
+    risk: {level: MEDIUM, reasons: ["代码即数据, 求值即执行"]}
+    signals: {head: "^\\s*\\(", keyword: ["(define ", "(lambda ", "(setq "], min_hits: 2, comment: ";"}
+
+  - id: protobuf
+    name: "Protocol Buffers"
+    family: data_exchange
+    ext: [proto]
+    born: 2008
+    creator: "Google"
+    org: "Google"
+    kb: ["Wikipedia", "protobuf 文档"]
+    purpose: "RPC/数据序列化定义"
+    risk: {level: LOW, reasons: ["定义文件纯文本, 解析无执行面"]}
+    signals: {keyword: ["syntax =", "message ", "repeated ", "optional ", "enum "], min_hits: 3, comment: "//|/*"}
+
+  - id: graphql
+    name: GraphQL
+    family: query_db
+    ext: [graphql, gql]
+    born: 2015
+    creator: "Facebook"
+    org: "GraphQL 基金会"
+    kb: ["Wikipedia", "GraphQL 规范"]
+    purpose: "API 查询/网络攻击面(内省/深度查询)"
+    risk: {level: MEDIUM, reasons: ["查询注入/深度嵌套 DoS", "内省泄露 schema"]}
+    signals: {keyword: ["type ", "query ", "mutation ", "schema {", "interface "], min_hits: 3, comment: "#"}
+
+  # ---- 数据库 ----
+  - id: sql
+    name: SQL
+    family: query_db
+    ext: [sql, ddl, dml, mysql, psql]
+    born: 1974
+    creator: "Donald Chamberlin / Raymond Boyce"
+    org: "ISO/IEC 9075"
+    kb: ["Wikipedia", "SQL 标准"]
+    purpose: "数据库查询/存储过程/注入攻击载荷"
+    risk: {level: MEDIUM, reasons: ["SQL 注入载荷可窃库/提权", "存储过程可执行外部命令"]}
+    signals: {keyword: ["SELECT ", "FROM ", "WHERE ", "INSERT INTO", "CREATE TABLE", "DROP "], min_hits: 3, comment: "--|/*"}
+
+  # ---- 文档 ----
+  - id: markdown
+    name: Markdown
+    family: document
+    ext: [md, markdown, mdx]
+    born: 2004
+    creator: "John Gruber / Aaron Swartz"
+    org: "CommonMark / GFM"
+    kb: ["Wikipedia", "CommonMark 规范"]
+    purpose: "文档/README/笔记/渲染即执行风险"
+    risk: {level: MEDIUM, reasons: ["可内嵌 HTML/JS(渲染器若不过滤)", "链接可钓鱼"]}
+    signals: {keyword: ["^#{1,6}\\s+", "\\*\\*", "\\[.*\\]\\(.*\\)", "```"], min_hits: 2, comment: ""}
+
+  - id: latex
+    name: LaTeX
+    family: document
+    ext: [tex, ltx, sty, cls, bib, bst]
+    born: 1984
+    creator: "Leslie Lamport"
+    org: "LaTeX Project"
+    kb: ["Wikipedia", "LaTeX 文档"]
+    purpose: "学术排版/论文"
+    risk: {level: HIGH, reasons: ["宏可执行任意命令(\\write18)", "恶意 .sty 包可窃取/执行", "LaTeX 注入攻击面"]}
+    signals: {head: "\\\\documentclass", keyword: ["\\begin{", "\\section", "\\usepackage"], min_hits: 2, comment: "^\\s*%"}
+
+  - id: rest
+    name: reStructuredText
+    family: document
+    ext: [rst]
+    born: 2001
+    creator: "David Goodger"
+    org: "Docutils / Sphinx"
+    kb: ["Wikipedia", "reST 文档"]
+    purpose: "文档(Sphinx)/Python 生态"
+    risk: {level: LOW, reasons: ["纯文档, 少量指令有引用面"]}
+    signals: {keyword: [".. note::", ".. code::", ".. toctree::", "^=+$"], min_hits: 1, comment: ""}
+
+  - id: asciidoc
+    name: AsciiDoc
+    family: document
+    ext: [adoc, asciidoc]
+    born: 2002
+    creator: "Stuart Rackham"
+    org: "AsciiDoc 社区"
+    kb: ["Wikipedia", "AsciiDoc 文档"]
+    purpose: "文档/书籍(Book 风格)"
+    risk: {level: LOW, reasons: ["纯文档"]}
+    signals: {keyword: ["^= ", ":toc:", "== ", "include::"], min_hits: 1, comment: "//"}
+
+  - id: orgmode
+    name: "Org-mode"
+    family: document
+    ext: [org]
+    born: 2003
+    creator: "Carsten Dominik"
+    org: "GNU Emacs"
+    kb: ["Wikipedia", "Org-mode 文档"]
+    purpose: "笔记/日程/GTD"
+    risk: {level: MEDIUM, reasons: ["Emacs 打开可执行 babel 代码块", "org-mode 攻击面(诱饵文件)"]}
+    signals: {keyword: ["^\\* ", "#+TITLE:", "#+BEGIN_SRC", "SCHEDULED:"], min_hits: 2, comment: "#"}
+
+  - id: roff
+    name: "roff / man / troff"
+    family: document
+    ext: [1, 2, 3, 4, 5, 6, 7, 8, man, ms, me, mom]
+    born: 1971
+    creator: "Joseph Ossanna / Brian Kernighan"
+    org: "Unix 传统"
+    kb: ["Wikipedia", "man 文档"]
+    purpose: "Unix 手册页/文档"
+    risk: {level: LOW, reasons: ["纯排版, 无执行面"]}
+    signals: {head: "^\\.TH |^'\\\"", keyword: ["\\.SH", "\\.PP", "\\.TP"], min_hits: 2, comment: "\\.\\\" "}
+
+  # ---- 游戏/引擎 ----
+  - id: gdscript
+    name: GDScript
+    family: game_dsl
+    ext: [gd]
+    born: 2014
+    creator: "Juan Linietsky / Ariel Manzur"
+    org: "Godot 基金会"
+    kb: ["Wikipedia", "Godot 文档"]
+    purpose: "Godot 游戏逻辑/恶意 Godot 游戏载荷"
+    risk: {level: HIGH, reasons: ["可执行任意代码", "Godot 游戏可打包恶意载荷"]}
+    signals: {head: "^extends |^class_name", keyword: ["func ", "var ", "signal ", "@onready", "preload("], min_hits: 2, comment: "^\\s*#"}
+
+  - id: tscn
+    name: "Godot 场景 (TSCN/TRES)"
+    family: game_dsl
+    ext: [tscn, tres]
+    born: 2014
+    creator: "Godot 基金会"
+    org: "Godot 基金会"
+    kb: ["Godot 官方 tscn 格式文档", "Wikipedia(Godot)"]
+    purpose: "Godot 场景/资源描述(纯数据)"
+    risk: {level: LOW, reasons: ["纯数据描述, 但可引用外部脚本(ExtResource)", "加载恶意场景时需防脚本注入"]}
+    signals: {head: "^\\[gd_scene\\b", section_head: "^\\[(gd_scene|node|sub_resource|ext_resource|connection|editable)\\b", expr: ["\\b(ExtResource|SubResource)\\(", "\\b(Vector[234]?|Color|Transform[23]D?|Rect2?|Quaternion|Plane|AABB)\\("], comment: "^\\s*;"}
+
+  - id: unity_yaml
+    name: "Unity 序列化 YAML"
+    family: game_dsl
+    ext: [unity, prefab, asset, meta, scene, mat, controller, anim]
+    born: 2005
+    creator: "Unity Technologies"
+    org: "Unity Technologies"
+    kb: ["Unity 文档", "Wikipedia"]
+    purpose: "Unity 场景/预制体/资源(数据)"
+    risk: {level: MEDIUM, reasons: ["可引用脚本(C#)与外部资源", "恶意 Unity 游戏载荷"]}
+    signals: {head: "%YAML 1.1|%TAG !u!", keyword: ["m_Name:", "MonoBehaviour", "m_Script:", "GameObject"], min_hits: 2, comment: "#"}
+
+  - id: gml
+    name: "GameMaker Language"
+    family: game_dsl
+    ext: [gml, yy, yyp]
+    born: 1999
+    creator: "Mark Overmars"
+    org: "YoYo Games / GameMaker"
+    kb: ["Wikipedia", "GameMaker 文档"]
+    purpose: "GameMaker 游戏/独立游戏"
+    risk: {level: HIGH, reasons: ["可执行任意代码(GML)"]}
+    signals: {keyword: ["function ", "var ", "instance_create", "show_message", "//"], min_hits: 3, comment: "//"}
+
+  # ---- AI/ML ----
+  - id: onnx_proto
+    name: "ONNX 模型定义 (proto 文本)"
+    family: ai_dsl
+    ext: [onnx]
+    born: 2017
+    creator: "微软 / Facebook / AWS"
+    org: "Linux Foundation / ONNX"
+    kb: ["ONNX 规范", "Wikipedia"]
+    purpose: "AI 模型交换/模型文件(二进制为主)"
+    risk: {level: LOW, reasons: ["模型文件, 解析器漏洞面"]}
+    signals: {keyword: ["ir_version:", "opset_import", "graph {", "node {"], min_hits: 2, comment: ""}
+
+  - id: hf_config
+    name: "HuggingFace 配置/模型卡"
+    family: ai_dsl
+    ext: [json, md]
+    born: 2020
+    creator: "HuggingFace"
+    org: "HuggingFace"
+    kb: ["HuggingFace 文档"]
+    purpose: "模型仓库配置/模型卡"
+    risk: {level: LOW, reasons: ["配置数据, 但模型卡可嵌 HTML"]}
+    signals: {keyword: ["\"model_type\":", "\"architectures\":", "library_name:", "base_model:"], min_hits: 2, comment: ""}
+
+  - id: jupyter
+    name: "Jupyter Notebook"
+    family: ai_dsl
+    ext: [ipynb]
+    born: 2014
+    creator: "Fernando Pérez / Brian Granger"
+    org: "Project Jupyter"
+    kb: ["Wikipedia", "Jupyter 文档"]
+    purpose: "交互式计算/数据科学/恶意笔记本(代码自动执行提示)"
+    risk: {level: HIGH, reasons: ["单元格可执行任意代码", "恶意 notebook 传播载荷"]}
+    signals: {head: "^\\{", keyword: ["\"cells\":", "\"outputs\":", "\"execution_count\"", "\"source\""], min_hits: 2, comment: ""}
+
+  # ---- 硬件/着色器 ----
+  - id: verilog
+    name: Verilog / SystemVerilog
+    family: hardware_asm
+    ext: [v, sv, svh, vh]
+    born: 1984
+    creator: "Phil Moorby / Gateway Design Automation"
+    org: "IEEE 1364 / IEEE 1800"
+    kb: ["Wikipedia", "Verilog 标准"]
+    purpose: "芯片设计/FPGA/硬件木马研究"
+    risk: {level: LOW, reasons: ["描述硬件, 无直接执行面"]}
+    signals: {keyword: ["module ", "endmodule", "always @", "assign ", "reg ", "wire "], min_hits: 3, comment: "//|/*"}
+
+  - id: vhdl
+    name: VHDL
+    family: hardware_asm
+    ext: [vhd, vhdl]
+    born: 1983
+    creator: "美国国防部"
+    org: "IEEE 1076"
+    kb: ["Wikipedia", "VHDL 标准"]
+    purpose: "芯片设计/FPGA"
+    risk: {level: LOW, reasons: ["描述硬件"]}
+    signals: {keyword: ["entity ", "architecture ", "process(", "signal ", "library ieee"], min_hits: 3, comment: "--"}
+
+  - id: glsl
+    name: GLSL / HLSL / WGSL
+    family: hardware_asm
+    ext: [glsl, vert, frag, geom, comp, hlsl, fx, wgsl]
+    born: 2004
+    creator: "Khronos / Microsoft"
+    org: "Khronos / Microsoft"
+    kb: ["Wikipedia", "GLSL 规范"]
+    purpose: "GPU 着色器/渲染/显卡驱动漏洞研究"
+    risk: {level: MEDIUM, reasons: ["GPU 代码, 驱动漏洞面", "恶意着色器可能被引导加载"]}
+    signals: {keyword: ["#version", "uniform ", "varying ", "void main", "gl_Position"], min_hits: 3, comment: "//|/*"}
+
+  - id: wasm
+    name: WebAssembly
+    family: hardware_asm
+    ext: [wat, wasm]
+    born: 2017
+    creator: "W3C / 浏览器厂商"
+    org: "W3C"
+    kb: ["Wikipedia", "WebAssembly 规范"]
+    purpose: "浏览器高性能代码/挖矿脚本(WASM 挖矿)"
+    risk: {level: HIGH, reasons: ["浏览器内执行, 挖矿/混淆载荷载体"]}
+    signals: {keyword: ["(module", "(func ", "(export ", "(import ", "i32."], min_hits: 3, comment: ";;"}
+
+  - id: llvm_ir
+    name: "LLVM IR"
+    family: hardware_asm
+    ext: [ll]
+    born: 2003
+    creator: "Chris Lattner"
+    org: "LLVM"
+    kb: ["Wikipedia", "LLVM 文档"]
+    purpose: "编译器中间表示/逆向工程"
+    risk: {level: LOW, reasons: ["中间表示, 需编译才执行"]}
+    signals: {head: "; ModuleID =", keyword: ["define ", "@", "!llvm.", "declare "], min_hits: 3, comment: ";"}
+
+  # ---- 构建/自动化 ----
+  - id: makefile
+    name: Makefile
+    family: config_kvp
+    ext: [mk, makefile, gnumakefile]
+    born: 1976
+    creator: "Stuart Feldman"
+    org: "GNU / POSIX"
+    kb: ["Wikipedia", "GNU Make 文档"]
+    purpose: "构建自动化/供应链攻击(恶意 Makefile)"
+    risk: {level: HIGH, reasons: ["规则可执行任意命令", "构建链投毒载体"]}
+    signals: {require: ["存在「目标: 依赖」行", "存在 TAB 缩进命令行"], comment: "^\\s*#"}
+
+  - id: dockerfile
+    name: Dockerfile
+    family: config_kvp
+    ext: [dockerfile, containerfile]
+    born: 2013
+    creator: "Docker"
+    org: "Docker / OCI"
+    kb: ["Wikipedia", "Dockerfile 文档"]
+    purpose: "容器镜像构建/恶意镜像(供应链)"
+    risk: {level: HIGH, reasons: ["RUN 执行任意命令", "恶意镜像/供应链投毒载体"]}
+    signals: {keyword: ["FROM ", "RUN ", "CMD ", "ENTRYPOINT", "COPY ", "WORKDIR "], min_hits: 2, comment: "^\\s*#"}
+
+  - id: cmake
+    name: CMake
+    family: config_kvp
+    ext: [cmake, CMakeLists.txt]
+    born: 2000
+    creator: "Kitware"
+    org: "Kitware"
+    kb: ["Wikipedia", "CMake 文档"]
+    purpose: "构建系统/恶意 CMake(执行命令)"
+    risk: {level: HIGH, reasons: ["add_custom_command 可执行任意命令"]}
+    signals: {keyword: ["cmake_minimum_required", "project(", "add_executable", "target_link_libraries"], min_hits: 3, comment: "#"}
+
+  - id: gradle
+    name: Gradle
+    family: jvm
+    ext: [gradle, gradle.kts]
+    born: 2007
+    creator: "Hans Dockter / Gradle Inc."
+    org: "Gradle Inc."
+    kb: ["Wikipedia", "Gradle 文档"]
+    purpose: "构建自动化(JVM/Android)/恶意脚本(执行命令)"
+    risk: {level: HIGH, reasons: ["Groovy/Kotlin DSL 可执行任意代码", "依赖投毒载体"]}
+    signals: {keyword: ["plugins {", "dependencies {", "android {", "implementation ", "apply plugin"], min_hits: 3, comment: "//|/*"}
+
+  - id: nix
+    name: Nix / NixOS 配置
+    family: config_kvp
+    ext: [nix]
+    born: 2003
+    creator: "Eelco Dolstra"
+    org: "NixOS 基金会"
+    kb: ["Wikipedia", "Nix 文档"]
+    purpose: "声明式包管理/系统配置"
+    risk: {level: HIGH, reasons: ["Nix 表达式可执行任意代码"]}
+    signals: {keyword: ["{ pkgs", "import ", "mkDerivation", "environment.systemPackages", "let in"], min_hits: 3, comment: "#"}
+
+# ============================================================
+# L2 —— 常用语言（基础信号）
+# ============================================================
+  - id: dart
+    name: Dart
+    family: web_script
+    ext: [dart]
+    born: 2011
+    creator: "Lars Bak / Kasper Lund"
+    org: "Google"
+    kb: ["Wikipedia", "Dart 文档"]
+    purpose: "Flutter 跨端/Web"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["void main", "class ", "import 'package:", "final ", "Widget"], min_hits: 3, comment: "//|/*"}
+
+  - id: swift
+    name: Swift
+    family: compiled
+    ext: [swift]
+    born: 2014
+    creator: "Chris Lattner / Apple"
+    org: "Apple"
+    kb: ["Wikipedia", "Swift 文档"]
+    purpose: "Apple 平台应用/iOS 恶意样本"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["import Foundation", "func ", "class ", "struct ", "print("], min_hits: 3, comment: "//|/*"}
+
+  - id: objc
+    name: Objective-C
+    family: compiled
+    ext: [m, mm, h]
+    born: 1984
+    creator: "Brad Cox / Tom Love"
+    org: "Apple"
+    kb: ["Wikipedia", "Objective-C 文档"]
+    purpose: "Apple 平台遗留应用/越狱样本"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["@interface", "@implementation", "@property", "[self ", "#import"], min_hits: 3, comment: "//|/*"}
+
+  - id: crystal
+    name: Crystal
+    family: compiled
+    ext: [cr]
+    born: 2014
+    creator: "Ary Borenszweig"
+    org: "Crystal 社区"
+    kb: ["Wikipedia", "Crystal 文档"]
+    purpose: "高性能 Ruby 风格脚本"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["def ", "end", "puts ", "require ", "class "], min_hits: 3, comment: "#"}
+
+  - id: vlang
+    name: "V"
+    family: compiled
+    ext: [v]
+    born: 2019
+    creator: "Alexander Medvednikov"
+    org: "V 社区"
+    kb: ["Wikipedia", "V 文档"]
+    purpose: "系统/脚本混合"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["fn main", "module ", "import ", "mut ", "println("], min_hits: 3, comment: "//"}
+
+  - id: dlang
+    name: D
+    family: compiled
+    ext: [d]
+    born: 2001
+    creator: "Walter Bright"
+    org: "D 语言基金会"
+    kb: ["Wikipedia", "D 文档"]
+    purpose: "系统编程"
+    risk: {level: HIGH, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["module ", "import ", "void main", "class ", "writeln"], min_hits: 3, comment: "//|/*"}
+
+  - id: solidity
+    name: Solidity
+    family: compiled
+    ext: [sol]
+    born: 2014
+    creator: "Gavin Wood / Vitalik Buterin 等"
+    org: "Ethereum"
+    kb: ["Wikipedia", "Solidity 文档"]
+    purpose: "智能合约/链上漏洞审计"
+    risk: {level: HIGH, reasons: ["可执行(链上), 漏洞可致资金损失"]}
+    signals: {keyword: ["pragma solidity", "contract ", "function ", "mapping(", "uint256"], min_hits: 3, comment: "//|/*"}
+
+  - id: smalltalk
+    name: Smalltalk
+    family: functional
+    ext: [st, cs]
+    born: 1972
+    creator: "Alan Kay 等"
+    org: "Xerox PARC"
+    kb: ["Wikipedia", "Smalltalk 文档"]
+    purpose: "面向对象教学/遗留系统"
+    risk: {level: MEDIUM, reasons: ["可执行但恶意使用罕见"]}
+    signals: {keyword: ["Transcript show", "^self", "Object subclass", "new."], min_hits: 3, comment: "\""}
+
+  - id: lisp
+    name: "Common Lisp"
+    family: functional
+    ext: [lisp, lsp, cl]
+    born: 1984
+    creator: "X3J13 委员会"
+    org: "ANSI"
+    kb: ["Wikipedia", "Common Lisp 标准"]
+    purpose: "AI 传统/符号计算/Emacs"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["(defun ", "(defmacro ", "(let (", "(setf ", "(format "], min_hits: 3, comment: ";"}
+
+  - id: apl
+    name: APL / J / K / Q
+    family: scientific
+    ext: [apl, j, k, q]
+    born: 1966
+    creator: "Kenneth Iverson"
+    org: "ISO 8485"
+    kb: ["Wikipedia", "APL 标准"]
+    purpose: "数组计算/金融(kdb+/q)"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["{", "}", ":"], min_hits: 3, comment: "⍝|//"}
+
+  - id: sas
+    name: SAS
+    family: scientific
+    ext: [sas]
+    born: 1972
+    creator: "Anthony Barr / James Goodnight"
+    org: "SAS Institute"
+    kb: ["Wikipedia", "SAS 文档"]
+    purpose: "统计分析/医药临床"
+    risk: {level: LOW, reasons: ["统计语言, 恶意使用罕见"]}
+    signals: {keyword: ["DATA ", "PROC ", "SET ", "RUN;", "libname "], min_hits: 3, comment: "/*"}
+
+  - id: stata
+    name: Stata
+    family: scientific
+    ext: [do, ado]
+    born: 1985
+    creator: "StataCorp"
+    org: "StataCorp"
+    kb: ["Wikipedia", "Stata 文档"]
+    purpose: "计量经济/社科统计"
+    risk: {level: LOW, reasons: ["统计脚本"]}
+    signals: {keyword: ["use ", "gen ", "reg ", "tab ", "sum "], min_hits: 3, comment: "*"}
+
+  - id: wolfram
+    name: "Wolfram Language"
+    family: scientific
+    ext: [wl, wls, nb, m]
+    born: 1988
+    creator: "Stephen Wolfram"
+    org: "Wolfram Research"
+    kb: ["Wikipedia", "Wolfram 文档"]
+    purpose: "符号计算/数学"
+    risk: {level: MEDIUM, reasons: ["可执行任意代码"]}
+    signals: {keyword: ["In[", "Plot[", "Module[{", "Table[", "N[", "(*"], min_hits: 3, comment: "(*"}
+
+  - id: ruby_on_rails_view
+    name: "ERB/模板 (Rails)"
+    family: markup
+    ext: [erb, rhtml, haml, slim]
+    born: 2005
+    creator: "Rails 社区"
+    org: "Rails"
+    kb: ["Rails 文档", "Wikipedia"]
+    purpose: "Web 模板/服务端注入面"
+    risk: {level: HIGH, reasons: ["<% %> 执行任意代码", "SSTI 攻击面"]}
+    signals: {keyword: ["<%=", "<%", "end %>", "@"], min_hits: 2, comment: "<%#"}
+
+  - id: jsp
+    name: JSP (Java 服务端页)
+    family: jvm
+    ext: [jsp, jspx]
+    born: 1999
+    creator: "Sun Microsystems"
+    org: "Oracle"
+    kb: ["Wikipedia", "JSP 文档"]
+    purpose: "Java Web 页面/一句话木马"
+    risk: {level: CRITICAL, reasons: ["服务端执行任意 Java", "JSP 木马/冰蝎/哥斯拉 重灾区"]}
+    signals: {keyword: ["<%@", "<%", "%>", "page import"], min_hits: 2, comment: "<%--"}
+
+  - id: cshtml
+    name: "Razor (ASP.NET)"
+    family: dotnet
+    ext: [cshtml, vbhtml, razor]
+    born: 2010
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "Razor 文档"]
+    purpose: ".NET Web 页面"
+    risk: {level: HIGH, reasons: ["@{} 执行任意 C#"]}
+    signals: {keyword: ["@model", "@{", "@foreach", "Html.", "Layout ="], min_hits: 2, comment: "@*"}
+
+  - id: mssql_tsql
+    name: "T-SQL / PL-SQL"
+    family: query_db
+    ext: [sql]
+    born: 1989
+    creator: "Microsoft / Oracle"
+    org: "Microsoft / Oracle"
+    kb: ["Wikipedia", "T-SQL / PL/SQL 文档"]
+    purpose: "数据库存储过程/xp_cmdshell 提权"
+    risk: {level: HIGH, reasons: ["存储过程可执行系统命令", "数据库提权链路"]}
+    signals: {keyword: ["DECLARE ", "BEGIN", "END;", "EXEC ", "xp_cmdshell", "CREATE OR REPLACE"], min_hits: 3, comment: "--|/*"}
+
+  - id: sparql
+    name: SPARQL
+    family: query_db
+    ext: [rq, sparql]
+    born: 2008
+    creator: "W3C"
+    org: "W3C"
+    kb: ["Wikipedia", "SPARQL 规范"]
+    purpose: "RDF 知识图谱查询"
+    risk: {level: MEDIUM, reasons: ["SPARQL 注入面"]}
+    signals: {keyword: ["PREFIX ", "SELECT ", "WHERE {", "?s ?p ?o"], min_hits: 3, comment: "#"}
+
+  - id: xpath
+    name: XPath / XQuery / XSLT
+    family: query_db
+    ext: [xpath, xquery, xq, xslt, xsl]
+    born: 1999
+    creator: "W3C"
+    org: "W3C"
+    kb: ["Wikipedia", "XPath 规范"]
+    purpose: "XML 查询/XSLT 转换/XXE 与 XSLT 代码执行"
+    risk: {level: HIGH, reasons: ["XSLT 可包含脚本/调用扩展函数", "XPath 注入"]}
+    signals: {keyword: ["<xsl:", "for-each", "value-of", "//", "fn:"] , min_hits: 2, comment: "<!--"}
+
+  - id: postscript
+    name: PostScript
+    family: document
+    ext: [ps, eps, ai]
+    born: 1982
+    creator: "Adobe (John Warnock)"
+    org: "Adobe"
+    kb: ["Wikipedia", "PostScript 手册"]
+    purpose: "打印/矢量图形/恶意 PS(文件解析攻击)"
+    risk: {level: HIGH, reasons: ["图灵完备可执行代码", "历史恶意 PS 载荷", "可写文件/执行命令"]}
+    signals: {head: "%!PS", keyword: ["showpage", "def", "stack", "/Helvetica"], min_hits: 3, comment: "%"}
+
+  - id: pdf_js
+    name: "PDF (含 JS/动作)"
+    family: document
+    ext: [pdf]
+    born: 1993
+    creator: "Adobe"
+    org: "ISO 32000"
+    kb: ["Wikipedia", "PDF 规范"]
+    purpose: "文档/钓鱼 PDF/恶意附件"
+    risk: {level: HIGH, reasons: ["内嵌 JavaScript 自动执行", "漏洞利用载体(历史 CVE 多)", "恶意附件重灾区"]}
+    signals: {head: "%PDF-", keyword: ["/JavaScript", "/OpenAction", "/AA", "/EmbeddedFile"], min_hits: 2, comment: "%"}
+
+  - id: rtf
+    name: RTF
+    family: document
+    ext: [rtf]
+    born: 1987
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "RTF 规范"]
+    purpose: "富文本文档/恶意 RTF(OLE 对象嵌入)"
+    risk: {level: HIGH, reasons: ["可嵌入 OLE 对象触发漏洞", "钓鱼文档常用"]}
+    signals: {head: "{\\rtf", keyword: ["\\objdata", "\\object", "\\*\\shppict"], min_hits: 1, comment: ""}
+
+  - id: vtt_srt
+    name: "SRT/VTT 字幕"
+    family: special_text
+    ext: [srt, vtt]
+    born: 2000s
+    creator: "社区惯例"
+    org: "W3C (VTT)"
+    kb: ["Wikipedia", "WebVTT 规范"]
+    purpose: "字幕/恶意字幕(播放器漏洞载体)"
+    risk: {level: LOW, reasons: ["纯文本, 历史播放器漏洞载体"]}
+    signals: {keyword: ["-->", "^\\d{2}:\\d{2}:\\d{2}[,.]\\d{3}"], min_hits: 2, comment: ""}
+
+  - id: gitignore
+    name: ".gitignore / dotfiles"
+    family: config_kvp
+    ext: [gitignore, gitattributes, gitmodules]
+    born: 2005
+    creator: "Git"
+    org: "Git"
+    kb: ["Git 文档"]
+    purpose: "版本控制配置"
+    risk: {level: LOW, reasons: ["纯配置"]}
+    signals: {keyword: ["*.", "/", "!", "gitignore"], min_hits: 1, comment: "#"}
+
+  - id: sshconfig
+    name: "SSH config / known_hosts"
+    family: config_kvp
+    ext: [config, known_hosts, authorized_keys]
+    born: 1995
+    creator: "OpenSSH"
+    org: "OpenSSH"
+    kb: ["OpenSSH 文档"]
+    purpose: "SSH 配置/主机指纹/恶意配置(代理劫持)"
+    risk: {level: MEDIUM, reasons: ["ProxyCommand 可执行命令", "配置投毒可劫持连接"]}
+    signals: {keyword: ["Host ", "HostName ", "User ", "ProxyCommand", "IdentityFile"], min_hits: 2, comment: "#"}
+
+  - id: hosts
+    name: "hosts / fstab / crontab"
+    family: config_kvp
+    ext: [hosts, fstab, crontab]
+    born: 1980s
+    creator: "Unix 传统"
+    org: "Unix"
+    kb: ["Unix 文档"]
+    purpose: "系统配置/域名劫持(恶意 hosts)/持久化(cron)"
+    risk: {level: HIGH, reasons: ["hosts 劫持钓鱼", "crontab 持久化载荷", "fstab 可挂载恶意设备"]}
+    signals: {keyword: ["^[0-9.]+\\s+", "^\\*\\s+\\*\\s+\\*\\s+\\*\\s+\\*", "^UUID="], min_hits: 1, comment: "#"}
+
+  - id: systemd
+    name: Systemd Unit
+    family: config_kvp
+    ext: [service, socket, timer, mount, target, path]
+    born: 2010
+    creator: "Lennart Poettering"
+    org: "systemd"
+    kb: ["Wikipedia", "systemd 文档"]
+    purpose: "Linux 服务/持久化(恶意 service)"
+    risk: {level: HIGH, reasons: ["ExecStart 执行任意命令", "恶意持久化首选"]}
+    signals: {section_head: "^\\[(Unit|Service|Install|Socket|Timer|Mount|Target)\\b", keyword: ["ExecStart=", "WantedBy=", "Description="], min_hits: 2, comment: "^\\s*#"}
+
+  - id: desktop
+    name: Desktop Entry
+    family: config_kvp
+    ext: [desktop]
+    born: 2000s
+    creator: "freedesktop.org"
+    org: "freedesktop"
+    kb: ["freedesktop 规范"]
+    purpose: "Linux 桌面启动项/恶意 .desktop(伪装)"
+    risk: {level: HIGH, reasons: ["Exec= 执行任意命令", "恶意快捷方式钓鱼"]}
+    signals: {section_head: "^\\[Desktop Entry\\]", keyword: ["Name=", "Exec=", "Icon=", "Type=Application"], min_hits: 2, comment: "^\\s*#"}
+
+  - id: nginx
+    name: "Nginx/Apache 配置"
+    family: config_kvp
+    ext: [conf]
+    born: 2004
+    creator: "Igor Sysoev / Apache 基金会"
+    org: "Nginx / Apache"
+    kb: ["Wikipedia", "Nginx 文档"]
+    purpose: "Web 服务器配置/恶意配置(后门)"
+    risk: {level: HIGH, reasons: ["location/rewrite 可做重定向后门"]}
+    signals: {keyword: ["server {", "listen ", "location ", "proxy_pass ", "worker_processes"], min_hits: 2, comment: "^\\s*#"}
+
+  - id: gitconfig
+    name: "Git 配置"
+    family: config_kvp
+    ext: [gitconfig]
+    born: 2005
+    creator: "Git"
+    org: "Git"
+    kb: ["Git 文档"]
+    purpose: "版本控制配置/恶意 hooks"
+    risk: {level: MEDIUM, reasons: ["core.hooksPath 可劫持执行", "alias 可执行命令"]}
+    signals: {section_head: "^\\[[a-zA-Z]+(\\s+\"[^\"]*\")?\\]$", keyword: ["[core]", "[user]", "[remote", "[alias]"], min_hits: 1, comment: "^\\s*[;#]"}
+
+  - id: plist
+    name: PList
+    family: markup
+    ext: [plist]
+    born: 2001
+    creator: "Apple"
+    org: "Apple"
+    kb: ["Wikipedia", "PList 文档"]
+    purpose: "macOS/iOS 配置与描述文件/恶意描述文件"
+    risk: {level: MEDIUM, reasons: ["XML 解析面", "可声明执行项(LaunchAgent)"]}
+    signals: {head: "<\\?xml[^>]*\\?>\\s*<!DOCTYPE plist", keyword: ["<dict>", "<key>", "<string>"], min_hits: 2, comment: "<!--"}
+
+  - id: lua_nginx
+    name: "Nginx Lua (OpenResty)"
+    family: interpreted
+    ext: [lua]
+    born: 2011
+    creator: "OpenResty 社区"
+    org: "OpenResty"
+    kb: ["OpenResty 文档"]
+    purpose: "Nginx 扩展脚本"
+    risk: {level: HIGH, reasons: ["Web 服务端执行 Lua"]}
+    signals: {keyword: ["ngx.", "init_by_lua", "content_by_lua", "local _M"], min_hits: 3, comment: "--"}
+
+# ============================================================
+# L3 —— 稀有/登记（扩展名 + 档案, 无判别信号）
+# ============================================================
+  - id: brainfuck
+    name: Brainfuck
+    family: esoteric
+    ext: [bf, brainfuck]
+    born: 1993
+    creator: "Urban Müller"
+    org: "深奥社区"
+    kb: ["esolangs Wiki"]
+    purpose: "深奥编程/混淆挑战"
+    risk: {level: LOW, reasons: ["极简指令集, 实际载荷罕见"]}
+
+  - id: whitespace
+    name: Whitespace
+    family: esoteric
+    ext: [ws]
+    born: 2003
+    creator: "Edwin Brady / Chris Morris"
+    org: "esolangs"
+    kb: ["esolangs Wiki"]
+    purpose: "深奥编程(纯空白)"
+    risk: {level: LOW, reasons: ["隐形载荷理论可能, 罕见"]}
+
+  - id: befunge
+    name: Befunge
+    family: esoteric
+    ext: [bef, befunge]
+    born: 1993
+    creator: "Chris Pressey"
+    org: "esolangs"
+    kb: ["esolangs Wiki"]
+    purpose: "深奥编程(2D 指令游标)"
+    risk: {level: LOW, reasons: ["罕见"]}
+
+  - id: intercal
+    name: INTERCAL
+    family: esoteric
+    ext: [i]
+    born: 1972
+    creator: "Don Woods / James Lyon"
+    org: "esolangs"
+    kb: ["esolangs Wiki"]
+    purpose: "故意难用的教学语言"
+    risk: {level: LOW, reasons: ["罕见"]}
+
+  - id: malbolge
+    name: Malbolge
+    family: esoteric
+    ext: [mal, mb]
+    born: 1998
+    creator: "Ben Olmstead"
+    org: "esolangs"
+    kb: ["esolangs Wiki"]
+    purpose: "最难编程语言(自修改代码)"
+    risk: {level: LOW, reasons: ["罕见, 但理论可作混淆"]}
+
+  - id: lolcode
+    name: LOLCODE
+    family: esoteric
+    ext: [lol]
+    born: 2007
+    creator: "Adam Lindsay"
+    org: "esolangs"
+    kb: ["esolangs Wiki"]
+    purpose: "网络文化语言"
+    risk: {level: LOW, reasons: ["罕见"]}
+
+  - id: python_pyc
+    name: "Python 字节码 (.pyc)"
+    family: interpreted
+    ext: [pyc, pyo]
+    born: 1991
+    creator: "Python"
+    org: "Python"
+    kb: ["Python 文档"]
+    purpose: "编译缓存/混淆载荷(免杀)"
+    risk: {level: HIGH, reasons: ["可直接加载执行", "恶意 pyc 混淆常用"]}
+
+  - id: jar
+    name: "JAR (含 Java 字节码)"
+    family: jvm
+    ext: [jar, war, ear, jks]
+    born: 1997
+    creator: "Sun / Oracle"
+    org: "Oracle"
+    kb: ["Wikipedia", "JAR 规范"]
+    purpose: "Java 分发/恶意 jar/插件投毒"
+    risk: {level: HIGH, reasons: ["可执行任意 Java", "恶意 jar(木马/加载器)常见"]}
+
+  - id: dex
+    name: "DEX (Android 字节码)"
+    family: jvm
+    ext: [dex]
+    born: 2008
+    creator: "Google"
+    org: "Google"
+    kb: ["Wikipedia", "DEX 格式"]
+    purpose: "Android 应用/恶意 APK"
+    risk: {level: HIGH, reasons: ["Android 执行载荷核心"]}
+
+  - id: apk_manifest
+    name: "AndroidManifest (XML)"
+    family: markup
+    ext: [xml]
+    born: 2008
+    creator: "Google"
+    org: "Google"
+    kb: ["Android 文档"]
+    purpose: "APK 权限与组件声明/恶意权限检测"
+    risk: {level: MEDIUM, reasons: ["声明敏感权限/组件, 反病毒关键检查点"]}
+
+  - id: smali
+    name: Smali
+    family: jvm
+    ext: [smali]
+    born: 2009
+    creator: "JesusFreke"
+    org: "逆向社区"
+    kb: ["Smali 文档", "Wikipedia"]
+    purpose: "Android 反汇编/恶意样本分析"
+    risk: {level: HIGH, reasons: ["Android 字节码可重打包执行"]}
+
+  - id: chm
+    name: "CHM (HTML 帮助)"
+    family: document
+    ext: [chm]
+    born: 1997
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "CHM 格式"]
+    purpose: "帮助文档/恶意 CHM(ActiveX 执行)"
+    risk: {level: CRITICAL, reasons: ["打开即执行内嵌脚本/ActiveX", "恶意 CHM 载荷重灾区"]}
+
+  - id: hta
+    name: HTA
+    family: macro_autoexec
+    ext: [hta]
+    born: 1999
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "HTA 文档", "ATT&CK T1218.005"]
+    purpose: "HTML 应用/恶意载荷(mshta)"
+    risk: {level: CRITICAL, reasons: ["双击即执行任意脚本", "mshta 无文件攻击载体"]}
+
+  - id: wsf
+    name: "WSF (Windows 脚本文件)"
+    family: macro_autoexec
+    ext: [wsf, wsc]
+    born: 2000
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "WSF 文档"]
+    purpose: "混合脚本容器/恶意载荷"
+    risk: {level: CRITICAL, reasons: ["可混合 VBS/JS 执行", "恶意 WSF 常见"]}
+
+  - id: powershell_scriptblock
+    name: "PowerShell 编码载荷"
+    family: macro_autoexec
+    ext: [ps1]
+    born: 2006
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["ATT&CK T1059.001"]
+    purpose: "无文件攻击/Base64 编码载荷"
+    risk: {level: CRITICAL, reasons: ["-enc 编码隐藏载荷", "杀软绕过首选"]}
+
+  - id: reg
+    name: "注册表导出 (.reg)"
+    family: config_kvp
+    ext: [reg]
+    born: 1992
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "REG 格式"]
+    purpose: "注册表配置/恶意持久化导入"
+    risk: {level: HIGH, reasons: ["导入即改注册表", "可添加自启动/劫持"]}
+
+  - id: lnk
+    name: "LNK (Windows 快捷方式)"
+    family: config_kvp
+    ext: [lnk]
+    born: 1992
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia", "LNK 格式"]
+    purpose: "快捷方式/恶意 LNK(下载器)"
+    risk: {level: CRITICAL, reasons: ["双击执行目标程序", "恶意 LNK 钓鱼重灾区"]}
+
+  - id: url_webloc
+    name: "URL / webloc"
+    family: config_kvp
+    ext: [url, webloc, website]
+    born: 1990s
+    creator: "Microsoft / Apple"
+    org: "Microsoft / Apple"
+    kb: ["Wikipedia"]
+    purpose: "网址快捷方式/钓鱼伪装"
+    risk: {level: MEDIUM, reasons: ["可指向恶意链接/命令"]}
+
+  - id: svg_payload
+    name: "SVG 载荷"
+    family: markup
+    ext: [svg]
+    born: 1999
+    creator: "W3C"
+    org: "W3C"
+    kb: ["Wikipedia"]
+    purpose: "钓鱼/存储型 XSS 载体"
+    risk: {level: HIGH, reasons: ["内嵌 JS 自动执行", "上传绕过常用"]}
+
+  - id: eml_msg
+    name: "EML/MSG 邮件"
+    family: special_text
+    ext: [eml, msg]
+    born: 1990s
+    creator: "RFC / Microsoft"
+    org: "RFC 5322 / Microsoft"
+    kb: ["Wikipedia", "RFC 5322"]
+    purpose: "邮件/钓鱼分析"
+    risk: {level: MEDIUM, reasons: ["附件/链接钓鱼载体"]}
+
+  - id: mht
+    name: MHT/MHTML
+    family: markup
+    ext: [mht, mhtml]
+    born: 1999
+    creator: "Microsoft / RFC 2557"
+    org: "RFC 2557"
+    kb: ["Wikipedia"]
+    purpose: "网页存档/钓鱼伪装"
+    risk: {level: MEDIUM, reasons: ["内嵌脚本执行面"]}
+
+  - id: ico_ani
+    name: "ICO/ANI 图标"
+    family: special_text
+    ext: [ico, ani, cur]
+    born: 1990s
+    creator: "Microsoft"
+    org: "Microsoft"
+    kb: ["Wikipedia"]
+    purpose: "图标/历史漏洞载体(ANI CVE-2007-0038)"
+    risk: {level: MEDIUM, reasons: ["历史解析漏洞载体"]}
+
+  - id: plist_binary
+    name: "二进制 PList"
+    family: markup
+    ext: [plist]
+    born: 2003
+    creator: "Apple"
+    org: "Apple"
+    kb: ["Wikipedia"]
+    purpose: "macOS/iOS 二进制配置"
+    risk: {level: LOW, reasons: ["二进制数据, 解析面"]}
+
+  - id: code_ql
+    name: "CodeQL / SARIF"
+    family: data_exchange
+    ext: [ql, sarif]
+    born: 2019
+    creator: "GitHub"
+    org: "GitHub"
+    kb: ["CodeQL 文档", "SARIF 规范"]
+    purpose: "静态分析查询/扫描结果"
+    risk: {level: LOW, reasons: ["分析数据"]}
+
+  - id: regex
+    name: "正则表达式 (文本)"
+    family: special_text
+    ext: [re, regex]
+    born: 1951
+    creator: "Stephen Kleene"
+    org: "POSIX / PCRE"
+    kb: ["Wikipedia", "PCRE 文档"]
+    purpose: "模式匹配/ReDoS 攻击面"
+    risk: {level: MEDIUM, reasons: ["灾难性回溯 DoS", "校验绕过"]}
+
+  - id: yara
+    name: YARA 规则
+    family: special_text
+    ext: [yar, yara]
+    born: 2008
+    creator: "Victor Alvarez"
+    org: "VirusTotal"
+    kb: ["YARA 文档", "Wikipedia"]
+    purpose: "恶意样本规则/取证"
+    risk: {level: LOW, reasons: ["规则文件, 解析器风险"]}
+
+  - id: suricata_snort
+    name: "Suricata/Snort 规则"
+    family: special_text
+    ext: [rules]
+    born: 1998
+    creator: "Snort / OISF"
+    org: "Cisco / OISF"
+    kb: ["Snort 文档", "Suricata 文档"]
+    purpose: "IDS/IPS 规则"
+    risk: {level: LOW, reasons: ["规则文件"]}
+
+  - id: pcap_hex
+    name: "PCAP 十六进制转储"
+    family: special_text
+    ext: [txt, hex, dump]
+    born: 1990s
+    creator: "tcpdump 传统"
+    org: "libpcap"
+    kb: ["libpcap 文档"]
+    purpose: "抓包分析/取证"
+    risk: {level: LOW, reasons: ["转储文本"]}
+
+  - id: nginx_conf_sec
+    name: "安全配置 (fail2ban/UFW)"
+    family: config_kvp
+    ext: [conf, local, jail]
+    born: 2004
+    creator: "fail2ban 社区"
+    org: "fail2ban / Ubuntu"
+    kb: ["fail2ban 文档"]
+    purpose: "入侵防御配置"
+    risk: {level: LOW, reasons: ["配置, 误配可致失效"]}
+
+  - id: ansible_playbook
+    name: "Ansible Playbook"
+    family: config_kvp
+    ext: [yml, yaml]
+    born: 2012
+    creator: "Michael DeHaan"
+    org: "Red Hat"
+    kb: ["Wikipedia", "Ansible 文档"]
+    purpose: "自动化运维/恶意 playbook(供应链)"
+    risk: {level: HIGH, reasons: ["模块执行任意命令", "恶意 playbook 可批量部署载荷"]}
+
+  - id: terraform
+    name: "Terraform/HCL"
+    family: config_kvp
+    ext: [tf, tfvars, hcl]
+    born: 2014
+    creator: "HashiCorp"
+    org: "HashiCorp"
+    kb: ["Wikipedia", "Terraform 文档"]
+    purpose: "基础设施即代码/云供应链攻击"
+    risk: {level: MEDIUM, reasons: ["provider 可执行, 云资源投毒"]}
+
+  - id: k8s_manifest
+    name: "Kubernetes Manifest"
+    family: config_kvp
+    ext: [yaml, yml]
+    born: 2014
+    creator: "Google / CNCF"
+    org: "CNCF"
+    kb: ["Wikipedia", "K8s 文档"]
+    purpose: "容器编排/特权容器攻击"
+    risk: {level: HIGH, reasons: ["可声明特权/挂载宿主机", "恶意 manifest 供应链载体"]}
+
+  - id: shellcode_asm
+    name: "Shellcode (汇编载荷)"
+    family: hardware_asm
+    ext: [bin, sc, raw]
+    born: 1996
+    creator: "Aleph One (经典)"
+    org: "漏洞利用社区"
+    kb: ["Exploit-DB", "Wikipedia"]
+    purpose: "漏洞利用载荷"
+    risk: {level: CRITICAL, reasons: ["直接执行机器码"]}
+
+  - id: hex_dump
+    name: "十六进制转储"
+    family: special_text
+    ext: [hex, dump, bin.txt]
+    born: 1970s
+    creator: "Unix 传统"
+    org: "xxd/hexdump"
+    kb: ["xxd 文档"]
+    purpose: "取证/固件分析"
+    risk: {level: LOW, reasons: ["纯转储文本"]}
+
+  - id: bat_obf
+    name: "混淆批处理"
+    family: macro_autoexec
+    ext: [bat, cmd]
+    born: 2000s
+    creator: "恶意软件社区"
+    org: "-"
+    kb: ["ATT&CK"]
+    purpose: "恶意载荷(字符混淆/嵌套)"
+    risk: {level: CRITICAL, reasons: ["混淆隐藏命令", "双击执行"]}
+
+  - id: embedded_js
+    name: "内嵌 JavaScript (HTML/PDF)"
+    family: web_script
+    ext: [js, html, pdf]
+    born: 1995
+    creator: "Netscape"
+    org: "ECMA"
+    kb: ["MDN"]
+    purpose: "网页/文档内嵌脚本/恶意触发"
+    risk: {level: HIGH, reasons: ["自动执行上下文"]}

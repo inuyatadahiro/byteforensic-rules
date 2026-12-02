@@ -1,0 +1,166 @@
+# =====================================================================
+# pe_struct.yaml —— 可执行文件结构信号词典 v1
+# 序列法医引擎 | 2026-09-16
+#
+# 【SCHEMA】与 maldoc_signals.yaml 一致（冻结候选）：
+#   analyzer/family/gate/signals[id,name,scope,risk,where,note]
+#   risk 允许四档 + INFO（仅信息，不告警）
+#   scope: pe | elf | macho | packer
+#   family: [exec]
+#   gate: "L2"（类别确定为可执行后跑）
+# 与 provenance.yaml（9,336 编译器指纹）闭环：本词典管「结构信号」，
+#   provenance 管「编译器指纹」，两者都命中时证据叠加。
+# =====================================================================
+
+analyzer: pe_struct
+family: [exec]
+gate: "L2"
+
+signals:
+  # ======================= PE（Windows） =======================
+  - id: pe_machine_arch
+    name: "PE 目标架构"
+    scope: pe
+    risk: "INFO"
+    where: "PE 头 Machine 字段"
+    note: "这是什么：PE 头的 Machine 字段声明目标 CPU 架构（x86=0x14C、AMD64=0x8664、ARM=0x1C0、ARM64=0xAA64、IA64=0x200）。\n历史渊源：Win32 时代起定义；架构决定分析工具链（x86/x64 反汇编器不同）。\n为何在此：识别架构是后续分析第一步；异常的 Machine（如 32 位 shellcode 混入）是构造痕迹。\n如何处理：直接透传架构名；与文件名/声称的平台核对。"
+  - id: pe_subsystem
+    name: "PE 子系统"
+    scope: pe
+    risk: "INFO"
+    where: "PE 可选头 Subsystem 字段"
+    note: "这是什么：子系统声明程序运行环境（GUI=2、CUI=3、Native=1、EFI=10、Windows Driver=1）。\n历史渊源：链接器写入的静态属性；驱动/服务型恶意软件常用 Native/Driver 子系统。\n为何在此：子系统与文件声称不符（自称工具却 EFI）是矛盾信号。\n如何处理：透传子系统名；驱动类样本提示转驱动分析流程。"
+  - id: pe_time_stamp_anomaly
+    name: "PE 时间戳异常"
+    scope: pe
+    risk: "HIGH"
+    where: "PE 头 TimeDateStamp（e_lfanew + 4）"
+    note: "这是什么：链接时间戳，编译器/链接器写入的构建时间。\n历史渊源：恶意软件常用伪造时间戳掩盖真实编译时间（改 1970/1992/0xFFFFFFFF）；也是溯源旁证（与 provenance 指纹联动）。\n为何在此：未来时间/远古时间/全 0 说明被改过或工具生成异常。\n如何处理：报告时间戳原始值与换算结果；标注异常类别；与编译器指纹关联。"
+  - id: pe_tls_callbacks
+    name: "PE TLS 回调"
+    scope: pe
+    risk: "HIGH"
+    where: "TLS 目录（IMAGE_TLS_DIRECTORY）"
+    note: "这是什么：线程本地存储回调，在入口点（EP）之前执行，常用于反调试与早期初始化。\n历史渊源：恶意软件（加壳/注入型）用 TLS 回调在反调试器生效前运行隐藏逻辑；合法程序极少用。\n为何在此：正常程序几乎不设 TLS 回调；出现即抗分析设计信号。\n如何处理：列出回调地址与数量；结合壳特征定级。"
+  - id: pe_import_inject_chain
+    name: "PE 注入链导入组合"
+    scope: pe
+    risk: "CRITICAL"
+    where: "导入表：VirtualAlloc + WriteProcessMemory + CreateRemoteThread（或同类组合）"
+    note: "这是什么：进程注入的经典三步组合——申请远程内存、写入载荷、远程线程执行。\n历史渊源：注入型恶意软件（远控/窃密/挖矿注入）的标准配方，Meterpreter 等框架亦用。\n为何在此：正常程序（调试器/安全工具除外）不需要跨进程写内存并拉线程；组合出现即注入行为强信号。\n如何处理：列出命中组合的完整导入清单；提示按注入型样本分析。"
+  - id: pe_import_suspicious
+    name: "PE 高风险导入单点"
+    scope: pe
+    risk: "MEDIUM"
+    where: "LoadLibrary/GetProcAddress + Internet*/URLDownload*/WinExec/ShellExecute 等"
+    note: "这是什么：动态加载 + 网络 + 执行类 API 的分散导入。\n历史渊源：下载器/加载器类样本的常见 API 组合，用于运行期拉取并执行载荷。\n为何在此：单点导入可被误报，但组合（动态解析 + 网络 + 执行）显著提升恶意概率。\n如何处理：列出命中 API；作为加分信号与其他信号叠加，不单独定性。"
+  - id: pe_packer_upx
+    name: "PE 加壳：UPX"
+    scope: pe
+    risk: "MEDIUM"
+    where: "区段名 UPX0/UPX1 或文件尾 \"UPX!\" 标记"
+    note: "这是什么：UPX 是开源可执行压缩壳，运行时自解压还原原程序。\n历史渊源：1998 年起流行；合法软件用它减肥，恶意软件用它隐藏静态特征——UPX 是最常见也最好脱的壳。\n为何在此：UPX 标记明确可识别；脱壳后静态分析即可见真实逻辑。\n如何处理：提示可用 upx -d 脱壳；脱壳后重跑分析（含 provenance 指纹）。"
+  - id: pe_packer_commercial
+    name: "PE 加壳：商业壳"
+    scope: pe
+    risk: "HIGH"
+    where: "区段名 .vmp0/.vmp1（VMProtect）、.themida（Themida）、.enigma1（Enigma）、.mpress1（MPRESS）等"
+    note: "这是什么：商业壳（VMProtect/Themida/Enigma/MPRESS）用虚拟机化+加密对抗静态与动态分析。\n历史渊源：2000s 起商业壳成为恶意软件免杀与反逆向的标准选择，VMProtect 虚拟化使反编译难度陡增。\n为何在此：合法商业软件也加壳（保护授权），但恶意样本比例极高；出现即分析成本显著上升。\n如何处理：识别具体壳品牌与版本；提示需动态分析/脱壳；配合熵与区段异常交叉验证。"
+  - id: pe_packer_unknown
+    name: "PE 可疑未知区段"
+    scope: pe
+    risk: "HIGH"
+    where: "区段名非标准且非已知壳（随机名/空名/畸形名）"
+    note: "这是什么：区段名无法归入系统/编译器/已知壳任何一类。\n历史渊源：私有壳与混淆器自造区段名；恶意样本常改区段名规避字符串检测。\n为何在此：标准程序区段名可枚举；未知区段 = 私有处理逻辑。\n如何处理：列出全部区段（名/大小/熵）；未知壳按抗分析处理。"
+  - id: pe_section_entropy
+    name: "PE 区段熵异常"
+    scope: pe
+    risk: "HIGH"
+    where: "代码区段熵 > 7.2 或数据区段熵异常"
+    note: "这是什么：区段内容的香农熵——正常编译代码熵约 5-6.5，加密/压缩段熵接近 8。\n历史渊源：加壳/加密样本的区段熵显著偏高；熵分析是壳检测的通用探针（配合壳签名）。\n为何在此：高熵代码段 = 运行时解密的载荷；低熵数据段异常 = 可疑填充。\n如何处理：逐区段输出熵值；高熵段与壳签名/导入组合交叉定级。"
+  - id: pe_no_relocs
+    name: "PE 缺失重定位表"
+    scope: pe
+    risk: "MEDIUM"
+    where: "基址重定位目录为空"
+    note: "这是什么：重定位表让 DLL/EXE 可在任意基址加载；缺失表示固定基址。\n历史渊源：shellcode 与部分注入型样本无重定位（自己管理地址）；合法程序罕见缺失。\n为何在此：缺失重定位 + 动态基址禁用 = 嵌入式/载荷特征。\n如何处理：作为旁证；与注入链/壳信号组合判断。"
+  - id: pe_overlay
+    name: "PE 尾部附加数据（Overlay）"
+    scope: pe
+    risk: "MEDIUM"
+    where: "文件末尾超出 PE 声明大小的数据"
+    note: "这是什么：PE 声明的映像之外追加的尾部数据（overlay），加载器忽略但可被程序读取。\n历史渊源：捆绑器/加壳器把额外载荷放 overlay（配置、payload、第二个 PE）；也用于藏私密数据。\n为何在此：正常编译产物无 overlay；出现即有附加内容。\n如何处理：提取 overlay 数据段；对其跑格式识别/熵/哈希。"
+  - id: pe_authenticode
+    name: "PE 数字签名状态"
+    scope: pe
+    risk: "LOW"
+    where: "证书目录（Security 目录）"
+    note: "这是什么：Authenticode 数字签名（Windows 代码签名），安全目录表指向证书。\n历史渊源：2002 年起 Windows 信任体系；恶意样本三种状态：无签名、伪造/自签、真实签名（被盗证书）。\n为何在此：无签名不危险（大量合法工具无签），但\"声称签名却校验失败\"是高危。\n如何处理：输出签名存在性与证书主体/时间戳；校验失败时升级告警。"
+  - id: pe_header_anomaly
+    name: "PE 头结构异常"
+    scope: pe
+    risk: "MEDIUM"
+    where: "SizeOfHeaders/SizeOfImage/节表数量等字段矛盾"
+    note: "这是什么：PE 头字段自相矛盾（如 SizeOfHeaders 小于实际头大小、节表数量超出文件）。\n历史渊源：手工构造或工具缺陷产物；恶意样本手工 patch 头时常见。\n为何在此：合法编译器产物头字段自洽；矛盾 = 人工修改痕迹。\n如何处理：列出冲突字段对；按构造样本处理。"
+  # ======================= ELF（Linux/Android） =======================
+  - id: elf_type_pie
+    name: "ELF 类型（ET_EXEC / ET_DYN）"
+    scope: elf
+    risk: "INFO"
+    where: "ELF 头 e_type"
+    note: "这是什么：ET_EXEC 是固定地址可执行，ET_DYN 是位置无关（PIE/共享库）。\n历史渊源：Android 6+ 强制 PIE；现代 Linux 默认 PIE。ET_EXEC 在现代系统出现反而老/特殊。\n为何在此：类型与声称不符（ET_EXEC 声称新版工具）是矛盾信号。\n如何处理：透传类型；ET_DYN 提示可能是库被改后缀。"
+  - id: elf_nx_disabled
+    name: "ELF 可执行栈（NX 缺失）"
+    scope: elf
+    risk: "HIGH"
+    where: "PT_GNU_STACK 段 PF_X 置位"
+    note: "这是什么：栈段标记可执行——NX（No-eXecute）被关闭，为栈上 shellcode 铺路。\n历史渊源：2000s 缓冲区溢出利用的标配；现代编译器默认 NX，显式开启 PF_X 极罕见。\n为何在此：恶意/利用样本关闭 NX 的常见手法；正常新程序几乎不会。\n如何处理：报告栈可执行状态；与漏洞利用特征（shellcode 片段）组合定级。"
+  - id: elf_relro
+    name: "ELF RELRO 状态"
+    scope: elf
+    risk: "LOW"
+    where: "PT_GNU_RELRO + DT_BIND_NOW"
+    note: "这是什么：RELRO 保护 GOT 重定位（完全/部分 RELRO），缓解 GOT 覆写攻击。\n历史渊源：2003 年起 Glibc 加固演进；现代发行版默认完全 RELRO。\n为何在此：完全 RELRO 是\"正常现代二进制\"基线；缺失是攻击面提示。\n如何处理：作为加固水平信息输出；缺失时不单独告警。"
+  - id: elf_import_exec
+    name: "ELF 执行类导入"
+    scope: elf
+    risk: "MEDIUM"
+    where: "动态符号：system / dlopen / mprotect / memfd_create"
+    note: "这是什么：ELF 动态导入执行/加载类函数（system、dlopen、memfd_create 等）。\n历史渊源：恶意 ELF（挖矿/僵尸）常调 system 执行命令、dlopen 加载模块；memfd_create 是免落地执行的新宠。\n为何在此：正常应用（尤其 Android）几乎不导入 system；出现即执行行为信号。\n如何处理：列出命中符号；与网络类符号组合时按远控/下载器方向。"
+  - id: elf_packer_sections
+    name: "ELF 加壳/混淆段"
+    scope: elf
+    risk: "MEDIUM"
+    where: "区段名 .upx0/.upx1 或私有段名 + 高熵"
+    note: "这是什么：ELF 区段名异常或高熵，指向加壳/加密（UPX 壳、私有壳）。\n历史渊源：Linux 恶意样本加壳少于 Windows（平台特性），但 UPX 与自研壳在挖矿/僵尸样本中常见。\n为何在此：加壳 ELF 静态分析需先脱壳。\n如何处理：识别壳类型（UPX 可脱）；列出区段熵；提示动态分析。"
+  - id: elf_buildid
+    name: "ELF build-id"
+    scope: elf
+    risk: "INFO"
+    where: ".note.gnu.build-id 段"
+    note: "这是什么：构建唯一 ID（GNU build-id），链接器生成的哈希标识。\n历史渊源：2007 年起 Fedora/Debian 引入，用于调试符号关联与包识别。\n为何在此：build-id 是跨样本关联的稳定指纹（同源样本同 ID）。\n如何处理：提取 build-id；用于与已知样本库比对（若本地有）。"
+  # ======================= Mach-O（macOS/iOS） =======================
+  - id: macho_encrypted
+    name: "Mach-O 加密二进制"
+    scope: macho
+    risk: "HIGH"
+    where: "LC_ENCRYPTION_INFO / LC_ENCRYPTION_INFO_64"
+    note: "这是什么：Mach-O 的加密加载命令，声明二进制被 FairPlay/自研加密。\n历史渊源：App Store 的 FairPlay DRM 使用；越狱/逆向场景中加密段是分析第一道墙。\n为何在此：正常分发加密正常；脱离 App Store 的加密样本 = 刻意防分析。\n如何处理：报告加密命令与加密范围；提示需解密/动态提取。"
+  - id: macho_arch
+    name: "Mach-O 架构"
+    scope: macho
+    risk: "INFO"
+    where: "mach_header cputype"
+    note: "这是什么：Mach-O 头声明 CPU 架构（x86_64/arm64/armv7）。\n历史渊源：Fat/Universal 二进制可含多架构；arm64 是现代 iOS 主流。\n为何在此：架构决定分析工具链；fat 头内架构混合是打包痕迹。\n如何处理：透传架构；fat 二进制列出全部切片。"
+  - id: macho_suspicious_segments
+    name: "Mach-O 异常段"
+    scope: macho
+    risk: "MEDIUM"
+    where: "非标准段名（非 __TEXT/__DATA/__LINKEDIT）"
+    note: "这是什么：Mach-O 段名异常或私有段（__vmprotect 类）。\n历史渊源：加壳/混淆器（VMProtect Mac 版）自造段；恶意样本改段名规避检测。\n为何在此：标准程序段名可枚举；异常段 = 私有处理逻辑。\n如何处理：列出全部段名；高熵段提示壳/加密。"
+  - id: macho_import_exec
+    name: "Mach-O 执行类导入"
+    scope: macho
+    risk: "MEDIUM"
+    where: "符号：system / posix_spawn / dlopen"
+    note: "这是什么：Mach-O 动态导入执行/加载类函数。\n历史渊源：macOS 恶意软件（下载器/间谍）用 system/posix_spawn 执行载荷；dlopen 加载插件。\n为何在此：正常 App 极少导入 system；出现即执行行为信号。\n如何处理：列出命中符号；与网络符号组合按恶意方向。"

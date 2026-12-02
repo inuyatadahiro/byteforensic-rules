@@ -1,0 +1,6371 @@
+# 游戏数据词典 v4（全部回填魔数）
+templates:
+  entry: "我们注意到这个文件命中了一个极其冷门的游戏引擎专有格式。它属于《{game}》的{type}数据。无论该游戏目前是否仍在运营，由于年代久远（或厂商采用私有封装），其内部结构已不可考，但这并不影响它作为一段游戏数字遗产的价值。"
+entries:
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "AGON: The Mysterious Codex"
+    type: "存档"
+  -
+    exts: ".svx,.sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "6C 33 33 74"
+      - offset: 7
+        hex: "00 78 9C EC"
+    source_format: "Age of Mythology save game (generic)"
+    game: "Advanced Civilization"
+    type: "存档"
+  -
+    exts: ".a7s,.a8s"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 65 73 6F 75 72 63 65 20 46 69 6C 65 20 56 32 2E 32 00"
+      - offset: 792
+        hex: "78 DA"
+    source_format: "Anno 1800/117 save game"
+    game: "Age of Mythology"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Anno 1800/117"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Assassins Creed Syndicate"
+    type: "存档"
+  -
+    exts: ".fbrb"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 62 52 42"
+      - offset: 8
+        hex: "1F 8B 08"
+    source_format: "Battlefield Bad Company 2 game data"
+    game: "Assassins Creed Unity"
+    type: "存档"
+  -
+    exts: ".ff"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "66 61 72 62 66 65 6C 64"
+    source_format: "farbfeld bitmap"
+    game: "Battlefield Bad Company 2"
+    type: "资源包"
+  -
+    exts: ".tos"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "60 1A 00"
+      - offset: 6
+        hex: "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      - offset: 26
+        hex: "00 00 26 7C 00"
+      - offset: 34
+        hex: "60 00"
+    source_format: "Atari ST HiSoft BASIC compiled program/executable"
+    game: "Call of Duty"
+    type: "资源包"
+  -
+    exts: ".cm2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "D8 52 D2 3B 16 65 A2 0C 02 00 00 00"
+      - offset: 14
+        hex: "2E"
+      - offset: 25
+        hex: "3A"
+      - offset: 28
+        hex: "3A"
+    source_format: "Chronicles of Mystery: The Tree of Life save game"
+    game: "Chronicles of Mystery: The Scorpio Ritual"
+    type: "存档"
+  -
+    exts: ".civ5map"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "00 00 00"
+      - offset: 6
+        hex: "00 00 00"
+      - offset: 11
+        hex: "00 00 00 64 00 00 00"
+      - offset: 92
+        hex: "4E"
+    source_format: "Civilization 5 Map"
+    game: "Chronicles of Mystery: The Tree of Life"
+    type: "存档"
+  -
+    exts: ".civ6save"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 49 56 36 01 00 00 00"
+      - offset: 28
+        hex: "47 41 4D 45 53 50 45 45 44 5F"
+    source_format: "Civilization 6 saved game"
+    game: "Civilization 5"
+    type: "地图"
+  -
+    exts: ".ck3"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 43 6F 6E 76 65 72 74 43 4C 55 54 20 43 4B 33 00"
+    source_format: "BConvert Color look-up table"
+    game: "Civilization 6"
+    type: "存档"
+  -
+    exts: ".crysispsf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48 01 00 00 00 28 20 00 00 00 00 00 00 00 00 00 00 36"
+      - offset: 23
+        hex: "00 4A 2B C8 CD 40 75 A5 45 B9 2E 9A 7C 70 33 DB F2 53 00 69 00 6E 00 67 00 6C 00 65 00 50 00 6C 00 61 00 79 00 65 00 72 00"
+    source_format: "Crysis Warhead saved game"
+    game: "Crusader Kings III"
+    type: "存档"
+  -
+    exts: ".crysisjmsf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48 01 00 00 00 28 20 00 00 00 00 00 00 00 00 00 00 36"
+      - offset: 40
+        hex: "53 00 69 00 6E 00 67 00 6C 00 65 00 50 00 6C 00 61 00 79 00 65 00 72 00"
+    source_format: "Crysis saved game"
+    game: "Crysis Warhead"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Crysis"
+    type: "存档"
+  -
+    exts: ".d2s"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "55 AA 55 AA 60 00 00 00"
+    source_format: "Diablo II"
+    game: "Cyberpunk 2077"
+    type: "存档"
+  -
+    exts: ".sv,.sv_1,.sv_2,.sv_3"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 50 51 1A 20 00 00 00"
+      - offset: 11
+        hex: "00 00 00 03 00 68 80 00 00 68 00 00 00 00"
+    source_format: "Diablo save game"
+    game: "Diablo II"
+    type: "存档"
+  -
+    exts: ".save"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "41 00 43 00 49 00 49 00"
+    source_format: "Assassin's Creed II"
+    game: "Diablo"
+    type: "存档"
+  -
+    exts: ".save"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "41 00 43 00 49 00 49 00"
+    source_format: "Assassin's Creed II"
+    game: "Doom 3"
+    type: "存档"
+  -
+    exts: ".snd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "E3 53"
+    source_format: "Dalet Sound format audio (old)"
+    game: "Doom 3: BFG Edition"
+    type: "存档"
+  -
+    exts: ".dsg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "04 05 06 07 04 05 06 07 04 05 06 01 00 01 02 03 00 00 00"
+      - offset: 186
+        hex: "00 00 00 00 00 00 20 21 22 23 24 25 26 27 04 05 06 01 00 01 02 03 28 08 06"
+      - offset: 264
+        hex: "04 05 06 01 00 01 02 03 30 70 08"
+      - offset: 314
+        hex: "00 00 00 00 00 00 20 21 22 23 24 25 26 27 28 29 2A 01 00 01 02 03 30 70 0A"
+    source_format: "Vortex ATonce data"
+    game: "Doom Eternal"
+    type: "音效资源"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Doom"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Duke Nukem 3D"
+    type: "地图/关卡"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Dune II"
+    type: "存档"
+  -
+    exts: ".sl2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 4E 44 34"
+      - offset: 24
+        hex: "30 30 30 30 30 30 30 31 20"
+      - offset: 178
+        hex: "78 00"
+      - offset: 448
+        hex: "55 00 53 00 45 00 52 00 5F 00 44 00 41 00 54 00 41 00 30 00 30 00 30"
+    source_format: "Elden Ring save game"
+    game: "Dwarf Fortress"
+    type: "存档"
+  -
+    exts: ".nkc"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "7A 10 E1 3F 10 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    source_format: "KONTAKT Cache data"
+    game: "Elden Ring"
+    type: "存档"
+  -
+    exts: ".cdr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "45 4C 49 54 45 20 43 6F"
+    source_format: "Elite Plus Commander game file"
+    game: "Elite - The New Kind"
+    type: "存档"
+  -
+    exts: ".eqg,.pak,.pfs,.s3d"
+    specificity: "high"
+    magic:
+      - offset: 4
+        hex: "50 46 53 20"
+    source_format: "EverQuest Game data"
+    game: "Elite Plus"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "EverQuest"
+    type: "游戏数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "FTL: Faster Than Light"
+    type: "存档"
+  -
+    exts: ".ff7"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "71 73 27 06"
+      - offset: 109
+        hex: "23 4C 4F 55 44 FF FF 00 00 FF FF FF"
+      - offset: 241
+        hex: "22 41 52 52 45 54 FF FF 00 FF FF FF"
+      - offset: 373
+        hex: "34 49 46 41 FF FF"
+    source_format: "Final Fantasy VII save game"
+    game: "Far Cry 2"
+    type: "存档"
+  -
+    exts: ".b"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "A2 4B 65 79 47"
+    source_format: "Final Cut Pro"
+    game: "Final Fantasy VII"
+    type: "存档"
+  -
+    exts: ".b"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "35 0A 53 41 4E 44 52 41 27 53 5F 4C 41 44 44 45 52"
+    source_format: "Quake I save: ddm7 Sandra's ladder"
+    game: "GTA San Andreas"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "GTA Vice City"
+    type: "存档"
+  -
+    exts: ".win,.unx,.ios,.droid"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "EF BB BF 4F 70 65 72 61 20 50 72 65 66 65 72 65 6E 63 65 73 20 76 65 72 73 69 6F 6E 20 32 2E"
+    source_format: "Opera preferences"
+    game: "GameMaker Studio"
+    type: "游戏数据归档"
+  -
+    exts: ".g3savcpdat,.g3savcpxdat"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "47 45 4E 4F 4D 46 4C 45"
+      - offset: 16
+        hex: "78 9C"
+    source_format: "Gothic 3 save game (auxiliary)"
+    game: "GameMaker"
+    type: "游戏数据归档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Gothic 3"
+    type: "辅助存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "GTA III: The Definitive Edition"
+    type: "存档"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Half-Life serie"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Halo: Combat Evolved"
+    type: "存档"
+  -
+    exts: ".kqs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 45 52 53"
+      - offset: 10
+        hex: "4B 51 38 3A 3A 53 68 61 70 65"
+    source_format: "King's Quest 8 3D shape / animated mesh"
+    game: "Hollow Knight"
+    type: "存档"
+  -
+    exts: ".ppl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 50 41 4C 46"
+      - offset: 8
+        hex: "68 65 61 64"
+      - offset: 20
+        hex: "64 61 74 61"
+    source_format: "King's Quest 8 Palette"
+    game: "King's Quest 8"
+    type: "3D模型"
+  -
+    exts: ".pbm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "50 42 4D 20 42 4D 48 44"
+    source_format: "IFF Packed Bitmap"
+    game: "King's Quest 8"
+    type: "调色板"
+  -
+    exts: ".kfm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4B 55 46 20 4D 61 70 20 46 69 6C 65 20 76"
+      - offset: 15
+        hex: "2E"
+    source_format: "Kingdom Under Fire Map"
+    game: "King's Quest 8"
+    type: "位图"
+  -
+    exts: ".gmd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 49 44 49 00"
+      - offset: 8
+        hex: "4D 44 70 67"
+    source_format: "Lucasfilm Games MIDI music"
+    game: "Kingdom Under Fire"
+    type: "地图"
+  -
+    exts: ".sol"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "0D"
+      - offset: 2
+        hex: "53 4F 4C 00"
+    source_format: "Sierra On-Line King Quest 8 audio"
+    game: "Lucasfilm Games"
+    type: "MIDI音乐"
+  -
+    exts: ".wz"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 47 31"
+      - offset: 16
+        hex: "50 61 63 6B 61 67 65 20 66 69 6C 65 20 76"
+      - offset: 31
+        hex: "2E"
+      - offset: 33
+        hex: "20 43 6F 70 79 72 69 67 68 74 20"
+    source_format: "MapleStory game data"
+    game: "Machinarium"
+    type: "存档"
+  -
+    exts: ".brres"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "62 72 65 73"
+      - offset: 16
+        hex: "72 6F 6F 74"
+    source_format: "Mario Kart Wii BRRES model data"
+    game: "MapleStory"
+    type: "游戏数据"
+  -
+    exts: ".mp2s"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "0C 01 00 00 00 01 00 00 00"
+      - offset: 10
+        hex: "40 02 00 14 4F 0D 14"
+    source_format: "Max Payne 2: The Fall of Max Payne Save game"
+    game: "Mario Kart Wii"
+    type: "模型"
+  -
+    exts: ".mps"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 73 52 63 64"
+    source_format: "Garmin MapSource data"
+    game: "Max Payne 2"
+    type: "存档"
+  -
+    exts: ".prj"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3D C2"
+      - offset: 13
+        hex: "3A"
+    source_format: "3D Studio Project (DOS)"
+    game: "Max Payne"
+    type: "存档"
+  -
+    exts: ".bwd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 57 44 00"
+      - offset: 6
+        hex: "00 00"
+      - offset: 10
+        hex: "00 00 52 45 56 00 0C 00 00 00 31 2E 32 32 44 54 42 4C 1C 00 00 00 00 00 00 00"
+    source_format: "MechWarrior 2 mission data"
+    game: "MechWarrior 2"
+    type: "游戏数据"
+  -
+    exts: ".mw4"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "23 56 42 44"
+      - offset: 43
+        hex: "52 65 73 6F 75 72 63 65 5C 56 61 72 69 61 6E 74 73"
+    source_format: "MechWarrior 4 game data"
+    game: "MechWarrior 2"
+    type: "任务数据"
+  -
+    exts: ".bmssv"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "03 00 01 00 CB C5 EA 0B B5 42 66 34"
+      - offset: 21
+        hex: "00 00 00 22 B1 6B 43 6D 9E C8 0D"
+    source_format: "Metroid Dread save game"
+    game: "MechWarrior 4"
+    type: "游戏数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Metroid Dread"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Moria"
+    type: "存档"
+  -
+    exts: ".m3s"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "94 00 00 00"
+      - offset: 5
+        hex: "00 00 00"
+      - offset: 11
+        hex: "00"
+      - offset: 15
+        hex: "00"
+    source_format: "Myst III: Exile saved game"
+    game: "Mount and Blade II: Bannerlord"
+    type: "存档"
+  -
+    exts: ".m4s"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 00 00"
+      - offset: 4
+        hex: "73"
+    source_format: "DASH video Segment"
+    game: "Myst III: Exile"
+    type: "存档"
+  -
+    exts: ".mys"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 59 4D 30 54 52 41 4B"
+    source_format: "maxYMiser Song/module"
+    game: "Myst IV: Revelation"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Myst"
+    type: "存档"
+  -
+    exts: ".cwj"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "04 07 76 00 43 57 4B 4A 00 01"
+      - offset: 82
+        hex: "00 00 00 01 00 01 00 02 00 1C 58 B1 00 0A 00 00 00 01 00 00 00 01"
+    source_format: "Nintendo DS game profile / Pokemon trainer card data (CWKJ)"
+    game: "Neverwinter Nights"
+    type: "存档"
+  -
+    exts: ".hg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "E5 A1 ED FE"
+      - offset: 6
+        hex: "00 00 00 00 08 00 00 00 00 00 FF 61 7B 22 46 32 50 22 3A"
+    source_format: "No Man's Sky save game"
+    game: "Nintendo DS game profile / Pokemon trainer card"
+    type: "游戏数据"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "No Man's Sky"
+    type: "存档"
+  -
+    exts: ".nxz"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "20 73 78 4E"
+    source_format: "Nexus 3D model"
+    game: "NoX"
+    type: "地图"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "NoX"
+    type: "压缩地图"
+  -
+    exts: ".plr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "0F 77 67 FE B1 4A B2 EF FC 6A 9B 4B 78 5B F4 56"
+    source_format: "Terraria Player File"
+    game: "Nox"
+    type: "存档/世界"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Nox"
+    type: "玩家存档"
+  -
+    exts: ".gam"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "47 41 50 50 07 02"
+    source_format: "Games Factory"
+    game: "Oxygen Engine / Sonic 3 A.I.R."
+    type: "游戏数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Planescape Torment: Enhanced Ed."
+    type: "存档"
+  -
+    exts: ".save"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "41 00 43 00 49 00 49 00"
+    source_format: "Assassin's Creed II"
+    game: "Planescape Torment: Enhanced Ed."
+    type: "存档"
+  -
+    exts: ".pk3"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+    source_format: "Crosscountry Photo Safari series game data"
+    game: "Quake 4"
+    type: "存档"
+  -
+    exts: ".bsp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "62 73 70"
+    source_format: "BSP bitmap"
+    game: "Quake Live"
+    type: "游戏数据"
+  -
+    exts: ".r3proj"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 50 47 32 30 30 33 20 76"
+      - offset: 10
+        hex: "2E"
+    source_format: "RPG Maker 2003 Project id"
+    game: "Quake2"
+    type: "地图"
+  -
+    exts: ".rpgmvo"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 50 47 4D 56"
+      - offset: 45
+        hex: "76 6F 72 62 69 73"
+      - offset: 74
+        hex: "4F 67 67 53"
+    source_format: "RPG Maker MV encrypted Ogg Vorbis audio"
+    game: "RPG Maker 2003"
+    type: "工程文件"
+  -
+    exts: ".h2z"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "48 32 5A 00"
+      - offset: 12
+        hex: "48 49 5A 00"
+    source_format: "Resident Evil 4 Mobile Hiz game data archive"
+    game: "RPG Maker MV"
+    type: "加密音频"
+  -
+    exts: ".svg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 56 47 20 47 72 61 70 68 69 63 73 20 46 69 6C 65 00"
+    source_format: "SuperView Graphics bitmap"
+    game: "Resident Evil 4 Mobile Hiz"
+    type: "游戏数据归档"
+  -
+    exts: ".rvn"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 48 57 4B"
+      - offset: 8
+        hex: "52 53 52 43"
+    source_format: "Riven saved game"
+    game: "Return to Castle Wolfenstein"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Riven"
+    type: "存档"
+  -
+    exts: ".sv6"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "03 20 00 00 00 00 00 00 00 83 A6 20 00"
+      - offset: 14
+        hex: "88 60 00"
+      - offset: 37
+        hex: "03 10 2D 00 00"
+      - offset: 74
+        hex: "01"
+    source_format: "RollerCoaster Tycoon 2 Saved game"
+    game: "Rogue: The Adventure Game"
+    type: "存档"
+  -
+    exts: ".sv4"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00"
+      - offset: 17
+        hex: "00 80 04"
+      - offset: 21
+        hex: "00"
+      - offset: 31
+        hex: "00 01"
+    source_format: "RollerCoaster Tycoon Saved game"
+    game: "RollerCoaster Tycoon 2"
+    type: "存档"
+  -
+    exts: ".rgs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 33 44 08 00 00 00 5F 5F 52 4F 4F 54 5F 5F"
+      - offset: 28
+        hex: "53 63 65 6E 65"
+    source_format: "Rust Game engine 3D Scene"
+    game: "RollerCoaster Tycoon"
+    type: "存档"
+  -
+    exts: ".rwsave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 11 72 75 73 74 65 64 57 61 72 66 61 72 65 53 61 76 65"
+      - offset: 30
+        hex: "73 61 76 65 43 6F 6D 70 72 65 73 73 69 6F 6E"
+    source_format: "Rusted Warfare Saved game"
+    game: "Rust Game engine"
+    type: "3D场景"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Rusted Warfare"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Satisfactory"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Serious Sam - The First Encounter"
+    type: "存档"
+  -
+    exts: ".uds"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "55 44 53 2D 31 39 39 32"
+      - offset: 31
+        hex: "4D 45 54"
+      - offset: 512
+        hex: "43 55 52 56 45 20 48 44 52"
+      - offset: 640
+        hex: "54 49 4D 45"
+    source_format: "NHTSA UDS-1992 crash test results"
+    game: "Serious Sam II"
+    type: "存档"
+  -
+    exts: ".vmd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "5B 56 4D 44 5D"
+    source_format: "VocalTec VoIP media file"
+    game: "Sierra Generations Family"
+    type: "游戏数据"
+  -
+    exts: ".hep"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "91 00"
+      - offset: 5
+        hex: "00"
+    source_format: "Sierra patch"
+    game: "Sierra Video and Music Data"
+    type: "视频/音乐"
+  -
+    exts: ".scr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 5A"
+    source_format: "Windows-DOS executable file"
+    game: "Sierra patch"
+    type: "补丁"
+  -
+    exts: ".sc2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "FE 00 00 FF 37 00 00"
+    source_format: "MSX BASIC Graphics bitmap (screen 2)"
+    game: "Sierra patch"
+    type: "补丁"
+  -
+    exts: ".sc4"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "64 6D 72 31 64 61 74 61 F4 01"
+      - offset: 510
+        hex: "55 AA 64 6D 72 31 64 61 74 61 F4 01"
+    source_format: "Creative Nomad voice audio"
+    game: "SimCity 2000"
+    type: "存档/地图"
+  -
+    exts: ".sa"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4E FA 00"
+      - offset: 4
+        hex: "4E FA"
+      - offset: 8
+        hex: "4E FA"
+      - offset: 12
+        hex: "4E FA"
+    source_format: "Sonic Arranger module (alt)"
+    game: "SimCity 4"
+    type: "存档"
+  -
+    exts: ".bcs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "62 6C 61 6E 6B 2E 73 64 69"
+    source_format: "Ablex game data"
+    game: "Sonic Arranger module"
+    type: "音频模块"
+  -
+    exts: ".sfi"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 47 45 53 20 50 72 65 66 65 72 65 6E 63 65 73 1A"
+    source_format: "Bentley IGES Import preferences"
+    game: "Sonic Foundry Batch Converter Script"
+    type: "脚本"
+  -
+    exts: ".w64"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "72 69 66 66 2E 91 CF 11 A5 D6 28 DB 04 C1 00 00"
+      - offset: 19
+        hex: "00 00 00 00 00 77 61 76 65 F3 AC D3 11 8C D1 00 C0 4F 8E DB 8A 66 6D 74 20 F3 AC D3 11 8C D1 00 C0 4F 8E DB 8A"
+    source_format: "Sonic Foundry Wave-64 audio"
+    game: "Sonic Foundry Impulse"
+    type: "音频"
+  -
+    exts: ".sst"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "D5 C8 00 01 00 03 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    source_format: "AVHRR satellite bitmap"
+    game: "Sonic Foundry Wave-64"
+    type: "音频"
+  -
+    exts: ".pac"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "44 53 49 47 44 43"
+    source_format: "CrossePAC compressed archive"
+    game: "Sonic Scenarist SubTitles"
+    type: "字幕"
+  -
+    exts: ".pac"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "44 53 49 47 44 43"
+    source_format: "CrossePAC compressed archive"
+    game: "Sonic's serie game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Sonic's serie game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".spv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 4C 49 43 01 00 00 00 17 00 00 00 41 6C 69 63 65 20 41 72 63 68 69 76 65 20 56 65 72 73 69 6F 6E 20 31"
+    source_format: "American's McGee's Alice Saved Game File"
+    game: "Space Rogue"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Star Trek: Elite Force II"
+    type: "存档"
+  -
+    exts: ".lvl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 50 45 43 31 2E 30 00"
+    source_format: "Abuse Level"
+    game: "Star Trek: Voyager - Elite Force"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Star Wars Battlefront"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Star Wars: Jedi Knight - Jedi Academy"
+    type: "存档"
+  -
+    exts: ".s2ma"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 50 51 1B"
+      - offset: 14
+        hex: "00 00 48 32 43 53 08 00 00 00 32 53"
+      - offset: 64
+        hex: "62 6E 65 74 3A 62 6C 69 7A 7A 6D 61 70 73 23 62 6C 69 7A 7A 6D 61 70 73 2F 4C 69 62 65 72 74 79 2E 53 43 32 4D 6F 64 2C 66 69 6C 65 3A 4D 6F 64 73 2F 4C 69 62 65 72 74 79 2E 53 43 32 4D 6F 64 00 62 6E 65 74 3A 62 6C 69 7A 7A 6D 61 70 73 23 62 6C 69 7A 7A 6D 61 70 73 2F 4C 69 62 65 72 74 79 4D 75 6C 74 69 2E 53 43 32 4D 6F 64 2C 66 69 6C 65 3A 4D 6F 64 73 2F 4C 69 62 65 72 74 79 4D 75 6C 74 69 2E 53 43 32 4D 6F 64"
+      - offset: 213
+        hex: "49 6E 66 6F 2F"
+    source_format: "StarCraft 2 Map data"
+    game: "Star Wars: Jedi Knight II - Jedi Outcast"
+    type: "存档"
+  -
+    exts: ".scm,.scx,.w3m,.w3x"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "44 4F 53 20 53 74 61 72 74 20 63 6F 6C 6F 72 20 73 63 68 65 6D 65 20 66 69 6C 65 0D 0A 5B 43 4F 4C 4F 52 53 5D 0D 0A"
+    source_format: "DosStart color scheme"
+    game: "StarCraft 2 Map"
+    type: "地图"
+  -
+    exts: ".xml"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 22 31 2E 30 22 3F 3E"
+    source_format: "User Interface Language"
+    game: "StarCraft Map"
+    type: "地图"
+  -
+    exts: ".szt"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "FE FF"
+      - offset: 3
+        hex: "00 00 00 00 00 00 00 00 00 00 00 00 64 00"
+      - offset: 18
+        hex: "00"
+      - offset: 21
+        hex: "00 00"
+    source_format: "Super ZZT Game Creation System data format"
+    game: "Stardew Valley"
+    type: "存档"
+  -
+    exts: ".xom,.bdl,.kev,.laf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 4F 49 4B"
+      - offset: 64
+        hex: "54 59 50 45"
+    source_format: "Team17 MOIK game data archive"
+    game: "Super ZZT"
+    type: "游戏数据"
+  -
+    exts: ".wld"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 00 00 72 65 6C 6F 67 69 63"
+    source_format: "Terraria world"
+    game: "Team17 MOIK"
+    type: "游戏数据包"
+  -
+    exts: ".tsg,.sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 56 47 4D 00 00 01 10 31 2E"
+      - offset: 152
+        hex: "73 79 73 74 65 6D 5C 70 6F 77 65 72 75 70 2E 67 78 61"
+      - offset: 280
+        hex: "54 48 4D 42 00"
+    source_format: "The Elder Scrolls Adventures: Redguard save game"
+    game: "Terraria World"
+    type: "世界存档"
+  -
+    exts: ".blb"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "21 40 23 23 40 21 53 79 6D 61 6E 74 65 63 2D 2D 41 43 54 21 2D 33 2E 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    source_format: "ACT! data base Blob (v3.0)"
+    game: "The Elder Scrolls Adventures: Redguard"
+    type: "存档"
+  -
+    exts: ".s2m"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "12 18 09 06 72 63 30 30"
+      - offset: 12
+        hex: "F3 A7 E4 D7"
+      - offset: 19
+        hex: "00 7C 8D A8 29 87 69 54 CE EE 5A C8 E9"
+    source_format: "The Settlers 2 Map"
+    game: "The Neverhood"
+    type: "游戏数据"
+  -
+    exts: ".thewitchersave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "4C 00 69 00 67 00 68 00 74 00 6E 00 69 00 6E 00 67 00 20 00 53 00 74 00 6F 00 72 00 6D"
+    source_format: "The Witcher save game"
+    game: "The Settlers 2"
+    type: "地图"
+  -
+    exts: ".gaf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 01 01 00"
+      - offset: 5
+        hex: "00 00 00 00 00 00 00"
+      - offset: 15
+        hex: "00"
+    source_format: "Total Annihilation game data"
+    game: "The Witcher"
+    type: "存档"
+  -
+    exts: ".umap"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "C1 83 2A 9E"
+      - offset: 5
+        hex: "FF FF FF 60 03 00 00"
+    source_format: "Unreal Engine Map"
+    game: "Total Annihilation"
+    type: "游戏数据"
+  -
+    exts: ".usa"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "C1 83 2A 9E 81 00 00 00 01 00 00 00"
+    source_format: "Harry Potter and the Prisoner of Azkaban save game"
+    game: "Unreal Engine"
+    type: "地图"
+  -
+    exts: ".unr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "C1 83 2A 9E"
+      - offset: 5
+        hex: "00 00 00 01 00 00 00"
+    source_format: "Unreal Map"
+    game: "Unreal II: The Awakening"
+    type: "存档"
+  -
+    exts: ".vromfs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "56 52 46"
+      - offset: 4
+        hex: "00 00 50 43"
+    source_format: "War Thunder game data container"
+    game: "Unreal"
+    type: "地图"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "War Thunder"
+    type: "游戏数据容器"
+  -
+    exts: ".w3m"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 50 51 1A 20 00 00 00"
+      - offset: 12
+        hex: "00 00 03 00"
+      - offset: 26
+        hex: "00 00"
+    source_format: "StarCraft Map"
+    game: "WarCraft II"
+    type: "存档"
+  -
+    exts: ".pud"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 59 50 45 10 00 00 00 57 41 52 32 20 4D 41 50"
+      - offset: 24
+        hex: "56 45 52 20"
+      - offset: 34
+        hex: "44 45 53 43"
+    source_format: "WarCraft map (v2)"
+    game: "WarCraft III"
+    type: "地图"
+  -
+    exts: ".war"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+    source_format: "Java Web Application Archive"
+    game: "WarCraft"
+    type: "地图"
+  -
+    exts: ".tlk"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 4C 4B 20 56 31 20 20"
+    source_format: "Infinity Engine Talk Table (v1)"
+    game: "Warcraft"
+    type: "游戏数据包"
+  -
+    exts: ".vqa"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "57 56 51 41"
+    source_format: "Vector Quantized Animation video"
+    game: "Westwood Studios Talk"
+    type: "对话音频"
+  -
+    exts: ".wsg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D 00 00"
+      - offset: 8
+        hex: "53 41 56 45"
+      - offset: 16
+        hex: "00 00 00"
+    source_format: "Wing Commander save game (generic)"
+    game: "Westwood VQA"
+    type: "过场动画"
+  -
+    exts: ".arm"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "43 4F 4E 46 45 44 45 52 41 54 49 4F 4E 20 53 45 43 54 4F 52 20"
+    source_format: "Wing Commander: Armada save game (Confederation Sector)"
+    game: "Wing Commander"
+    type: "存档"
+  -
+    exts: ".arm"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "43 4F 4E 46 45 44 45 52 41 54 49 4F 4E 20 53 45 43 54 4F 52 20"
+    source_format: "Wing Commander: Armada save game (Confederation Sector)"
+    game: "Wing Commander: Armada (Confederation Sector)"
+    type: "存档"
+  -
+    exts: ".mpk,.spk"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+    source_format: "Mendix Project Package"
+    game: "Wing Commander: Armada (Kilrathi Sector)"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Wolfenstein"
+    type: "游戏数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Wolfenstein"
+    type: "完整存档"
+  -
+    exts: ".wotreplay"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "32 34"
+    source_format: "World of Tanks Replay"
+    game: "Wolfenstein"
+    type: "部分存档"
+  -
+    exts: ".m2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 65 73 61 20 43 4D 50 0A 00"
+    source_format: "Mesa 2 spreadsheet"
+    game: "World of Tanks Replay"
+    type: "回放"
+  -
+    exts: ".wmo"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 45 56 4D 04 00 00 00 11 00 00 00"
+      - offset: 14
+        hex: "4F 4D"
+    source_format: "World of Warcraft World Map Object"
+    game: "World of Warcraft Model"
+    type: "3D模型"
+  -
+    exts: ".skin"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00 B8 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      - offset: 61
+        hex: "00 00 00 0E 1F BA 0E 00 B4 09 CD 21 B8 01 4C CD 21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E 0D 0D 0A 24 00 00 00 00 00 00 00"
+    source_format: "Classic/Open-Shell Windows style skin"
+    game: "World of Warcraft World Map Object"
+    type: "地图物件"
+  -
+    exts: ".z3"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "56 58 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 0A 40 2C"
+      - offset: 179
+        hex: "2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 0A"
+      - offset: 286
+        hex: "2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 0A"
+      - offset: 394
+        hex: "2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 0A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 0A"
+    source_format: "VX CAD/CAM model / ZW3D model (old)"
+    game: "World of Warcraft model Skin"
+    type: "模型皮肤"
+  -
+    exts: ".z4"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "04"
+      - offset: 2
+        hex: "00"
+    source_format: "Z-Code V4 adventure for Infocom Z-Machine"
+    game: "Z-Code V3 adventure for Infocom Z-Machine"
+    type: "冒险游戏资源"
+  -
+    exts: ".z5"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "05"
+      - offset: 2
+        hex: "00"
+    source_format: "Z-Code V5 adventure for Infocom Z-Machine"
+    game: "Z-Code V4 adventure for Infocom Z-Machine"
+    type: "冒险游戏资源"
+  -
+    exts: ".z8"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "08"
+      - offset: 2
+        hex: "00"
+    source_format: "Z-Code V8 adventure for Infocom Z-Machine"
+    game: "Z-Code V5 adventure for Infocom Z-Machine"
+    type: "冒险游戏资源"
+  -
+    exts: ".zzt"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "FF FF"
+      - offset: 3
+        hex: "00"
+      - offset: 7
+        hex: "00 00 00 00 00 00 00 00"
+      - offset: 18
+        hex: "00 00 00 00 00 00 00"
+    source_format: "ZZT Game Creation System data format"
+    game: "Z-Code V8 adventure for Infocom Z-Machine"
+    type: "冒险游戏资源"
+  -
+    exts: ".z2s"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "53 61 76 65 64 2F 74 68 75 6D 62 6E 61 69 6C 2E 6A 70 67 FF D8 FF E0 00 10 4A 46 49 46"
+    source_format: "Zoo Tycoon 2 Saved game"
+    game: "ZZT"
+    type: "游戏数据"
+  -
+    exts: ".save"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "41 00 43 00 49 00 49 00"
+    source_format: "Assassin's Creed II"
+    game: "Zoo Tycoon 2"
+    type: "存档"
+  -
+    exts: ".smf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 63 72 75 6C 6C 20 6D 75 73 69 63 20 66 69 6C 65 1A"
+    source_format: "Scrull Music File"
+    game: "id Software Doom 3"
+    type: "存档"
+  -
+    exts: ".001,.002,.999"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "3D World Studio"
+    type: "网格"
+  -
+    exts: ".taf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00"
+      - offset: 4
+        hex: "6C 6F 63 6B 6D 67 72"
+    source_format: "Raima Data Manager lock"
+    game: "A Date in the Park"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "ADRIFT Text Adventure File"
+    type: "冒险游戏资源"
+  -
+    exts: ".cpr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 49 46 46"
+      - offset: 8
+        hex: "4E 55 4E 44 52 4F 4F 54"
+    source_format: "Cubase Project"
+    game: "AGON: The Lost Sword of Toledo"
+    type: "存档"
+  -
+    exts: ".cpf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 50 45 43 31 2E 30"
+      - offset: 11
+        hex: "13 63 61 63 68 65 20 70 72 6F 66 69 6C 65 20 69 6E 66 6F"
+    source_format: "Abuse Level cached data"
+    game: "ASCARON Entertainment"
+    type: "游戏数据包"
+  -
+    exts: ".adf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "44 4F 53"
+    source_format: "Amiga disk file"
+    game: "Abuse Level cached data"
+    type: "关卡缓存"
+  -
+    exts: ".adf,.adfs,.adl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "44 4F 53"
+    source_format: "Amiga disk file"
+    game: "Acorn Disc Filing System disk image (Map E)"
+    type: "磁盘镜像"
+  -
+    exts: ".bcmap"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "E0 52 43 6F 70 79 72 69 67 68 74 20 31 39 39 30 2D 32 30 30 39 20 41 64 6F 62 65 20 53 79 73 74 65 6D 73 20 49 6E 63 6F 72 70 6F 72 61 74 65 64 2E 0A 41 6C 6C 20 72 69 67 68 74 73 20 72 65 73 65 72 76 65 64 2E 0A 53 65 65 20 2E 2F 4C 49 43 45 4E 53 45"
+    source_format: "Adobe Binary CMaps"
+    game: "Acorn Disc Filing System disk image (Map S)"
+    type: "磁盘镜像"
+  -
+    exts: ".000"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 46 49 4A 00 00 00 00 44 41 45 48 04 00 00 00"
+      - offset: 20
+        hex: "54 53 46 4F"
+    source_format: "Afterlife game data"
+    game: "Adobe Binary CMaps"
+    type: "地图"
+  -
+    exts: ".ac1"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "73 63 69 6D 69 74 61 72"
+    source_format: "Assassin's Creed game data container (generic)"
+    game: "Afterlife game data"
+    type: "游戏数据"
+  -
+    exts: ".ac2"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 00 00"
+      - offset: 6
+        hex: "00 00 64 00 00 00"
+      - offset: 13
+        hex: "01 00 00 00 00 00 00"
+      - offset: 21
+        hex: "00 00 00"
+    source_format: "Banana accounting data"
+    game: "Agatha Christie: And Then There Were None"
+    type: "存档"
+  -
+    exts: ".xml"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 22 31 2E 30 22 3F 3E"
+    source_format: "User Interface Language"
+    game: "Agatha Christie: Murder on the Orient Express"
+    type: "存档"
+  -
+    exts: ".a2w"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "5F"
+      - offset: 2
+        hex: "32 69 6E 73 62 61 6E 6B 5F 77 2F 6D 61 63 72 6F 73 5F"
+    source_format: "Adlib Tracker II instrument bank (with macro)"
+    game: "Aiee! adventure"
+    type: "冒险游戏资源"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Alice 2 World"
+    type: "世界数据"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Alice: Madness Returns"
+    type: "存档"
+  -
+    exts: ".bnd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "50 53 58 54 49 4E 46 4F"
+    source_format: "Alien Trilogy game data container (textures)"
+    game: "Alien Trilogy"
+    type: "地图"
+  -
+    exts: ".qrm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 4D 2F 51 75 65 73 74 20 4D 6F 64 75 6C 65 20 46 69 6C 65 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 35 2E"
+      - offset: 64
+        hex: "43 68 75 6E 6B 20 54 61 62 6C 65 00 00 00 00 00 43 54"
+      - offset: 90
+        hex: "48 65 61 64 65 72 00 00 00 00 00 00 00 00 00 00 51 48"
+    source_format: "Allen Communications Quest Released Module (v5)"
+    game: "Alien Trilogy game data container"
+    type: "游戏数据包"
+  -
+    exts: ".dsv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "41 00 6C 00 70 00 68 00 61 00 20 00 50 00 6F 00 6C 00 61 00 72 00 69 00 73"
+    source_format: "Alpha Polaris save game"
+    game: "Allen Communications Quest Released Module"
+    type: "冒险游戏资源"
+  -
+    exts: ".are"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 50 0D 01 00 00 00"
+      - offset: 15
+        hex: "03 6C 61 74"
+      - offset: 34
+        hex: "03 6C 6F 6E"
+    source_format: "AlpineQuest/OfflineMaps landmark (binary)"
+    game: "Alpha Polaris"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "AlpineQuest/OfflineMaps landmark"
+    type: "地图/地标"
+  -
+    exts: ".a3d,.x"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 00 33 00 44"
+    source_format: "AutoRENDER 3D model"
+    game: "Alternativa"
+    type: "存档"
+  -
+    exts: ".xsh"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 4D 53 48"
+      - offset: 8
+        hex: "42 4C 4F 4B 53 48 41 44"
+    source_format: "Amapi Shader"
+    game: "Amapi 3D model"
+    type: "3D模型"
+  -
+    exts: ".wd2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "48 48 57 44"
+      - offset: 16
+        hex: "44 41 54 41"
+    source_format: "American Idol game data archive"
+    game: "Amapi Shader"
+    type: "着色器"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "American Idol game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".hashmap"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "48 4D 41 50"
+      - offset: 8
+        hex: "4F 52 44 52"
+      - offset: 16
+        hex: "49 54 45 4D"
+      - offset: 24
+        hex: "43 4C 53 48"
+    source_format: "AmiBlitz3 PED tokens HashMap"
+    game: "Amerzone"
+    type: "存档"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "AmiBlitz3 PED tokens HashMap"
+    type: "哈希映射"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Amulets and Armor Map"
+    type: "地图"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Anacreon: Reconstruction 4021"
+    type: "存档"
+  -
+    exts: ".byc"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 00 00 01 00 00 00"
+      - offset: 9
+        hex: "00 00 00"
+      - offset: 26
+        hex: "00 00"
+    source_format: "AppGameKit Bytecode"
+    game: "Ankh"
+    type: "存档"
+  -
+    exts: ".iso,.dmg,.toast"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 44 30 30 31"
+    source_format: "ISO-9660 CD Disc Image"
+    game: "AppGameKit Bytecode"
+    type: "字节码"
+  -
+    exts: ".tfai"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 00 00 00"
+      - offset: 5
+        hex: "00 00 00 41 73 68 62 75 72 79"
+    source_format: "Arcanum: Of Steamworks and Magick Obscura saved game"
+    game: "Apple Partition Map (APM) disk image"
+    type: "磁盘镜像"
+  -
+    exts: ".hpj"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 04 00 01 00"
+    source_format: "Armor Command mission"
+    game: "Arcanum: Of Steamworks and Magick Obscura"
+    type: "存档"
+  -
+    exts: ".tmr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "0A 0A 0A 0A 0A 0A 0D 08 63 68 65 6E 2E 70 61 6C 2E 70 61 6C 00 00 00"
+      - offset: 65
+        hex: "3F 3F 3F 15 00 00 1B 00 00 21 00 00 27 00 00 2D 00 00 33 00 00 39 00 00 3F 00 00 3F 0E 0E 3F 14 14 3F 1A 1A 3F 20 20 3F 26 26 3F 2C 2C 3F 32 32 3F 38 38 15 0C 00 1B 0F 00 21 12 00 27 15 00 2D 18 00 33 1B 00 39 1E 00 3F 21 00 3F 23 0E 3F 26 14 3F 29 1A 3F 2C 20 3F 2F 26 3F 32 2C 3F 35 32 3F 38 38 15 15 00 1B 1B 00 21 21 00 27 27 00 2D 2D 00 33 33 00 39 39 00 3F 3F 00 3F 3F 0E 3F 3F 14 3F 3F 1A 3F 3F 20 3F 3F 26 3F 3F 2C 3F 3F 32 3F 3F 38 0D 15 00 10 1B 00 13 21 00 16 27 00 19 2D 00 1C 33 00 1F 39 00 22 3F 00 23 3F 0E 26 3F 14 29 3F 1A 2C 3F 20 2F 3F 26 32 3F 2C 35 3F 32 38 3F 38 00 15 00 00 1B 00 00 21 00 00 27 00 00 2D 00 00 33 00 00 39 00 00 3F 00 0E 3F 0E 14 3F 14 1A 3F 1A 20 3F 20 26 3F 26 2C 3F 2C 32 3F 32 38 3F 38 00 15 0D 00 1B 10 00 21 13 00 27 16 00 2D 19 00 33 1C 00 39 1F 00 3F 22 0E 3F 23 14 3F 26 1A 3F 29 20 3F 2C 26 3F 2F 2C 3F 32 32 3F 35 38 3F 38 00 15 15 00 1B 1B 00 21 21 00 27 27 00 2D 2D 00 33 33 00 39 39 00 3F 3F 0E 3F 3F 14 3F 3F 1A 3F 3F 20 3F 3F 26 3F 3F 2C 3F 3F 32 3F 3F"
+    source_format: "Artman Level Background"
+    game: "Armor Command mission"
+    type: "任务数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Artman Level Background"
+    type: "关卡背景"
+  -
+    exts: ".at3"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 54 49 49 49 00 00 00"
+      - offset: 32
+        hex: "5C"
+    source_format: "Arxel game data container"
+    game: "Arx Fatalis"
+    type: "存档"
+  -
+    exts: ".lev"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 2D 57 69 6E 67 20 61 72 65 6E 61 20"
+      - offset: 31
+        hex: "1A 4D 41 49 4E"
+    source_format: "Assault Wing level"
+    game: "Arxel game data container"
+    type: "游戏数据包"
+  -
+    exts: ".psc,.psp,.pvd"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "6E 6D 55"
+      - offset: 20
+        hex: "20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99"
+      - offset: 21
+        hex: "A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99 20 A2 A1 99"
+    source_format: "Aura: Fate of the Ages game data"
+    game: "Assault Wing level"
+    type: "关卡数据"
+  -
+    exts: ".ssp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 4D 53 4E 46 32 30 30 04 00 C0 A8 7B C8 18 00"
+    source_format: "SmartSniff Saved Packets"
+    game: "Aura: Fate of the Ages"
+    type: "游戏数据"
+  -
+    exts: ".bar,.dfw"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 41 52 21"
+      - offset: 9
+        hex: "00"
+      - offset: 14
+        hex: "00"
+    source_format: "BAR game data archive"
+    game: "Axialis Professional Screensaver Producer project"
+    type: "工程文件"
+  -
+    exts: ".dmb"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "77 6F 72 6C 64 20 62 69 6E 20 76"
+      - offset: 14
+        hex: "0A 6D 69 6E 20 63 6F 6D 70 61 74 69 62 69 6C 69 74 79 20 76"
+    source_format: "BYOND game byte-code executable"
+    game: "BAR game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "BYOND game byte-code executable"
+    type: "字节码"
+  -
+    exts: ".wpk"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "57 68 69 72 6C 77 69 6E 64 20 32 2E 31 20 50 61 63 6B 61 67 65 20 20 20"
+    source_format: "Whirlwind game data Package (v2.1)"
+    game: "Bakus Biszkoptowa Pustynia"
+    type: "存档"
+  -
+    exts: ".bd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "20 20 20 20 46 4F 52 4D"
+      - offset: 20
+        hex: "50 52 45 46 50 52 48 44"
+      - offset: 38
+        hex: "43 4E 46 47"
+    source_format: "Brief Deluxe II project"
+    game: "Battle of Europe game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".bsk"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "00 00 00 00 00 00 7B 0A 20 20 20 22 6D 6F 64 75 6C 65 73 22 20 3A 20 5B 0A 20 20 20 20 20 20 7B 0A 20 20 20 20 20 20 20 20 20 22"
+    source_format: "Bespoke Synth savestate"
+    game: "Ben Daglish game music"
+    type: "音乐"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Bespoke Synth savestate"
+    type: "存档"
+  -
+    exts: ".mif"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "56 65 72 73 69 6F 6E 20"
+    source_format: "MapInfo Interchange Format file"
+    game: "Bet on Soldier"
+    type: "存档"
+  -
+    exts: ".ba2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 54 44 58 01 00 00 00"
+    source_format: "Bethesda game data Archive 2 (v1)"
+    game: "Bethesda game Map"
+    type: "地图"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Bethesda game data Archive 2"
+    type: "游戏数据包"
+  -
+    exts: ".jv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4A 56"
+      - offset: 5
+        hex: "43 6F 6D 70 72 65 73 73 69 6F 6E 20 62 79 20"
+    source_format: "Bitmap Brothers JV video"
+    game: "Bionic Commando"
+    type: "存档"
+  -
+    exts: ".dsv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "41 00 6C 00 70 00 68 00 61 00 20 00 50 00 6F 00 6C 00 61 00 72 00 69 00 73"
+    source_format: "Alpha Polaris save game"
+    game: "Bitmap Brothers JV video"
+    type: "视频"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Black Circle"
+    type: "存档"
+  -
+    exts: ".mdf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 0F 00 00"
+    source_format: "SQL Data Base"
+    game: "Black Mirror II"
+    type: "存档"
+  -
+    exts: ".bzm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01"
+      - offset: 4
+        hex: "00 01"
+      - offset: 9
+        hex: "00 01"
+      - offset: 14
+        hex: "00 01 3C 01 08 16 00 00 00 02 2C 74 65 72 72 61 69 6E 5C 73 65 74 73 5C"
+    source_format: "Blitzkrieg Map data"
+    game: "BlitzBombers Map/scenario"
+    type: "地图/剧本"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Blitzkrieg Map data"
+    type: "地图数据"
+  -
+    exts: ".jet"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "41 73 73 65 74 73 2F 4A 53 4F 4E 2F 50 4B 03 04"
+    source_format: "Bloons Tower Defense 5 Deluxe game data container"
+    game: "BloodRayne"
+    type: "存档"
+  -
+    exts: ".blv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "22 42 4C 55 52 22 0A 22"
+      - offset: 12
+        hex: "22 0A 22 3A 3B 3C 3D 3E 3F 40 41 42 43 44 45 46 47 48 49 4A 4B 22 0A 22 3A"
+    source_format: "Bob the Amazing Lemon Level"
+    game: "Bloons Tower Defense 5 Deluxe"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Bob the Amazing Lemon Level"
+    type: "关卡数据"
+  -
+    exts: ".000,.001,.002"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 46 49 4A 00 00 00 00 44 41 45 48 04 00 00 00"
+      - offset: 20
+        hex: "54 53 46 4F"
+    source_format: "Afterlife game data"
+    game: "Borderlands"
+    type: "存档"
+  -
+    exts: ".bs4"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "EF CD AB 77 00 00 00 00"
+      - offset: 10
+        hex: "00 00 00 00 00 00"
+      - offset: 25
+        hex: "00 00 00 00 00 00 00"
+    source_format: "Mikogo session video recording"
+    game: "Broken Sword: Shadow of the Templars - The Director's Cut"
+    type: "存档"
+  -
+    exts: ".bss"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 00 03 F3 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 40 00"
+      - offset: 24
+        hex: "00 00 03 E9 00 00"
+      - offset: 32
+        hex: "70 FF 4E 75 42 45 41 54 48 4F 56 45 4E"
+    source_format: "Beathoven Synthesizer module"
+    game: "Broken Sword: The Angel of Death"
+    type: "存档"
+  -
+    exts: ".000,.001,.002"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 46 49 4A 00 00 00 00 44 41 45 48 04 00 00 00"
+      - offset: 20
+        hex: "54 53 46 4F"
+    source_format: "Afterlife game data"
+    game: "Broken Sword: The Sleeping Dragon"
+    type: "存档"
+  -
+    exts: ".c64"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 10"
+      - offset: 4
+        hex: "00 00"
+      - offset: 7
+        hex: "00 00 00"
+      - offset: 11
+        hex: "00 00 00"
+    source_format: "C64 Studio project"
+    game: "Broken Sword: The Smoking Mirror"
+    type: "存档"
+  -
+    exts: ".cpk"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 41 53 49 4F 2E 24 26 25 2D 5A"
+    source_format: "Casio Packed format"
+    game: "CCS64 Freeze saved state"
+    type: "存档"
+  -
+    exts: ".cpk"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 41 53 49 4F 2E 24 26 25 2D 5A"
+    source_format: "Casio Packed format"
+    game: "CRIWARE CPK"
+    type: "游戏数据包"
+  -
+    exts: ".cabal"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "2D"
+    source_format: "Cabal info (with rem)"
+    game: "CRIWARE CPK (encrypted)"
+    type: "加密游戏数据包"
+  -
+    exts: ".dat,.lng,.mp1,.mp2"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Cabal info"
+    type: "信息文件"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Cadaver game data"
+    type: "游戏数据"
+  -
+    exts: ".cojsave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "43 00 61 00 6C 00 6C 00 20 00 6F 00 66 00 20 00 4A 00 75 00 61 00 72 00 65 00 7A"
+    source_format: "Call of Juarez save game"
+    game: "Call of Cthulhu: Shadow of the Comet"
+    type: "存档"
+  -
+    exts: ".ars"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "78 56 34 12"
+      - offset: 9
+        hex: "00 00 00 00 00 00 00 3C 01 45 41 47 4C 45 33 2E 54 58 54 00"
+    source_format: "Carmageddon Saved Game"
+    game: "Call of Juarez"
+    type: "存档"
+  -
+    exts: ".car"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "C3 36 34 C1 52 43 48 49 56 45"
+    source_format: "C64 Archiver archive"
+    game: "Carmageddon"
+    type: "存档"
+  -
+    exts: ".ccg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 65 6C 2E 20 56 65 72 73 69 6F 6E 20 31 2E"
+      - offset: 16
+        hex: "20"
+    source_format: "Carrier Command saved Game (DOS)"
+    game: "Carnivores /2 /Ice Age animal and object graphics and behavior file"
+    type: "图形与行为数据"
+  -
+    exts: ".cwg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 57 47 00"
+    source_format: "Artworx drawing"
+    game: "Carrier Command saved Game (DOS)"
+    type: "存档"
+  -
+    exts: ".cat,.dat"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "30"
+    source_format: "MS security catalog file"
+    game: "Castle of the Winds saved Game"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Centurion: Defender of Rome game data"
+    type: "游戏数据"
+  -
+    exts: ".scn"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4C 57 53 43"
+    source_format: "LightWave 3D Scene"
+    game: "Chaser Savegame"
+    type: "存档"
+  -
+    exts: ".ank"
+    specificity: "high"
+    magic:
+      - offset: 3
+        hex: "00 01 00 00 80"
+      - offset: 9
+        hex: "00 00 00"
+      - offset: 13
+        hex: "00"
+      - offset: 15
+        hex: "00"
+    source_format: "Children of the Nile city"
+    game: "Children of the Nile Scenario"
+    type: "剧本"
+  -
+    exts: ".001,.002,.003"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "Children of the Nile city"
+    type: "城市数据"
+  -
+    exts: ".cbjericho"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "43 00 6C 00 69 00 76 00 65 00 20 00 42 00 61 00 72 00 6B 00 65 00 72 00 27 00 73 00 20 00 4A 00 65 00 72 00 69 00 63 00 68 00 6F"
+    source_format: "Clive Barker's Jericho save game"
+    game: "Cleopatra: A Queen's Destiny"
+    type: "存档"
+  -
+    exts: ".dt2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "55 48 4C"
+      - offset: 139
+        hex: "44 54 45 44"
+    source_format: "Digital Terrain Elevation Data"
+    game: "Clive Barker's Jericho"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Codename: Outbreak"
+    type: "存档"
+  -
+    exts: ".game"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "43 4F 4E 4B 47 41 4D 45"
+    source_format: "Conk Game"
+    game: "Command and Conquer: Renegade"
+    type: "存档"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Conk Game"
+    type: "游戏数据"
+  -
+    exts: ".clstate"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 4C 53 53 54 41 54 45"
+      - offset: 94
+        hex: "78 01 EC"
+    source_format: "Copperline saved state"
+    game: "Conk Map"
+    type: "地图"
+  -
+    exts: ".fin"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "FC 1D 23 A1"
+    source_format: "Finesse document"
+    game: "Copperline saved state"
+    type: "存档"
+  -
+    exts: ".bf,.oli"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 72 79 6F 42 46"
+    source_format: "Cryo Interactive gamedata"
+    game: "Corel saved find/search"
+    type: "存档"
+  -
+    exts: ".camm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "EF BB BF 5B 43 41 4D 4D 5D 0A 76 46 6F 72 6D 61 74 20 3D 20"
+      - offset: 23
+        hex: "5B 4C 65 76 65 6C 5D 0A 54 69 74 6C 65 20 3D 20"
+    source_format: "Crystal Alien Map Maker project (INI)"
+    game: "Cryo Interactive game data (UBIK)"
+    type: "游戏数据"
+  -
+    exts: ".pb"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 42 41 53 00 00 00 00"
+    source_format: "PowerBase database (v1.0)"
+    game: "Crystal Alien Map Maker project (INI)"
+    type: "地图工程"
+  -
+    exts: ".pan"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "00 00 56 04 00 00"
+      - offset: 11
+        hex: "00"
+    source_format: "Cydonia game data"
+    game: "Cyberlore Studios Playboy game map"
+    type: "地图"
+  -
+    exts: ".cymacro"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "84 1C 04 00 00 00 00 00 00 00 00 00 00 00 00 00 FE 01 00 00 00 00 00 00 00 00 21 DE 05 FA 01 00 00 00 04 FB 01 00 00 00 05 FA 00 00 00 00"
+      - offset: 65
+        hex: "43 00 79 00 44 00 65 00 73 00 69 00 67 00 6E 00 65 00 72 00 2E 00 43 00 6F 00 6D 00 6D 00 6F 00 6E 00 2E 00 42 00 61 00 73 00 65 00 2E 00 43 00 79 00 41 00 72 00 63 00 68 00 69 00 76 00 65 00 56 00 65 00 72 00 73 00 69 00 6F 00 6E"
+    source_format: "Cypress PSoC top-level Creator Macro"
+    game: "Cydonia game data"
+    type: "游戏数据"
+  -
+    exts: ".cysch"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "84 1C 04 00 00 00 00 00 00 00 00 00 00 00 00 00 FE 01 00 00 00 00 00 00 00 00 21 DE 05 FA 01 00 00 00 04 FB 01 00 00 00 05 FA 00 00 00 00"
+      - offset: 65
+        hex: "43 00 79 00 44 00 65 00 73 00 69 00 67 00 6E 00 65 00 72 00 2E 00 43 00 6F 00 6D 00 6D 00 6F 00 6E 00 2E 00 42 00 61 00 73 00 65 00 2E 00 43 00 79 00 41 00 72 00 63 00 68 00 69 00 76 00 65 00 56 00 65 00 72 00 73 00 69 00 6F 00 6E"
+      - offset: 250
+        hex: "6D 00 5F 00 76 00 65 00 72 00 73 00 69 00 6F 00 6E"
+      - offset: 326
+        hex: "43 00 79 00 44 00 65 00 73 00 69 00 67 00 6E 00 65 00 72 00 2E 00 43 00 6F 00 6D 00 6D 00 6F 00 6E 00 2E 00 44 00 62 00 2E 00 43 00 79 00 53 00 33 00 44 00 62 00 2E 00 43 00 79 00 53 00 73 00 4D 00 6F 00 64 00 65 00 6C 00 48 00 65 00 61 00 64 00 65 00 72"
+    source_format: "Cypress PSoC top-level Creator Schematic"
+    game: "Cypress PSoC top-level Creator Macro"
+    type: "宏文件"
+  -
+    exts: ".cysym"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "84 1C 04 00 00 00 00 00 00 00 00 00 00 00 00 00 FE 01 00 00 00 00 00 00 00 00 21 DE 05 FA 01 00 00 00 04 FB 01 00 00 00 05 FA 00 00 00 00"
+      - offset: 65
+        hex: "43 00 79 00 44 00 65 00 73 00 69 00 67 00 6E 00 65 00 72 00 2E 00 43 00 6F 00 6D 00 6D 00 6F 00 6E 00 2E 00 42 00 61 00 73 00 65 00 2E 00 43 00 79 00 41 00 72 00 63 00 68 00 69 00 76 00 65 00 56 00 65 00 72 00 73 00 69 00 6F 00 6E"
+    source_format: "Cypress PSoC top-level Creator Symbol"
+    game: "Cypress PSoC top-level Creator Schematic"
+    type: "原理图"
+  -
+    exts: ".sht"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "44 33 54 56"
+    source_format: "DT3V D.U.N.E. engine game data (v3)"
+    game: "Cypress PSoC top-level Creator Symbol"
+    type: "符号"
+  -
+    exts: ".agg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 67 67 72 65 67 61 74 65 20"
+      - offset: 12
+        hex: "00"
+    source_format: "Dangerous Waters game data archive"
+    game: "DT3V D.U.N.E. engine game data (v3)"
+    type: "游戏数据"
+  -
+    exts: ".epf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "45 50 46 53"
+      - offset: 8
+        hex: "00"
+    source_format: "EPF game data archive"
+    game: "Dangerous Waters game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Darkmere game data"
+    type: "游戏数据"
+  -
+    exts: ".dsav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "44 53 41 56 00 0D 00 00"
+    source_format: "Darksiders II save game"
+    game: "Darksiders III"
+    type: "存档"
+  -
+    exts: ".idx,.img"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 4F 4C 44 42"
+    source_format: "AOL address book"
+    game: "Darksiders: Wrath of War"
+    type: "存档"
+  -
+    exts: ".001,.002,.003"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "Davilex Games game data format"
+    type: "游戏数据"
+  -
+    exts: ".txt"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "33 44 58 20 46 69 6C 65 20 31 2E 30"
+    source_format: "3DX 3D model"
+    game: "Day of the Tentacle"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Dead to Rights"
+    type: "存档"
+  -
+    exts: ".dss"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "02 64 73 73"
+    source_format: "Digital Speech Standard file"
+    game: "Delaware St John serie"
+    type: "存档"
+  -
+    exts: ".qdsav"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 00 00"
+      - offset: 6
+        hex: "00 00 FF FF FF 1F FF FF FF FF 00 00 10 00 00 00 10 00 FF FF FF 1F BD FA FB 70 00 00 20 00"
+      - offset: 49
+        hex: "00 00 00 44 65 74 72 6F 69 74 42 65 63 6F 6D 65 48 75 6D 61 6E 20"
+    source_format: "Detroit: Become Human save game (ungzipped)"
+    game: "DeskPic Screen Saver Module"
+    type: "存档"
+  -
+    exts: ".diesel"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "FF FF FF FF"
+      - offset: 20
+        hex: "1A 00 00 00 41 6E 69 6D 61 74 69 6F 6E 44 61 74 61"
+    source_format: "Diesel game engine animation data"
+    game: "Detroit: Become Human (ungzipped)"
+    type: "存档"
+  -
+    exts: ".dmf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "44 65 6C 65 44 20 4D 61 70 20 46 69 6C 65 3B"
+    source_format: "DeleD map"
+    game: "Diesel game engine animation data"
+    type: "动画数据"
+  -
+    exts: ".pod"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 50 4F 44 44 00 00 00"
+    source_format: "Pico-8 POD data archive"
+    game: "Digitals/Delta Map"
+    type: "地图"
+  -
+    exts: ".ecm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "45 43 4D 02"
+      - offset: 5
+        hex: "00 00 00"
+      - offset: 46
+        hex: "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    source_format: "Disney's Tarzan game data"
+    game: "Disney Games game data archive (PC)"
+    type: "游戏数据包"
+  -
+    exts: ".epc"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 00 00 00 00 00 00 00 45 4D 44 46"
+      - offset: 16
+        hex: "00 00 00 00"
+    source_format: "Doctor Who Adventure Games game data"
+    game: "Disney's Tarzan game data"
+    type: "游戏数据"
+  -
+    exts: ".001,.002,.003"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "Doctor Who Adventure Games game data"
+    type: "游戏数据包"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Dracula 3: The Path of the Dragon"
+    type: "存档"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Dracula: The Last Sanctuary"
+    type: "存档"
+  -
+    exts: ".rsg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 52 53 43 00 01"
+      - offset: 9
+        hex: "00"
+      - offset: 12
+        hex: "05 00 00 00"
+      - offset: 17
+        hex: "00"
+    source_format: "Drakan: Order Of The Flame Saved Game"
+    game: "Dracula: The Resurrection"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Drakan: Order Of The Flame"
+    type: "存档"
+  -
+    exts: ".dplsave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48 01 00 00 00 28 20"
+      - offset: 22
+        hex: "01 00 45 13 87 BB F7 D1 1A 4D 8A 9D EF A6 18 FA A3 7C 44 00 72 00 69 00 76 00 65 00 72 00 20 00 3A 00 20 00 50 00 61 00 72 00 61 00 6C 00 6C 00 65 00 6C 00 20 00 4C 00 69 00 6E 00 65 00 73"
+    source_format: "Driver: Parallel Lines savegame"
+    game: "Dreamfall: The Longest Journey"
+    type: "存档"
+  -
+    exts: ".dmm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "31 2A 62 65 75 61 60 61 69 61"
+      - offset: 12
+        hex: "3C 21"
+    source_format: "DropMind Mind Map"
+    game: "Driver: Parallel Lines"
+    type: "存档"
+  -
+    exts: ".loc"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4C 6F 63 46 69 6C 65 55 73 65 55 54 46 38 20 3D"
+    source_format: "ArcGIS Locator"
+    game: "DropMind Mind Map"
+    type: "思维导图"
+  -
+    exts: ".000,.001,.002"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 46 49 4A 00 00 00 00 44 41 45 48 04 00 00 00"
+      - offset: 20
+        hex: "54 53 46 4F"
+    source_format: "Afterlife game data"
+    game: "EA Localized Strings game data"
+    type: "本地化文本"
+  -
+    exts: ".epf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "45 50 46 53"
+      - offset: 8
+        hex: "00"
+    source_format: "EPF game data archive"
+    game: "ECHO: Secrets of the Lost Cavern"
+    type: "存档"
+  -
+    exts: ".bns,.kfr,.mot,.skn"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "9F 99 66 F6 02"
+      - offset: 9
+        hex: "FF FF FF FF 02"
+      - offset: 17
+        hex: "00 00 00 00 00"
+      - offset: 25
+        hex: "00 00"
+    source_format: "Earth 2160 3D game assets"
+    game: "EPF game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".dsv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "41 00 6C 00 70 00 68 00 61 00 20 00 50 00 6F 00 6C 00 61 00 72 00 69 00 73"
+    source_format: "Alpha Polaris save game"
+    game: "Earth 2160 3D game assets"
+    type: "3D游戏资源"
+  -
+    exts: ".car,.crs,.rsc"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "C3 36 34 C1 52 43 48 49 56 45"
+    source_format: "C64 Archiver archive"
+    game: "East Side Story"
+    type: "存档"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Electronic Arts game data"
+    type: "游戏数据"
+  -
+    exts: ".svg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 56 47 20 47 72 61 70 68 69 63 73 20 46 69 6C 65 00"
+    source_format: "SuperView Graphics bitmap"
+    game: "Empire Deluxe Map"
+    type: "地图"
+  -
+    exts: ".svg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 56 47 20 47 72 61 70 68 69 63 73 20 46 69 6C 65 00"
+    source_format: "SuperView Graphics bitmap"
+    game: "Empire Deluxe Saved Game (DOS)"
+    type: "存档"
+  -
+    exts: ".ssa"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "53 53 41 20 41 4E 49 4D"
+    source_format: "ClariSSA Super Smooth Animation"
+    game: "Empire Deluxe Saved Game (Win)"
+    type: "存档"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Empire Earth 1 game data"
+    type: "游戏数据"
+  -
+    exts: ".svg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 56 47 20 47 72 61 70 68 69 63 73 20 46 69 6C 65 00"
+    source_format: "SuperView Graphics bitmap"
+    game: "Empire II: The Art of War Map"
+    type: "地图"
+  -
+    exts: ".svg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 56 47 20 47 72 61 70 68 69 63 73 20 46 69 6C 65 00"
+    source_format: "SuperView Graphics bitmap"
+    game: "Empire II: The Art of War Saved Game"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Empire Save game"
+    type: "存档"
+  -
+    exts: ".psm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 53 31 36 FE"
+    source_format: "Protracker Studio 16 module/song"
+    game: "Empire animation game Data"
+    type: "游戏数据"
+  -
+    exts: ".psm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 53 31 36 FE"
+    source_format: "Protracker Studio 16 module/song"
+    game: "Epic Megagames MASI module (new format)"
+    type: "音乐模块"
+  -
+    exts: ".clp,.dfr,.pfr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "34 12"
+    source_format: "PC Paint/Pictor bitmap"
+    game: "Epic Megagames MASI module (old format)"
+    type: "音乐模块"
+  -
+    exts: ".camm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "EF BB BF 5B 43 41 4D 4D 5D 0A 76 46 6F 72 6D 61 74 20 3D 20"
+      - offset: 23
+        hex: "5B 4C 65 76 65 6C 5D 0A 54 69 74 6C 65 20 3D 20"
+    source_format: "Crystal Alien Map Maker project (INI)"
+    game: "Epson Print Adventure bitmap"
+    type: "位图/冒险资源"
+  -
+    exts: ".rsg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 52 53 43 00 01"
+      - offset: 9
+        hex: "00"
+      - offset: 12
+        hex: "05 00 00 00"
+      - offset: 17
+        hex: "00"
+    source_format: "Drakan: Order Of The Flame Saved Game"
+    game: "Espresso Mind Map"
+    type: "思维导图"
+  -
+    exts: ".gam"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "47 41 50 50 07 02"
+    source_format: "Games Factory"
+    game: "Exanima save game"
+    type: "存档"
+  -
+    exts: ".egrp,.eobj,.echr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "5A 4C 49 42"
+      - offset: 7
+        hex: "00 78 9C"
+    source_format: "Explorations RPG Game Engine resource"
+    game: "Expert Chess for Windows saved game (v1.x)"
+    type: "存档"
+  -
+    exts: ".gfx"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 5C"
+    source_format: "Doodle bitmap"
+    game: "Explorations RPG Game Engine resource"
+    type: "RPG资源"
+  -
+    exts: ".apl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00 B8 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      - offset: 62
+        hex: "00 00 0E 1F BA 0E 00 B4 09 CD 21 B8 01 4C CD 21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E 0D 0D 0A 24 00 00 00 00 00 00 00"
+      - offset: 291
+        hex: "00"
+    source_format: "ACDSee plugin"
+    game: "Explorations RPG Game Engine resource - Bitmap"
+    type: "位图资源"
+  -
+    exts: ".all"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 00 00 48 00 00 06 04"
+    source_format: "Cubase Song file: .all"
+    game: "Extra! for Windows APL keymap"
+    type: "键位映射"
+  -
+    exts: ".dtt"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "00 00 B1 00 00 00 00 00 00 00 19 00 00 00 00 00 14 00 FF FF FF FF 80 00 00 00 4C 4F 43 4B 45 52 20 45 4D 50 54 59 00 01 00 00 00 17 00 00 00 00 00 0F 00 FF FF FF FF 80 00 00 00 47 41 4D 45 20 53 41 56 45 44"
+    source_format: "Fade To Black level text/data tables"
+    game: "F1 Manager game data container"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Fade To Black level text/data tables"
+    type: "关卡数据表"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "FarCry (demo) saved game"
+    type: "存档"
+  -
+    exts: ".mm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "6D 6D"
+    source_format: "Lucid 3-D Macro"
+    game: "Forgotten Realms: Unlimited Adventures area/map data"
+    type: "地图/冒险数据"
+  -
+    exts: ".offset"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "0A"
+      - offset: 2
+        hex: "2A"
+    source_format: "FreedroidRPG isometric image Offset info"
+    game: "FreeMind mind map"
+    type: "思维导图"
+  -
+    exts: "._01"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 00 00"
+      - offset: 9
+        hex: "00 00 00"
+      - offset: 33
+        hex: "00 00 00"
+      - offset: 41
+        hex: "00 00 00"
+    source_format: "Frontier: First Encounters saved commander"
+    game: "FreedroidRPG isometric image Offset info"
+    type: "图像偏移信息"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Frontier: First Encounters saved commander"
+    type: "指挥官存档"
+  -
+    exts: ".rwh"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 41 4E 4E 00"
+      - offset: 6
+        hex: "00 00 00 01 00 00"
+    source_format: "Fuse Engine game data"
+    game: "Furcadia Map"
+    type: "地图"
+  -
+    exts: ".rdt"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 00 00"
+      - offset: 6
+        hex: "00 00 00 00 00 00 00 00 01 00 00 00 00 00 52 44 41 32 20 20 20 00"
+    source_format: "G-Police game data"
+    game: "Fuse Engine game data"
+    type: "游戏数据"
+  -
+    exts: ".wld"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 00 00 72 65 6C 6F 67 69 63"
+    source_format: "Terraria world"
+    game: "G-Police game data"
+    type: "游戏数据"
+  -
+    exts: ".gvs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "60 1A 00 00"
+      - offset: 26
+        hex: "00 00 4E F9 00 00 00 90 4E F9 00 00"
+      - offset: 40
+        hex: "47 56 57 53 01 00 00"
+    source_format: "GEM-View Save module"
+    game: "GCS World data"
+    type: "世界数据"
+  -
+    exts: ".glb"
+    specificity: "high"
+    magic:
+      - offset: 4
+        hex: "47 4C 49 42 20 46 49 4C 45 00"
+    source_format: "GLB game data archive"
+    game: "GEM-View Save module"
+    type: "存档模块"
+  -
+    exts: ".000"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 46 49 4A 00 00 00 00 44 41 45 48 04 00 00 00"
+      - offset: 20
+        hex: "54 53 46 4F"
+    source_format: "Afterlife game data"
+    game: "GLB game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "GNUboy savestate"
+    type: "存档"
+  -
+    exts: ".efg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "45 46 47 20"
+      - offset: 5
+        hex: "20"
+      - offset: 7
+        hex: "20 22"
+    source_format: "Gambit Extensive Game File Format"
+    game: "Gamate game ROM"
+    type: "游戏ROM"
+  -
+    exts: ".nfg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4E 46 47 20"
+      - offset: 5
+        hex: "20"
+    source_format: "Gambit strategic N-player Game File Format"
+    game: "Gambit Extensive Game File Format"
+    type: "游戏数据"
+  -
+    exts: ".gm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "FF 04 00 07"
+    source_format: "Autologic bitmap"
+    game: "Gambit strategic N-player Game File Format"
+    type: "游戏数据"
+  -
+    exts: ".resource"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "5B 44 41 54 41 2E 52 45 53 4F 55 52 43 45 5D"
+      - offset: 19
+        hex: "47 41 4D 45 5F 53 54 55 44 49 4F 5F 52 45 53 4F 55 52 43 45 5F 44 41 54 41 5F 46 49 4C 45"
+    source_format: "Game Studio Resource data"
+    game: "Game Music"
+    type: "音乐"
+  -
+    exts: ".gbc"
+    specificity: "high"
+    magic:
+      - offset: 256
+        hex: "00 C3"
+      - offset: 260
+        hex: "CE ED 66 66 CC 0D 00 0B 03 73 00 83 00 0C 00 0D 00 08 11 1F 88 89 00 0E DC CC 6E E6 DD DD D9 99 BB BB 67 63 6E 0E EC CC DD DC 99 9F BB B9 33 3E"
+    source_format: "GameBoy Color ROM File"
+    game: "Game Studio Resource data"
+    type: "游戏资源"
+  -
+    exts: ".jig"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4A 49 47 43"
+      - offset: 8
+        hex: "4A 56 45 52"
+      - offset: 20
+        hex: "44 4E 41 4D"
+    source_format: "GameHouse Jigsaw Game"
+    game: "GameBoy Color ROM File"
+    type: "游戏ROM"
+  -
+    exts: ".zbd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "16 06 17 08"
+      - offset: 10
+        hex: "00 00 2E 2E 5C"
+      - offset: 96
+        hex: "2E 2E 5C 64 61 74 61 5C 63 6F 6D 6D 6F 6E 5C 7A 72 64 72 5C"
+    source_format: "GameZ pre-compiled animation definitions"
+    game: "GameHouse Jigsaw Game"
+    type: "游戏数据"
+  -
+    exts: ".zbd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "16 06 17 08"
+      - offset: 10
+        hex: "00 00 2E 2E 5C"
+      - offset: 96
+        hex: "2E 2E 5C 64 61 74 61 5C 63 6F 6D 6D 6F 6E 5C 7A 72 64 72 5C"
+    source_format: "GameZ pre-compiled animation definitions"
+    game: "GameZ assets archive"
+    type: "游戏数据包"
+  -
+    exts: ".zbd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "16 06 17 08"
+      - offset: 10
+        hex: "00 00 2E 2E 5C"
+      - offset: 96
+        hex: "2E 2E 5C 64 61 74 61 5C 63 6F 6D 6D 6F 6E 5C 7A 72 64 72 5C"
+    source_format: "GameZ pre-compiled animation definitions"
+    game: "GameZ interpreter script"
+    type: "脚本"
+  -
+    exts: ".gsf,gsflib,minigsf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "47 44 30 30"
+      - offset: 9
+        hex: "47 53 5F"
+    source_format: "Grand Smeta data"
+    game: "GameZ pre-compiled animation definitions"
+    type: "动画定义"
+  -
+    exts: ".geo"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "33 44 42 31"
+    source_format: "Aegis ProMotion Geometry"
+    game: "Gameboy Sound Format"
+    type: "音频格式"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "GeoWorks GEOS screen saver"
+    type: "存档"
+  -
+    exts: ".gmf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00"
+      - offset: 4
+        hex: "3A"
+    source_format: "Freelance Metafile (v1)"
+    game: "Ghost Recon Engine Map"
+    type: "地图"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Glopus Map File"
+    type: "地图文件"
+  -
+    exts: ".fmp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "46 4D 41 50 4D 50 48 44"
+    source_format: "Gravity Force Map"
+    game: "Golden Land 2 Saved Game File"
+    type: "存档"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Gravity Force Map"
+    type: "地图"
+  -
+    exts: ".grv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 61 6B 65 77 61 6C 6B 20 47 72 6F 6F 76 65 1A 01 00 00 00"
+    source_format: "Cakewalk Groove"
+    game: "Gromada Map data"
+    type: "地图数据"
+  -
+    exts: ".sdf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 44 46 3A 20 31 2E 30 0A 54 6F 74 61 6C 50 6F 69 6E 74 73 3A 20"
+    source_format: "Altium Simulation Data File"
+    game: "Groove World"
+    type: "世界数据"
+  -
+    exts: ".hca,.bin,.dat"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "48 43 41 00"
+      - offset: 8
+        hex: "66 6D 74"
+    source_format: "High Compression Audio"
+    game: "Ground Control map"
+    type: "地图"
+  -
+    exts: ".apd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 6F 70 79 72 69 67 68 74 20 28 43 29 20 31 39 38 39 20 43 6F 6E 74 61 63 74 20 53 6F 66 74 77 61 72 65 20 49 6E 74 65 72 6E 61 74 69 6F 6E 61 6C 2E 0D 0A 41 43 54 21 20 50 72 69 6E 74 65 72 20 64 72 69 76 65 72 20 64 61 74 61 3A 20 56 65 72 73 69 6F 6E 20 31 2E 30 0D 0A 00 00 00 00 00 00 00 00 00 1A"
+    source_format: "ACT! Printer driver data (v1.0)"
+    game: "HCA game Audio"
+    type: "游戏音频"
+  -
+    exts: ".lss"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3D F3 13 14"
+    source_format: "LSS16 SYSLINUX Splash image"
+    game: "HERE Navigation Map Package Descriptor"
+    type: "地图包描述"
+  -
+    exts: ".hwp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "48 57 50 20 44 6F 63 75 6D 65 6E 74 20 46 69 6C 65 20 56 31 2E"
+      - offset: 24
+        hex: "1A"
+    source_format: "Hangul Word Processor document (v1.x)"
+    game: "Handy savestate (v3)"
+    type: "存档"
+  -
+    exts: ".hg1"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "48 00 65 00 6C 00 6C 00 67 00 61 00 74 00 65 00 3A 00 20 00 4C 00 6F 00 6E 00 64 00 6F 00 6E"
+    source_format: "Hellgate London save game"
+    game: "Hedgewars add-on Package (Map)"
+    type: "地图包"
+  -
+    exts: ".qst"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "51 53 54 31 30 32"
+      - offset: 103
+        hex: "20"
+      - offset: 134
+        hex: "20"
+    source_format: "HeroQuest Quest"
+    game: "Hellgate London"
+    type: "存档"
+  -
+    exts: ".hps"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "20 48 41 4C 50 53 54"
+    source_format: "HAL Laboratory HALPST container audio"
+    game: "HeroQuest Quest"
+    type: "任务数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Heroes of Hammerwatch II"
+    type: "存档"
+  -
+    exts: ".l3"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 01 3C 00 14"
+      - offset: 115
+        hex: "00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 01 3C 01 FF 00"
+      - offset: 321
+        hex: "BD"
+      - offset: 469
+        hex: "00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 01 3C 01 FF"
+    source_format: "Hitachi Basic Master Level 3 game"
+    game: "High On Life"
+    type: "存档"
+  -
+    exts: ".muk"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "2E 41 55 54 28 00 00 00"
+    source_format: "Multak Mini 8162 encoded Karaoke audio"
+    game: "Hitachi Basic Master Level 3 game"
+    type: "游戏数据"
+  -
+    exts: ".rot"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D 00 00 00 14 48 45 41 44"
+      - offset: 17
+        hex: "00 00 00 00 04 00 00 07 00 00 00 46 4F 52 4D"
+      - offset: 36
+        hex: "4D 49 50 53 46 4F 52 4D"
+      - offset: 48
+        hex: "4D 4C 56 4C"
+    source_format: "Home World 2 - ROT graphics"
+    game: "Holistic Design game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".he2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 4C 4B 42"
+      - offset: 8
+        hex: "54 41 4C 4B"
+    source_format: "Humongous Entertainment game data archive"
+    game: "Home World 2 - ROT graphics"
+    type: "图形资源"
+  -
+    exts: ".ina"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "6C 65 76 65 6C 5F"
+      - offset: 7
+        hex: "2C"
+    source_format: "I'm Not Alone save game"
+    game: "Humongous Entertainment game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "I'm Not Alone"
+    type: "存档"
+  -
+    exts: ".pak"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "1A 0B"
+    source_format: "Compressed archive file"
+    game: "IDL binary format save file"
+    type: "存档"
+  -
+    exts: ".gam"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "47 41 50 50 07 02"
+    source_format: "Games Factory"
+    game: "IGP game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".glksave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "49 46 5A 53 49 46 68 64"
+      - offset: 20
+        hex: "47 6C 75 6C"
+      - offset: 56
+        hex: "49 6E 66 6F"
+    source_format: "Inform 7/Glulxe Save Data"
+    game: "Infinity Engine save Game"
+    type: "存档"
+  -
+    exts: ".mov"
+    specificity: "high"
+    magic:
+      - offset: 4
+        hex: "66 74 79 70 71 74 20 20"
+    source_format: "QuickTime movie_7"
+    game: "Inform 7/Glulxe Save Data"
+    type: "存档"
+  -
+    exts: ".save"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "41 00 43 00 49 00 49 00"
+    source_format: "Assassin's Creed II"
+    game: "Intelligent Games Video/cutscene"
+    type: "视频/过场动画"
+  -
+    exts: ".jam"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "E9 2C 01 4A 41 4D 20"
+      - offset: 8
+        hex: "2E"
+    source_format: "JAM compressed volume"
+    game: "Into The Radius"
+    type: "存档"
+  -
+    exts: ".000"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 46 49 4A 00 00 00 00 44 41 45 48 04 00 00 00"
+      - offset: 20
+        hex: "54 53 46 4F"
+    source_format: "Afterlife game data"
+    game: "JAM game video"
+    type: "视频"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Jazz Jackrabbit map"
+    type: "地图"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "JetDogs Studios game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".001,.002,.003"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "JetFighter 2015 savegame"
+    type: "存档"
+  -
+    exts: ".gam"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "47 41 50 50 07 02"
+    source_format: "Games Factory"
+    game: "Jules Verne: Journey to The Moon"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Kasparov's Gambit saved Game"
+    type: "存档"
+  -
+    exts: ".k64"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "AC ED 00 05 74 00 0C 43 6F 6D 6D 6F 64 6F 72 65 20 36 34 77 10 00 4B 00 45 00 52 00 4E 00 41 00 4C 00 36 00 34"
+      - offset: 61
+        hex: "74 00 0C 53 79 73 74 65 6D 20 43 6C 6F 63 6B 77"
+      - offset: 86
+        hex: "74 00 08 4D 61 69 6E 20 52 41 4D 77"
+      - offset: 114
+        hex: "74 00 03 52 41 4D 75 72"
+    source_format: "Kernal64 save state"
+    game: "Kaze no Klonoa: Moonlight Museum"
+    type: "存档"
+  -
+    exts: ".rom"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 5A A5 F0 0F"
+    source_format: "NVIDIA-Integrated Intel Flash Image"
+    game: "Kernal64 save state"
+    type: "存档"
+  -
+    exts: ".kin"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4B 49 4E 76 33 2E 30 5F 41 42 53 00 00 00 00 00 00 00 00 00"
+    source_format: "Dracula Twins Kinematics"
+    game: "Killing Floor Map"
+    type: "地图"
+  -
+    exts: ".xrg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 6D 6B 67 6F 79 7E 6B 7E 6F 0A 27 20 51 27 20 23 00 69 6B 67 7A 6B 63 6D 64 0A"
+    source_format: "Enclave save game"
+    game: "Kinemorphic Screen Saver settings"
+    type: "存档"
+  -
+    exts: ".kodu"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 53 43 46 00 00 00 00"
+      - offset: 11
+        hex: "00 00 00 00 00 2C 00 00 00 00 00 00 00 03 01 01 00 04 00 00 00"
+      - offset: 33
+        hex: "00 00 00 2E 01 00 00"
+      - offset: 41
+        hex: "00 01 00"
+    source_format: "Kodu game world"
+    game: "Knights of the Temple: Infernal Crusade"
+    type: "存档"
+  -
+    exts: ".kts"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4B 30 00"
+      - offset: 7
+        hex: "00"
+    source_format: "KT-Tech compressed audio"
+    game: "Kodu game world"
+    type: "世界数据"
+  -
+    exts: ".kt3"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 49 46 46"
+      - offset: 8
+        hex: "53 43 45 4E 34 58 2E 76 28 00 00 00"
+    source_format: "Kylotonn game data container"
+    game: "Kylotonn Scene/level data"
+    type: "关卡数据"
+  -
+    exts: ".emc"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+      - offset: 8
+        hex: "45 4D 43 32 4F 52 44 52"
+    source_format: "Kyra Engine game data"
+    game: "Kylotonn game data container"
+    type: "游戏数据包"
+  -
+    exts: ".legothelordoftheringssavegamedata"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "48 4D 47 52"
+      - offset: 40
+        hex: "4C 00 45 00 47 00 4F 00 AE 00 20 00 54 00 68 00 65 00 20 00 4C 00 6F 00 72 00 64 00 20 00 6F 00 66 00 20 00 74 00 68 00 65 00 20 00 52 00 69 00 6E 00 67 00 73"
+    source_format: "LEGO Lord of the Rings save game"
+    game: "Kyra Engine game data"
+    type: "游戏数据"
+  -
+    exts: ".qmbl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 22 31 2E 30 22 20 65 6E 63 6F 64 69 6E 67 3D 22 55 54 46 2D 38 22 3F 3E 0A 3C 44 6F 63 75 6D 65 6E 74 3E 0A 20 20 3C 56 65 72 73 69 6F 6E 3E"
+      - offset: 62
+        hex: "2E"
+    source_format: "LabQuest results"
+    game: "LEGO Lord of the Rings"
+    type: "存档"
+  -
+    exts: ".grp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4D 43 43"
+    source_format: "Windows Program Manager group file"
+    game: "LabQuest results"
+    type: "任务结果"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Lada Racing Club game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".traodsg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 4F 4D 42 03 00 00 00"
+      - offset: 11
+        hex: "07"
+      - offset: 13
+        hex: "00"
+      - offset: 287
+        hex: "00 00 00 00 00 1F 9D 8C"
+    source_format: "Lara Croft Tomb Raider: The Angel of Darkness save game"
+    game: "Lara Croft Tomb Raider: Legend"
+    type: "存档"
+  -
+    exts: ".wgeo"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "57 47 45 4F"
+      - offset: 6
+        hex: "00 00"
+    source_format: "League of Legends World Geometry"
+    game: "Lara Croft Tomb Raider: The Angel of Darkness"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "League of Legends World Geometry"
+    type: "世界几何数据"
+  -
+    exts: ".her"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "CB 01 00 00"
+      - offset: 10
+        hex: "00 00 00 00 00 00 00 00 00 00 01 00 00 00"
+      - offset: 30
+        hex: "00 00 00 00 00 00 00 00 00 00 01 00 00 00"
+      - offset: 54
+        hex: "00 00 00 00 00 00 01 00 00 00"
+    source_format: "Legacy of Kain: Soul Reaver save game"
+    game: "Legacy of Kain: Defiance"
+    type: "存档"
+  -
+    exts: ".ti99"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 49 39 39 53 41 56 45"
+      - offset: 10
+        hex: "00 00"
+    source_format: "Libre99 saved state"
+    game: "Legacy of Kain: Soul Reaver"
+    type: "存档"
+  -
+    exts: ".txt"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "33 44 58 20 46 69 6C 65 20 31 2E 30"
+    source_format: "3DX 3D model"
+    game: "Libre99 saved state"
+    type: "存档"
+  -
+    exts: ".000,.001,.002"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 46 49 4A 00 00 00 00 44 41 45 48 04 00 00 00"
+      - offset: 20
+        hex: "54 53 46 4F"
+    source_format: "Afterlife game data"
+    game: "Lifeless Planet"
+    type: "存档"
+  -
+    exts: ".txt"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "33 44 58 20 46 69 6C 65 20 31 2E 30"
+    source_format: "3DX 3D model"
+    game: "Lighthouse: The Dark Being"
+    type: "存档"
+  -
+    exts: ".wolf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "83 5D CC 7D"
+      - offset: 6
+        hex: "DE F1 E9 0C 85 F4 C7 05 CA 7D"
+      - offset: 20
+        hex: "D9 0C 85 F4"
+      - offset: 26
+        hex: "CA 7D 8D E3 DE F1"
+    source_format: "Lola's World of Wonders game data"
+    game: "Lix level"
+    type: "关卡数据"
+  -
+    exts: ".lmx"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "28"
+      - offset: 2
+        hex: "29 20 4C 6F 6D 61 78 20"
+    source_format: "Lomax game data"
+    game: "Lola's World of Wonders game data"
+    type: "游戏数据"
+  -
+    exts: ".prj"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3D C2"
+      - offset: 13
+        hex: "3A"
+    source_format: "3D Studio Project (DOS)"
+    game: "Lomax game data"
+    type: "游戏数据"
+  -
+    exts: ".blk"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 4C 4F 43 4B 2D 46 49 4C 45"
+    source_format: "GrafStar ST Block"
+    game: "MADE Engine Project/game"
+    type: "工程文件"
+  -
+    exts: ".mgs"
+    specificity: "high"
+    magic:
+      - offset: 4
+        hex: "4E 75 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    source_format: "MDDClone game save"
+    game: "MADE Engine game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "MDDClone game save"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "MDK 2"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "MDK"
+    type: "存档"
+  -
+    exts: ".m2i"
+    specificity: "high"
+    magic:
+      - offset: 16
+        hex: "0D 0A"
+      - offset: 19
+        hex: "3A"
+      - offset: 31
+        hex: "20 3A"
+      - offset: 49
+        hex: "0D 0A"
+    source_format: "MMC2IEC mapping/container format"
+    game: "MGPA-file game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "MMC2IEC mapping/container format"
+    type: "映射/容器"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Majesty 2"
+    type: "存档"
+  -
+    exts: ".m"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 00 00 00 82 00 00 00 41 00 00 00 00 00 00 00"
+      - offset: 17
+        hex: "00 29 00 53 00 43 00 45 00 4E 00 45 00 20 00"
+    source_format: "Manhunt save game"
+    game: "Manhunt"
+    type: "存档"
+  -
+    exts: ".mlev"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 75 7A 7A 6C 65 20 56 32 2E 30 20 00 00 00 08 00 01 00 10"
+      - offset: 22
+        hex: "00 0D 4D 41 50 20 00 00"
+    source_format: "Marvin's Marvellous Adventure Map"
+    game: "Maple Common Binary file"
+    type: "地图数据"
+  -
+    exts: ".mat"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 41 54 4C 41 42 20 35 2E 30 20 4D 41 54 2D 66 69 6C 65"
+    source_format: "MATLAB v5 workspace"
+    game: "Marvin's Marvellous Adventure Map"
+    type: "地图/冒险资源"
+  -
+    exts: ".rez"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 52 47 52 01 00 00 00"
+    source_format: "Escape Velocity Nova game data archive"
+    game: "Matlab Level 4 MAT-File (big-endian)"
+    type: "关卡数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Medal Of Honor: Pacific Assult game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".ssv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "04 00 00 00"
+      - offset: 11
+        hex: "00"
+      - offset: 45
+        hex: "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      - offset: 77
+        hex: "5F"
+    source_format: "Medal of Honor: Pacific Assault save game"
+    game: "Medal of Honor: Pacific Assault"
+    type: "存档"
+  -
+    exts: ".mzx"
+    specificity: "high"
+    magic:
+      - offset: 26
+        hex: "4D 5A 32"
+    source_format: "MegaZeux world data (v1.0x)"
+    game: "Medal of Honor: Pacific Assault"
+    type: "存档"
+  -
+    exts: ".mzx"
+    specificity: "high"
+    magic:
+      - offset: 26
+        hex: "4D 5A 32"
+    source_format: "MegaZeux world data (v1.0x)"
+    game: "MegaZeux game"
+    type: "游戏数据"
+  -
+    exts: ".mzx"
+    specificity: "high"
+    magic:
+      - offset: 26
+        hex: "4D 5A 32"
+    source_format: "MegaZeux world data (v1.0x)"
+    game: "MegaZeux world data"
+    type: "世界数据"
+  -
+    exts: ".mmo"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "6D 69 63 72 6F 20 6D 61 67 69 63 20 6F 62 6A 65 63 74 73"
+    source_format: "Micro Magic Forms in Flight Objects"
+    game: "MegaZeux world data (v1.0x)"
+    type: "世界数据"
+  -
+    exts: ".rgd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "53 63 72 65 65 6E 73 68 6F 74 2E 70 6E 67"
+    source_format: "Mesen Recent Game Data"
+    game: "Memory-Map Navigator Overlay"
+    type: "地图覆盖层"
+  -
+    exts: ".mst"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "03 4D 53 54"
+    source_format: "M project"
+    game: "Mesen Recent Game Data"
+    type: "游戏数据"
+  -
+    exts: ".001,.002,.003"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "Mesen Save State"
+    type: "存档"
+  -
+    exts: ".smd"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "03 00 00 00 00 00 00 AA BB 06"
+      - offset: 640
+        hex: "45 41"
+    source_format: "Sega Genesis / Megadrive Rom Image"
+    game: "Metaphobia"
+    type: "存档"
+  -
+    exts: ".mw2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 57 32 44 41 54 41 1A 01 00 00 00"
+    source_format: "MechWarrior 2 demo data"
+    game: "MicroMap map data"
+    type: "地图数据"
+  -
+    exts: ".mbm,.csf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "37 00 00 10 8A 00 00 10"
+    source_format: "EPOC/Symbian exported MultiBitMap"
+    game: "MicroWorlds LOGO Activity"
+    type: "世界数据"
+  -
+    exts: ".chesstitanssave-ms"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48 01 00 00 00 28"
+      - offset: 22
+        hex: "01 00 15 6B 85 E2 96 A1 82 4C BD A1 C7 5D 27 3D F9 89 43 00 68 00 65 00 73 00 73 00 20 00 54 00 69 00 74 00 61 00 6E 00 73"
+    source_format: "Microsoft Chess Titans Saved game"
+    game: "Microforum MBMP Multi-Bitmap"
+    type: "位图资源"
+  -
+    exts: ".rad"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 41 44 20 62 79 20 52 45 41 4C 69 54 59 21 21"
+    source_format: "Reality Adlib Tracker module"
+    game: "Microsoft Chess Titans"
+    type: "存档"
+  -
+    exts: ".twd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 57 44 50 05"
+    source_format: "Tempus Word NG Document (v5)"
+    game: "Microsoft Golf 1.0 for Windows game data"
+    type: "游戏数据"
+  -
+    exts: ".lvl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 50 45 43 31 2E 30 00"
+    source_format: "Abuse Level"
+    game: "MindMapper Map"
+    type: "地图"
+  -
+    exts: ".mcw"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 06 00"
+      - offset: 4
+        hex: "00 02 00 02"
+    source_format: "MacWrite document (v5.0)"
+    game: "Mirror Magic Level (v1.x)"
+    type: "关卡数据"
+  -
+    exts: ".cmp"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 54 43 48 46"
+    source_format: "THEOS compressed archive"
+    game: "Monte Cristo Games game data container"
+    type: "游戏数据包"
+  -
+    exts: ".ozb"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 4D"
+      - offset: 4
+        hex: "42 4D"
+    source_format: "Mu Online Bitmap"
+    game: "Moonbase Commander game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".saxon"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 01 00 00 00 FF FF FF FF 01 00 00 00 00 00 00 00 0C 02 00 00 00 46 41 73 73 65 6D 62 6C 79 2D 43 53 68 61 72 70 2C 20 56 65 72 73 69 6F 6E 3D 30 2E 30 2E 30 2E 30 2C 20 43 75 6C 74 75 72 65 3D 6E 65 75 74 72 61 6C 2C 20 50 75 62 6C 69 63 4B 65 79 54 6F 6B 65 6E 3D 6E 75 6C 6C 05 01 00 00 00 0A 50 6C 61 79 65 72 44 61 74 61"
+      - offset: 110
+        hex: "00 00 00 11 64 65 66 61 75 6C 74 44 69 72 65 63 74 69 76 65 73 17 63 75 72 72 65 6E 74 44 65 66 61 75 6C 74 44 69 72 65 63 74 69 76 65 14 63 75 72 72 65 6E 74 44 69 72 65 63 74 69 76 65 50 61 67 65 17 6C 61 73 74 44 69 72 65 63 74 69 76 65 50 61 67 65 56 69 65 77 65 64 1C 68 61 73 55 6E 6C 6F 63 6B 65 64 41 6E 64 53 65 65 6E 44 69 72 65 63 74 69 76 65 73"
+    source_format: "Mycopunk save game"
+    game: "Mu Online Bitmap"
+    type: "位图资源"
+  -
+    exts: ".ngdat"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 00 00 14 66 74 79 70 6F 64 63 66 00 00 00 02 6F 64 63 66 00 00 00 01 6F 64 72 6D 00 00 00 00 00"
+      - offset: 44
+        hex: "6F 64 68 65 00 00 00 01 21 61 70 70 6C 69 63 61 74 69 6F 6E 2F 76 6E 64 2E 6E 6F 6B 69 61 2E 6E 2D 67 61 67 65 2E 64 61 74 61 00 00 00"
+      - offset: 90
+        hex: "6F 68 64 72 00 00 00 00"
+      - offset: 114
+        hex: "63 69 64 3A 31"
+    source_format: "N-Gage Game Data"
+    game: "Mycopunk"
+    type: "存档"
+  -
+    exts: ".neon"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4E 45 4F 4E"
+      - offset: 8
+        hex: "4C 4F 43 53"
+    source_format: "NEONnoir game data"
+    game: "N-Gage Game Data"
+    type: "游戏数据"
+  -
+    exts: ".nitf,.ntf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4E 49 54 46 30 31 2E"
+    source_format: "NITF National Imagery Transmission Format image (v1.x)"
+    game: "NEONnoir game data"
+    type: "游戏数据"
+  -
+    exts: ".hiscksave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "53 00 65 00 63 00 72 00 65 00 74 00 73 00 20 00 43 00 61 00 6E 00 20 00 4B 00 69 00 6C 00 6C 00 20 00 52 00 45 00 4D 00 41 00 53 00 54 00 45 00 52 00 45 00 44"
+    source_format: "Nancy Drew: Secrets Can Kill (Remastered) save game (Win)"
+    game: "NITF National Imagery Transmission Format image"
+    type: "任务图像"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Nancy Drew: Secrets Can Kill (Remastered)"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Nancy Drew: Secrets Can Kill"
+    type: "存档"
+  -
+    exts: ".hicresave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "4E 00 61 00 6E 00 63 00 79 00 20 00 44 00 72 00 65 00 77 00 3A 00 20 00 54 00 68 00 65 00 20 00 43 00 72 00 65 00 61 00 74 00 75 00 72 00 65 00 20 00 6F 00 66 00 20 00 4B 00 61 00 70 00 75 00 20 00 43 00 61 00 76 00 65"
+    source_format: "Nancy Drew: The Creature of Kapu Cave save game"
+    game: "Nancy Drew: Stay Tuned for Danger"
+    type: "存档"
+  -
+    exts: ".hitotsave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "54 00 72 00 61 00 69 00 6C 00 20 00 6F 00 66 00 20 00 74 00 68 00 65 00 20 00 54 00 77 00 69 00 73 00 74 00 65 00 72"
+    source_format: "Nancy Drew: Trail of the Twister save game (Win)"
+    game: "Nancy Drew: The Creature of Kapu Cave"
+    type: "存档"
+  -
+    exts: ".hiwacsave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "57 00 61 00 72 00 6E 00 69 00 6E 00 67 00 73 00 20 00 61 00 74 00 20 00 57 00 61 00 76 00 65 00 72 00 6C 00 79 00 20 00 41 00 63 00 61 00 64 00 65 00 6D 00 79"
+    source_format: "Nancy Drew: Warnings at Waverly Academy save game"
+    game: "Nancy Drew: Trail of the Twister"
+    type: "存档"
+  -
+    exts: ".tex"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "89 43 32 46 0D 0A 1A 0A 00 00 00 00 48 45 41 44 28 1B 66 91 0A 14 00 00 64 41 54 41 01 00"
+    source_format: "RE Engine C2F Compressed Container"
+    game: "Nancy Drew: Warnings at Waverly Academy"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Nascar game texture"
+    type: "纹理资源"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Native 32 game info"
+    type: "游戏数据"
+  -
+    exts: ".njs"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "4E 45 4B 4F 4A 49 52 55"
+    source_format: "Nekojiru game data"
+    game: "Necronomicon: The Dawning of Darkness"
+    type: "存档"
+  -
+    exts: ".mst"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "03 4D 53 54"
+    source_format: "M project"
+    game: "Nekojiru game data"
+    type: "游戏数据"
+  -
+    exts: ".1,.2,.3"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 4C 4C 46"
+      - offset: 6
+        hex: "00 00 80 0C 00 00 FF FF FF FF FF FF FF FF FF FF FF FF 40 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 48"
+    source_format: "F1 Manager game data container"
+    game: "Nero Hunter game strings container"
+    type: "字符串容器"
+  -
+    exts: ".trb"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "07 54 52 42 20"
+    source_format: "MegaPaint printer driver"
+    game: "NiBiRu: Age of Secrets"
+    type: "存档"
+  -
+    exts: ".gci"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "47"
+      - offset: 6
+        hex: "FF"
+      - offset: 35
+        hex: "00 00 00 00 00"
+      - offset: 58
+        hex: "FF FF 00 00"
+    source_format: "Nintendo GameCube save game"
+    game: "Nicktoons: Attack of the Toybots game data"
+    type: "游戏数据"
+  -
+    exts: ".ns0,.nst"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4E 53 53 1A"
+      - offset: 12
+        hex: "4E 53 41 56"
+    source_format: "Nintendulator save state"
+    game: "Nintendo GameCube save game"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Nintendulator save state"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Nomad Save game"
+    type: "存档"
+  -
+    exts: ".pff"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 46 46 00"
+    source_format: "Formatta Portable Form File"
+    game: "Northgard"
+    type: "存档"
+  -
+    exts: ".pff"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 46 46 00"
+    source_format: "Formatta Portable Form File"
+    game: "Novalogic game data archive (PFF0)"
+    type: "游戏数据包"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Novalogic game data archive (PFF3)"
+    type: "游戏数据包"
+  -
+    exts: ".tlv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 4C 56 31 34 42 31 61 4F 70 65 6E 54 6F 6F 6E 7A 20 31 2E"
+      - offset: 71
+        hex: "00 4C 5A 4F 20"
+    source_format: "OpenToonz raster level (v1.x)"
+    game: "OneOne1 saved game"
+    type: "存档"
+  -
+    exts: ".obml16"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "02 D3 55 10"
+      - offset: 7
+        hex: "10"
+      - offset: 10
+        hex: "00"
+      - offset: 13
+        hex: "FF FF 00"
+    source_format: "Opera Mini saved page"
+    game: "OpenToonz raster level (v1.x)"
+    type: "关卡数据"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Opera Mini saved page"
+    type: "存档"
+  -
+    exts: ".sgs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 42 50 4B 02 00 00 00 04 00 00 00 64 61 74 61 00 00 00 00"
+      - offset: 22
+        hex: "00 00 04 00 00 00 69 6E 66 6F"
+    source_format: "Outcry save game"
+    game: "Orda: Severnyi Veter Map"
+    type: "地图"
+  -
+    exts: ".bin,.model,.mtl"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Outcry"
+    type: "存档"
+  -
+    exts: ".meg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "23 6D 65 67 61"
+    source_format: "MEGA data format"
+    game: "PES game data"
+    type: "游戏数据"
+  -
+    exts: ".dat,.raw"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "POD game assets"
+    type: "游戏资源"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "PSM Engine game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Pac-in-Time game data"
+    type: "游戏数据"
+  -
+    exts: ".pak"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "1A 0B"
+    source_format: "Compressed archive file"
+    game: "Pacific Drive"
+    type: "存档"
+  -
+    exts: ".pac"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "44 53 49 47 44 43"
+    source_format: "CrossePAC compressed archive"
+    game: "Package Builder game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".epa"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "10 09"
+    source_format: "Award BIOS logo bitmap (128x126) (v1)"
+    game: "Pacman - Adventures in Time game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".pdb"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 2D 57 20 50 6F 63 6B"
+    source_format: "Merriam-Webster Pocket Dictionary"
+    game: "Pajamas Adventure System bitmap"
+    type: "位图/冒险资源"
+  -
+    exts: ".qda"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 00 00 51 44 41 30"
+    source_format: "Quadruple D Archiver compressed archive"
+    game: "Palm PocketChess deluxe games library"
+    type: "游戏数据"
+  -
+    exts: ".lvl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 50 45 43 31 2E 30 00"
+    source_format: "Abuse Level"
+    game: "Pendulumania game data"
+    type: "游戏数据"
+  -
+    exts: ".states"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "73 74 61 74 65 2D 78"
+      - offset: 16
+        hex: "33 00 44 00 4F 00 52 4F 4F 54"
+      - offset: 38
+        hex: "54 49 4D 45"
+    source_format: "Phoenix save state (3DO)"
+    game: "Pharaoh's Ascent Level data"
+    type: "关卡数据"
+  -
+    exts: ".nekodata"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "70 69 78 65 6C 6E 65 6B 6F 20 66 69 6C 65 73 79 73 74 65 6D 00 00 00 00 01"
+      - offset: 27
+        hex: "55 6E 69 74 79 46 53"
+    source_format: "PixelNeko game data archive"
+    game: "Phoenix save state (3DO)"
+    type: "存档"
+  -
+    exts: ".mcs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "45 50 4F 00 02 00 00 00"
+    source_format: "McAfee/Trellix ePolicy Orchestrator Agent deployment script"
+    game: "PixelNeko game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".psx"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42"
+      - offset: 2
+        hex: "53"
+      - offset: 5
+        hex: "53"
+      - offset: 54
+        hex: "53 43"
+    source_format: "Playstation single game save"
+    game: "Playstation 1 Single save format"
+    type: "存档"
+  -
+    exts: ".gme"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "31 32 33 2D 34 35 36 2D 53 54 44 00"
+    source_format: "DexDrive memory card save game"
+    game: "Playstation single game save"
+    type: "存档"
+  -
+    exts: ".usa"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "C1 83 2A 9E 81 00 00 00 01 00 00 00"
+    source_format: "Harry Potter and the Prisoner of Azkaban save game"
+    game: "Postal"
+    type: "存档"
+  -
+    exts: ".save"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "41 00 43 00 49 00 49 00"
+    source_format: "Assassin's Creed II"
+    game: "Postal2"
+    type: "存档"
+  -
+    exts: ".save"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "41 00 43 00 49 00 49 00"
+    source_format: "Assassin's Creed II"
+    game: "Potion Permit"
+    type: "存档"
+  -
+    exts: ".001,.002,.003"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "Prey"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Primordia (Win)"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Prince of Persia: The Sands of Time"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Prince of Persia: The Two Thrones"
+    type: "存档"
+  -
+    exts: ".img"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 49 43 54 00 08"
+    source_format: "ChromaGraph Graphics Card Bitmap"
+    game: "Prince of Persia: Warrior Within"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Pro Evolution Soccer 2010 game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".cas"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 55 4A 49"
+    source_format: "Atari Cassette tape image"
+    game: "Pumpkin Jack"
+    type: "存档"
+  -
+    exts: ".cgr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 43 54 46"
+      - offset: 24
+        hex: "5A 49 4F 53"
+      - offset: 36
+        hex: "5A 49 4E 53"
+      - offset: 48
+        hex: "5A 49 43 42"
+    source_format: "Quest3D data"
+    game: "Quest adventure (v1-4)"
+    type: "冒险游戏资源"
+  -
+    exts: ".quox,.quiz"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "71 75 6F 62 6A 65 63 74 2F 64 6F 63 75 6D 65 6E 74 2E 78 6D 6C"
+    source_format: "Question Object File Format"
+    game: "Quest3D data"
+    type: "游戏数据"
+  -
+    exts: ".sav,.quz,.qtz"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Question Object File Format"
+    type: "任务数据"
+  -
+    exts: ".rdata"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 44 58 32 0A"
+    source_format: "R saved work space"
+    game: "Quetzal Z-machine Save format"
+    type: "存档"
+  -
+    exts: ".par"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 41 52 00"
+    source_format: "PAR compressed archive"
+    game: "R saved work space"
+    type: "存档"
+  -
+    exts: ".cbf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "23 23 23 43 42 46 3A 20 56 45 52 53 49 4F 4E 20 31 2E"
+    source_format: "Crystallographic Binary File (v1.x)"
+    game: "RC Simulator game data"
+    type: "游戏数据"
+  -
+    exts: ".rttex,.rtfont"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 54 50 41 43 4B"
+      - offset: 16
+        hex: "01"
+    source_format: "RTPACK game data format (zlib comp.)"
+    game: "RKS Software Clandar Builder saved calendar"
+    type: "存档"
+  -
+    exts: ".rttex,.rtfont"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 54 50 41 43 4B"
+      - offset: 16
+        hex: "01"
+    source_format: "RTPACK game data format (zlib comp.)"
+    game: "RTPACK game data format (uncomp.)"
+    type: "游戏数据"
+  -
+    exts: ".rgd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "53 63 72 65 65 6E 73 68 6F 74 2E 70 6E 67"
+    source_format: "Mesen Recent Game Data"
+    game: "RTPACK game data format (zlib comp.)"
+    type: "游戏数据"
+  -
+    exts: ".anm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 4F 52 4D"
+    source_format: "IFF ANIM file"
+    game: "Raft saved Game Data"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Ravenloft Animation"
+    type: "动画数据"
+  -
+    exts: ".restory"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 53 54 FA"
+      - offset: 11
+        hex: "1F 8B"
+    source_format: "ReStory: Chill Electronic Repairs save game"
+    game: "Rayman Raving Rabbids"
+    type: "存档"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "ReStory: Chill Electronic Repairs"
+    type: "存档"
+  -
+    exts: ".rgs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 33 44 08 00 00 00 5F 5F 52 4F 4F 54 5F 5F"
+      - offset: 28
+        hex: "53 63 65 6E 65"
+    source_format: "Rust Game engine 3D Scene"
+    game: "Ready 2 Rumble Boxing game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".rbd"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "FF FF FF FF"
+      - offset: 16
+        hex: "43 6F 70 79 72 69 67 68 74 20 31 39 39 38 20 52 65 61 6C 69 74 79 20 42 79 74 65 73 2C 20 49 6E 63 2E 20 20 41 6C 6C 20 72 69 67 68 74 73 20 72 65 73 65 72 76 65 64 2E 00"
+    source_format: "Reality Bytes game Data archive"
+    game: "RealArcade Game Installer"
+    type: "游戏数据"
+  -
+    exts: ".vol"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "56 4F 4C 20"
+    source_format: "A-10 Tank Killer game data archive"
+    game: "Reality Bytes game Data archive"
+    type: "游戏数据包"
+  -
+    exts: ".svl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "58 46 01 00 09 00 01 00"
+      - offset: 9
+        hex: "00 00 00"
+    source_format: "Red Faction save game"
+    game: "Red Baron 3D game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Red Faction"
+    type: "存档"
+  -
+    exts: ".gfs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3C 47 4D 4C 46 65 61 74 75 72 65 43 6C 61 73 73 4C 69 73 74 3E"
+    source_format: "GML Feature Class List"
+    game: "Redneck Rampage serie"
+    type: "存档"
+  -
+    exts: ".rmf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 52 45 5A"
+    source_format: "Rich Music Format"
+    game: "Reverge Package game data"
+    type: "游戏数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Rich Map Format"
+    type: "地图"
+  -
+    exts: ".lzs"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "2D 6C 7A"
+      - offset: 6
+        hex: "2D"
+    source_format: "LArc compressed archive"
+    game: "Ripley's Believe it or not!: The Riddle of Master Lu"
+    type: "存档"
+  -
+    exts: ".res"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 00 00 00 20 00 00 00 FF FF 00 00 FF FF"
+    source_format: "Microsoft Visual Studio Resource file"
+    game: "Rising Lands LZS compressed game data"
+    type: "压缩游戏数据"
+  -
+    exts: ".bot"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 41 42 20 44 41 54 41 46 49 4C 45 0D 0A"
+    source_format: "Bucket 'o Tab tablature"
+    game: "Road Wars Resource game data"
+    type: "游戏数据"
+  -
+    exts: ".svd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "31 2E 35 0A"
+      - offset: 6
+        hex: "0A"
+    source_format: "Semi-Virtual Diskette disk image (v1.5.x)"
+    game: "Robot Arena 2 bot"
+    type: "机器人数据"
+  -
+    exts: ".svd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "31 2E 35 0A"
+      - offset: 6
+        hex: "0A"
+    source_format: "Semi-Virtual Diskette disk image (v1.5.x)"
+    game: "Roland Saved Data (Fantom)"
+    type: "存档"
+  -
+    exts: ".svd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "31 2E 35 0A"
+      - offset: 6
+        hex: "0A"
+    source_format: "Semi-Virtual Diskette disk image (v1.5.x)"
+    game: "Roland Saved Data (GAIA SH-01)"
+    type: "存档"
+  -
+    exts: ".sag"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 4C 41 47"
+      - offset: 8
+        hex: "57 41 56 45 66 6D 74 20"
+      - offset: 36
+        hex: "64 61 74 61"
+    source_format: "SAG game sound data container"
+    game: "Roland Saved Data (generic)"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "SAG game sound data container"
+    type: "音频数据包"
+  -
+    exts: ".big"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "5F 41 52 43 48 49 56 45 02 00 00 00"
+      - offset: 28
+        hex: "48 00 57 00 32 00"
+    source_format: "SGA archive - Home World 2 game data"
+    game: "SAVEN save game"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "SGA archive - Home World 2 game data"
+    type: "游戏数据包"
+  -
+    exts: ".fls,.ram"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "5B 57 69 6E 46 6C 61 73 68 5D 0D 0A 4D 61 78 69 6D 75 6D 51 75 65 73 74 69 6F 6E 3D"
+    source_format: "WinFlash Flashcard Source (v2)"
+    game: "Sanity: Aiken's Artifact Saved Game"
+    type: "存档"
+  -
+    exts: ".lzs"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "2D 6C 7A"
+      - offset: 6
+        hex: "2D"
+    source_format: "LArc compressed archive"
+    game: "SaveRam2 compressed data"
+    type: "压缩存档"
+  -
+    exts: ".bs4"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "EF CD AB 77 00 00 00 00"
+      - offset: 10
+        hex: "00 00 00 00 00 00"
+      - offset: 25
+        hex: "00 00 00 00 00 00 00"
+    source_format: "Mikogo session video recording"
+    game: "Secret Mission LZS compressed game data"
+    type: "压缩游戏数据"
+  -
+    exts: ".000"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "46 46 49 4A 00 00 00 00 44 41 45 48 04 00 00 00"
+      - offset: 20
+        hex: "54 53 46 4F"
+    source_format: "Afterlife game data"
+    game: "Secrets of the Ark: A Broken Sword Game"
+    type: "存档"
+  -
+    exts: ".db"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00 06 15 61 00 00 00 02 00 00 04 D2 00 00 10 00"
+    source_format: "Netscape Navigator (v4) database"
+    game: "Sensible Golf game save (PC)"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Sentinel Returns game data"
+    type: "游戏数据"
+  -
+    exts: ".gnd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 50 47 53 43 52 4E 5F 47 4E 44 76 30 30 30 1A"
+      - offset: 41
+        hex: "52 43 4C 49 42 2D 4C 1A"
+    source_format: "ShadowFlare: Episode One map Ground data"
+    game: "Shadow Man"
+    type: "存档"
+  -
+    exts: ".anl"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "00"
+      - offset: 16
+        hex: "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 53 50 41 4C 53 4D 4C 53 00 00 00 00 00 00 00 00 00 00 00 00 01 96 00 00 00 00 A6"
+      - offset: 95
+        hex: "A6"
+      - offset: 99
+        hex: "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 81 81"
+    source_format: "SimLife Animal"
+    game: "ShadowFlare: Episode One map Ground data"
+    type: "地图地面数据"
+  -
+    exts: ".lbx"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "38 4C 6F 63 6B 62 6F 78 20 50 72 6F 67 72 61 6D 20 46 69 6C 65 2C 20 43 6F 70 79 72 69 67 68 74 20 31 39 39 36 2C 20 41 75 74 68 65 6E 74 65 78 20 53 6F 66 74 77 61 72 65"
+    source_format: "Authentex Lockbox encrypted archive (v1.15)"
+    game: "SimLife Animal"
+    type: "动物数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "SimTex LBX game data container"
+    type: "游戏数据包"
+  -
+    exts: ".smmx"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "64 6F 63 75 6D 65 6E 74 2F 6D 69 6E 64 6D 61 70 2E 78 6D 6C"
+    source_format: "SimpleMind Mind Map (zipped container)"
+    game: "Simon Tatham's Portable Puzzle Collection savegame"
+    type: "存档"
+  -
+    exts: ".cmp"
+    specificity: "high"
+    magic:
+      - offset: 1
+        hex: "00 54 43 48 46"
+    source_format: "THEOS compressed archive"
+    game: "SimpleMind Mind Map (zipped container)"
+    type: "思维导图"
+  -
+    exts: ".mat"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 41 54 4C 41 42 20 35 2E 30 20 4D 41 54 2D 66 69 6C 65"
+    source_format: "MATLAB v5 workspace"
+    game: "Sith Engine Colormap"
+    type: "色彩映射"
+  -
+    exts: ".bal"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 4E 41 45"
+      - offset: 6
+        hex: "52 4C 4F 43"
+      - offset: 1794
+        hex: "54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50 00 00 00 00 C8 00 54 43 49 50"
+    source_format: "Baldies animation"
+    game: "Sith Engine indexed-color texture format"
+    type: "纹理资源"
+  -
+    exts: ".meshes"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4C 56 4C 30"
+      - offset: 5
+        hex: "00 00 00 01"
+      - offset: 12
+        hex: "4C 4F 44 30"
+      - offset: 17
+        hex: "00 00 00"
+    source_format: "Sky: Children of the Light level data (baked meshes)"
+    game: "Skullcaps level"
+    type: "关卡数据"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Sky: Children of the Light level data (baked meshes)"
+    type: "关卡网格数据"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Sky: Children of the Light level data (blob prefabs)"
+    type: "关卡数据"
+  -
+    exts: ".str"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 54 48 44 00 01 00 00 F0 00 00 00 00 00 00 00 22 56 00 00 08 00 00 00 47 52 50 48 14 03 00 00 50 41 4C 20"
+    source_format: "Sesame Street STR animation"
+    game: "Sky: Children of the Light level data (objects)"
+    type: "关卡数据"
+  -
+    exts: ".snows"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "53 4E 4F 57 53"
+      - offset: 13
+        hex: "2D"
+      - offset: 16
+        hex: "2D"
+      - offset: 22
+        hex: "3A"
+    source_format: "Snow Saved State"
+    game: "Skylanders Spyro's Adventure compressed data"
+    type: "压缩数据"
+  -
+    exts: ".sof2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 4D 4F 43 C8 00 00 00 C8 00 00 00"
+      - offset: 53
+        hex: "45 4E 54 45 52 49 4E 47"
+      - offset: 85
+        hex: "61 75 74 6F 5F"
+      - offset: 216
+        hex: "34 12 CD AB 54 4F 48 53"
+    source_format: "Soldier of Fortune II: Double Helix save game"
+    game: "Snow Saved State"
+    type: "存档"
+  -
+    exts: ".sof"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 01 04"
+    source_format: "RESOF compressed archive (old)"
+    game: "Soldier of Fortune II: Double Helix"
+    type: "存档"
+  -
+    exts: ".olk"
+    specificity: "high"
+    magic:
+      - offset: 4
+        hex: "6F 6C 6E 6B"
+      - offset: 12
+        hex: "00 00 00 00"
+      - offset: 28
+        hex: "00 00 00 00"
+    source_format: "Soulcalibur III game data archive"
+    game: "Soldier of Fortune"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Soulcalibur III game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sf3sps"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "48 72 50 47 11 00 00 00"
+      - offset: 9
+        hex: "00 00 00 52 65 76 69 73 69 6F 6E 3A 20 7C"
+    source_format: "SpellForce III save game"
+    game: "SpellForce 2"
+    type: "存档"
+  -
+    exts: ".hyp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "1A 53 54"
+    source_format: "Hyper archive (stored)"
+    game: "SpellForce III"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Sphinx Questionnaire form"
+    type: "任务数据"
+  -
+    exts: ".spo"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "D0 CF 11 E0 A1 B1 1A E1"
+    source_format: "Microsoft Office document"
+    game: "Spider-Man the Movie"
+    type: "存档"
+  -
+    exts: ".vcr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "04 00 00 00"
+      - offset: 8
+        hex: "08 00 00 00"
+      - offset: 16
+        hex: "2E 41 49 57 01 00"
+    source_format: "Sports Car GT saved replay"
+    game: "Spore saved game"
+    type: "存档"
+  -
+    exts: ".csa"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "66 43 53 41"
+    source_format: "Compute Shaders Archive"
+    game: "Sports Car GT saved replay"
+    type: "回放存档"
+  -
+    exts: ".csa"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "66 43 53 41"
+    source_format: "Compute Shaders Archive"
+    game: "Star Academy: Showtime! game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".mtd,.emp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 49 46 46"
+      - offset: 8
+        hex: "4D 54 44 46 6D 74 64 70"
+      - offset: 28
+        hex: "70 67 69 6E"
+      - offset: 60
+        hex: "4C 49 53 54"
+    source_format: "Digital Sheet Music"
+    game: "Star Stable Online game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sfs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "66 00 00 00"
+      - offset: 11
+        hex: "3F"
+      - offset: 72
+        hex: "3F"
+    source_format: "sfxr Sample"
+    game: "Stardock Entertainment game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".iff"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 41 54 20"
+    source_format: "EA Interchange Format File (IFF)_3"
+    game: "Starfield Save game"
+    type: "存档"
+  -
+    exts: ".vol"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "56 4F 4C 20"
+    source_format: "A-10 Tank Killer game data archive"
+    game: "Starlancer Saved game"
+    type: "存档"
+  -
+    exts: ".wad"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 46 48 49"
+      - offset: 12
+        hex: "00 00 00 00"
+      - offset: 24
+        hex: "00 00 00 00"
+    source_format: "Starsky And Hutch game data archive"
+    game: "Starsiege game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".s2"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "23 23 23 20 53 74 72 61 6E 64 65 64 20 49 49 20 4D 61 70 66 69 6C 65 20 A9 62 79 20 55 6E 72 65 61 6C 20 53 6F 66 74 77 61 72 65 20 32 30 30 34 2D 32 30 30"
+      - offset: 53
+        hex: "0D 0A"
+    source_format: "Stranded II Mapfile"
+    game: "Starsky And Hutch game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".grp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4D 43 43"
+    source_format: "Windows Program Manager group file"
+    game: "Stranded II Mapfile"
+    type: "地图文件"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Streets of Moscow game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".pak"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "1A 0B"
+    source_format: "Compressed archive file"
+    game: "Streets of Moscow level data"
+    type: "关卡数据"
+  -
+    exts: ".vid"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 45 53 20"
+      - offset: 8
+        hex: "56 49 44 20 48 45 41 44 1A"
+    source_format: "Gromada Video"
+    game: "Strike Commander map"
+    type: "地图包"
+  -
+    exts: ".bas"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "F4 C2"
+    source_format: "AmigaBASIC source (protected)"
+    game: "Surface Tension game video"
+    type: "视频"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "TRS-80 Level II BASIC tokenized source"
+    type: "关卡数据"
+  -
+    exts: ".ani"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 49 46 46"
+    source_format: "Windows animated cursor"
+    game: "TacOps Map"
+    type: "地图"
+  -
+    exts: ".gam"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "47 41 50 50 07 02"
+    source_format: "Games Factory"
+    game: "Talisman game Animation"
+    type: "动画数据"
+  -
+    exts: ".sve"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "55 FC"
+      - offset: 36
+        hex: "00 00 00 00 00 00 00"
+    source_format: "Task Force 1942 save game"
+    game: "Tasc Chess CD II saved game"
+    type: "存档"
+  -
+    exts: ".lev"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 2D 57 69 6E 67 20 61 72 65 6E 61 20"
+      - offset: 31
+        hex: "1A 4D 41 49 4E"
+    source_format: "Assault Wing level"
+    game: "Task Force 1942 save game"
+    type: "存档"
+  -
+    exts: ".bmv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "2B"
+      - offset: 4
+        hex: "3A"
+    source_format: "Teeny Weeny Games BMV Video"
+    game: "Teenage Mutant Ninja Turtles Level data"
+    type: "关卡数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Teeny Weeny Games BMV Video"
+    type: "视频"
+  -
+    exts: ".tgw"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 45 52 52 41 47 45 4E 57 4F 52 4C 44 32 20 20 57 4C 44 47"
+      - offset: 24
+        hex: "4C 44 45 54"
+      - offset: 36
+        hex: "52 4C 41 4E"
+      - offset: 48
+        hex: "52 53 4B 59"
+    source_format: "Terragen World"
+    game: "Terminator: Dark Fate - Defiance"
+    type: "存档"
+  -
+    exts: ".bnk"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "04 2D 49 44 2D"
+    source_format: "Bank game data archive"
+    game: "Terragen World"
+    type: "世界数据"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Test Drive Unlimited game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "The Cameron Files: Secret at Loch Ness"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "The Catacomb Abyss saved game"
+    type: "存档"
+  -
+    exts: ".dsv"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "41 00 6C 00 70 00 68 00 61 00 20 00 50 00 6F 00 6C 00 61 00 72 00 69 00 73"
+    source_format: "Alpha Polaris save game"
+    game: "The Chessmaster 4000 classic games library"
+    type: "游戏数据"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "The Colour of Murder"
+    type: "存档"
+  -
+    exts: ".rbh"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 49 46 46"
+      - offset: 8
+        hex: "52 42 48 46 52 42 48 48"
+    source_format: "The House of the Dead game data container"
+    game: "The Great Escape"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "The House of the Dead game data container"
+    type: "游戏数据包"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "The Hunt for Red October Saved game"
+    type: "存档"
+  -
+    exts: ".pal"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4D 30"
+      - offset: 5
+        hex: "FF"
+    source_format: "MPS Labs Picture/Palette bitmap"
+    game: "The Incredible Hulk: The Pantheon Saga Map"
+    type: "地图"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "The Kinemorphic 3D Screen Saver Palette"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "The Legend of Kyrandia: Book 3 - Malcolm's Revenge"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "The Lord of the Rings: The Return of the King"
+    type: "存档"
+  -
+    exts: ".fam"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 70 70 28"
+    source_format: "Flipper Zero Application Manifest"
+    game: "The Mark"
+    type: "存档"
+  -
+    exts: ".fmm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "77 77 77 77 04 00 00 00 18 00 00 00"
+      - offset: 24
+        hex: "42 41 4D 46"
+    source_format: "The Need For Speed windshield shape"
+    game: "The Need For Speed textures"
+    type: "纹理资源"
+  -
+    exts: ".mdt"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 B0 93 FF"
+    source_format: "NT-MDT SPM data"
+    game: "The Need For Speed windshield shape"
+    type: "模型资源"
+  -
+    exts: ".mgr"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "78 79"
+    source_format: "MGR bitmap (old, 8-bit, 16-bit aligned, alt)"
+    game: "The Perfect General Map Data"
+    type: "地图数据"
+  -
+    exts: ".cps"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4F 50 53 31"
+      - offset: 5
+        hex: "04 99 60"
+      - offset: 12
+        hex: "42 5A 68 39 31 41 59 26 53 59"
+    source_format: "The Powder Toy Official Powder Save (v1)"
+    game: "The Perfect General Map Graphics"
+    type: "地图图形"
+  -
+    exts: ".cps"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4F 50 53 31"
+      - offset: 5
+        hex: "04 99 60"
+      - offset: 12
+        hex: "42 5A 68 39 31 41 59 26 53 59"
+    source_format: "The Powder Toy Official Powder Save (v1)"
+    game: "The Powder Toy Compressed Powder Save (legacy)"
+    type: "存档"
+  -
+    exts: ".ddp"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "6C 73 64 66 01 00 13 00"
+    source_format: "DreamPlan Home Design Software Project"
+    game: "The Powder Toy Official Powder Save (v1)"
+    type: "存档"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "The Raven Project game audio data"
+    type: "音频数据"
+  -
+    exts: ".pack,.dynpack"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 4C 42 53"
+      - offset: 6
+        hex: "00 00"
+    source_format: "The Saboteur game data"
+    game: "The Saboteur Map"
+    type: "地图"
+  -
+    exts: ".megapack,.kilopack"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "30 30 50 4D"
+      - offset: 6
+        hex: "00 00"
+    source_format: "The Saboteur game data"
+    game: "The Saboteur game data"
+    type: "游戏数据包"
+  -
+    exts: ".pck"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 4B 50 4B"
+    source_format: "Audiokinetic Wwise Package"
+    game: "The Saboteur game data"
+    type: "游戏数据包"
+  -
+    exts: ".001,.002,.003"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "The Saboteur game data"
+    type: "游戏数据包"
+  -
+    exts: ".sims3pack"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "07 00 00 00 54 53 33 50 61 63 6B 01"
+      - offset: 15
+        hex: "00 00 3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 22 31 2E 30 22 20 65 6E 63 6F 64 69 6E 67 3D 22"
+    source_format: "The Sims 3 game package"
+    game: "The Secrets of Da Vinci: The Forbidden Manuscript"
+    type: "存档"
+  -
+    exts: ".serialobj"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "16 00 00 00 73 65 72 69 61 6C 69 7A 61 74 69 6F 6E 3A 3A 61 72 63 68 69 76 65"
+      - offset: 47
+        hex: "53 63 72 69 70 74 73 2F 52 75 6E 2F 72 75 6E 30"
+      - offset: 75
+        hex: "53 63 72 69 70 74 73 2F 52 75 6E 2F 72 75 6E 2E 73 63 72 69 70 74"
+      - offset: 133
+        hex: "6E 61 6B 53 63 72 69 70 74"
+    source_format: "The Stalin Subway: Red Veil save game"
+    game: "The Sims 3 game package"
+    type: "游戏数据包"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "The Stalin Subway: Red Veil"
+    type: "存档"
+  -
+    exts: ".001,.002,.999"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "01 53 43 50"
+    source_format: "CP Backup saved data (v7.x)"
+    game: "The Surge"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "The Terrible Old Man"
+    type: "存档"
+  -
+    exts: ".com"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "2D 70 6D 73 2D"
+      - offset: 12
+        hex: "0D 0A 50 4D 73 66 78 20 56 65 72 73 69 6F 6E 20 32 2E 30 30 20 66 6F 72 20 43 50 2F 4D 0D 0A"
+    source_format: "PMsfx CP/M self-extracting archive (v2.00)"
+    game: "The Thing"
+    type: "存档"
+  -
+    exts: ".com"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "2D 70 6D 73 2D"
+      - offset: 12
+        hex: "0D 0A 50 4D 73 66 78 20 56 65 72 73 69 6F 6E 20 32 2E 30 30 20 66 6F 72 20 43 50 2F 4D 0D 0A"
+    source_format: "PMsfx CP/M self-extracting archive (v2.00)"
+    game: "TheDraw COM screen save (generic)"
+    type: "存档"
+  -
+    exts: ".com"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "2D 70 6D 73 2D"
+      - offset: 12
+        hex: "0D 0A 50 4D 73 66 78 20 56 65 72 73 69 6F 6E 20 32 2E 30 30 20 66 6F 72 20 43 50 2F 4D 0D 0A"
+    source_format: "PMsfx CP/M self-extracting archive (v2.00)"
+    game: "TheDraw COM screen save (type 0)"
+    type: "存档"
+  -
+    exts: ".com"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "2D 70 6D 73 2D"
+      - offset: 12
+        hex: "0D 0A 50 4D 73 66 78 20 56 65 72 73 69 6F 6E 20 32 2E 30 30 20 66 6F 72 20 43 50 2F 4D 0D 0A"
+    source_format: "PMsfx CP/M self-extracting archive (v2.00)"
+    game: "TheDraw COM screen save (type 1)"
+    type: "存档"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "TheDraw COM screen save (type 2)"
+    type: "存档"
+  -
+    exts: ".timber"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "77 6F 72 6C 64 2E 6A 73 6F 6E"
+    source_format: "Timberborn map"
+    game: "Tiger Electronics Game.com cartridge image"
+    type: "游戏ROM"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "Timberborn map"
+    type: "地图"
+  -
+    exts: ".tfm"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "54 72 61 6E 73 66 6F 72 6D 20"
+    source_format: "Transform compressed"
+    game: "TimeTop GameKing cartridge image"
+    type: "游戏ROM"
+  -
+    exts: ".ofw"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "D0 CF 11 E0 A1 B1 1A E1 00"
+      - offset: 1024
+        hex: "52 00 6F 00 6F 00 74 00 20 00 45 00 6E 00 74 00 72 00 79"
+      - offset: 1152
+        hex: "49 00 6D 00 61 00 67 00 65 00 73"
+    source_format: "TopLevel Forms Form"
+    game: "TopLevel Form"
+    type: "关卡数据"
+  -
+    exts: ".com"
+    specificity: "high"
+    magic:
+      - offset: 2
+        hex: "2D 70 6D 73 2D"
+      - offset: 12
+        hex: "0D 0A 50 4D 73 66 78 20 56 65 72 73 69 6F 6E 20 32 2E 30 30 20 66 6F 72 20 43 50 2F 4D 0D 0A"
+    source_format: "PMsfx CP/M self-extracting archive (v2.00)"
+    game: "TopLevel Forms Form"
+    type: "关卡数据"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Topologika adventures 8086 interpreter"
+    type: "冒险游戏资源"
+  -
+    exts: ".dta"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "71 02 01"
+      - offset: 0
+        hex: "72 02 01"
+    source_format: "SPSS"
+    game: "Tornado Ground Attack level Data"
+    type: "关卡数据"
+  -
+    exts: ".csave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "02 2F 00 00 00 00 01"
+      - offset: 11
+        hex: "54 00 73 00 75 00 6B 00 69 00 53 00 61 00 76 00 65"
+    source_format: "Tsuki Adventure Save game"
+    game: "Tornado mission Data"
+    type: "任务数据"
+  -
+    exts: ".lba"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "A4"
+      - offset: 2
+        hex: "00 00 00"
+    source_format: "Twinsen's Odyssey - Little Big Adventure 2 save game"
+    game: "Tsuki Adventure"
+    type: "存档"
+  -
+    exts: ".twoworldssave"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 47 4D 48"
+      - offset: 40
+        hex: "54 00 77 00 6F 00 57 00 6F 00 72 00 6C 00 64 00 73"
+    source_format: "Two Worlds save game"
+    game: "Twinsen's Odyssey - Little Big Adventure 2"
+    type: "存档"
+  -
+    exts: ".savegame"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "30 2E 70 6E 67"
+      - offset: 71
+        hex: "89 50 4E 47 0D 0A 1A 0A"
+    source_format: "Tyranny save game"
+    game: "Two Worlds"
+    type: "存档"
+  -
+    exts: ".sav,.save"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Tyranny"
+    type: "存档"
+  -
+    exts: ".lev"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "41 2D 57 69 6E 67 20 61 72 65 6E 61 20"
+      - offset: 31
+        hex: "1A 4D 41 49 4E"
+    source_format: "Assault Wing level"
+    game: "Unity game engine Save game (generic)"
+    type: "存档"
+  -
+    exts: ".ezd"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "D0 CF 11 E0 A1 B1 1A E1"
+    source_format: "EasyPhoto DesignWorks Document"
+    game: "V-Wing Level game data"
+    type: "关卡数据"
+  -
+    exts: ".pak,.vsk"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "1A 0B"
+    source_format: "Compressed archive file"
+    game: "VZ.lab Engine game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".mav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "42 41 41 4D"
+      - offset: 156
+        hex: "52 49 46 46 00 00 00 00 57 41 56 45 66 6D 74 20"
+      - offset: 192
+        hex: "64 61 74 61 00 00 00 00"
+    source_format: "Vortex Media Arts game data Archive (BAAM)"
+    game: "Virtual Skipper game data"
+    type: "游戏数据"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Vortex Media Arts game data Archive (BAAM)"
+    type: "游戏数据包"
+  -
+    exts: ".wxn"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "6D 66 63 00"
+      - offset: 8
+        hex: "00 00 00 01 00 00"
+    source_format: "Waixing Famicom Game ROM"
+    game: "WOLF RPG Editor Data"
+    type: "RPG数据"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Waixing Famicom Game ROM"
+    type: "游戏ROM"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Wallstreet Raider save game (Win, generic)"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Wallstreet Raider save game (v2.x)"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Wallstreet Raider save game (v3.x)"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Wallstreet Raider save game (v4.x)"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Wallstreet Raider save game (v5.x)"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Wallstreet Raider save game (v6.x)"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Wallstreet Raider save game (v7.x)"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Wallstreet Raider save game (v8.x)"
+    type: "存档"
+  -
+    exts: ".wpk"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "57 68 69 72 6C 77 69 6E 64 20 32 2E 31 20 50 61 63 6B 61 67 65 20 20 20"
+    source_format: "Whirlwind game data Package (v2.1)"
+    game: "Wallstreet Raider save game (v9.x)"
+    type: "存档"
+  -
+    exts: ".obp,.opk,.osp,.ovp"
+    specificity: "high"
+    magic:
+      - offset: 4
+        hex: "20"
+      - offset: 6
+        hex: "20"
+      - offset: 16
+        hex: "20"
+      - offset: 18
+        hex: "20"
+    source_format: "Bryce Object Presets"
+    game: "Whirlwind game data Package (v2.1)"
+    type: "游戏数据包"
+  -
+    exts: ".wrs"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "F1 00"
+      - offset: 3
+        hex: "00 00 00 F2 00 10 00 00 00 46 47 53 53 F3 00"
+      - offset: 19
+        hex: "00 00 00 6C 65 76 5F"
+    source_format: "Will Rock save game"
+    game: "White Birds Productions game data archive"
+    type: "游戏数据包"
+  -
+    exts: ".cos"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 22 31 2E 30 22 3F 3E 0A 3C 49 4D 47 3E 0A 09 3C 45 20 4B 3D 22 41 75 74 68 6F 72 22 20 56 3D 22 31"
+      - offset: 48
+        hex: "2E"
+    source_format: "Capture One Settings/adjustment info"
+    game: "Will Rock"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "WinArcadia Saved State"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "Wizardry 8 save game (per level)"
+    type: "存档"
+  -
+    exts: ".inf"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3B"
+    source_format: "AutoRun Info (with rem)"
+    game: "Wizardry 8 save game (state)"
+    type: "存档"
+  -
+    exts: ".lset"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "4C 53 45 54 20"
+      - offset: 6
+        hex: "2E"
+    source_format: "Worm Wars Levelset"
+    game: "Wizzardz and War Lordz level game data"
+    type: "关卡数据"
+  -
+    exts: ".map"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "49 43 53 2F 41 52 54 53"
+    source_format: "Amberstar game data"
+    game: "Worm Wars Levelset"
+    type: "关卡集"
+  -
+    exts: ".xfbin"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "43 50 4B 20"
+    source_format: "XFBIN CPK game data container"
+    game: "Wreckin Crew level Map"
+    type: "地图"
+  -
+    exts: ".xm6"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "58 4D 36 47 44 41 54 41 20"
+      - offset: 10
+        hex: "2E"
+    source_format: "XM6 Type-G save state"
+    game: "XFBIN NUCC game data container"
+    type: "游戏数据包"
+  -
+    exts: ".xm6"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "58 4D 36 47 44 41 54 41 20"
+      - offset: 10
+        hex: "2E"
+    source_format: "XM6 Type-G save state"
+    game: "XM6 Type-G save state"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "XM6 save state"
+    type: "存档"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "YAB! Baseball game data"
+    type: "游戏数据"
+  -
+    exts: ".dat"
+    specificity: "high"
+    magic:
+      - offset: 8
+        hex: "00 00 00 00 62 31 05 00 09 00 00 00 00 20 00 00 00 09 00 00 00 00 00 00"
+    source_format: "Bitcoin Core wallet.dat file"
+    game: "Yahoo Chuzzle Puzzle"
+    type: "存档"
+  -
+    exts: ".zst"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "5A 53 4E 45 53 20 53 61 76 65 20 53 74 61 74 65 20 46 69 6C 65 20 56"
+      - offset: 26
+        hex: "1A"
+    source_format: "ZSNES Save State"
+    game: "ZOAGZIP game data format"
+    type: "游戏数据"
+  -
+    exts: ".sig"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "45 4D 53 49 88 00 00 00"
+    source_format: "a-squared Anti-Malware signature"
+    game: "ZSNES Save State"
+    type: "存档"
+  -
+    exts: ".zsg"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "5A 69 6C 6C 69 6F 6E 73 20 53 61 76 65 20 47 61 6D 65 20 46 69 6C 65 20 56 65 72 73 69 6F 6E 20"
+      - offset: 33
+        hex: "2E"
+    source_format: "Zillions of Games Solution - Saved Game"
+    game: "Zeebo game digital Signature (BREW)"
+    type: "签名"
+  -
+    exts: ".imx"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+    source_format: "iMindMap Map"
+    game: "Zillions of Games Solution - Saved Game"
+    type: "存档"
+  -
+    exts: ".sta"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "52 49 46 46"
+      - offset: 8
+        hex: "6F 61 6B 74"
+    source_format: "Action! presentation (v2.5)"
+    game: "Zoop game graphics"
+    type: "图形资源"
+  -
+    exts: ".bsz"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "50 4B 03 04"
+      - offset: 30
+        hex: "51 75 69 63 6B 2F 53 6C 6F 74 20"
+      - offset: 42
+        hex: "2E 62 73 74"
+      - offset: 67
+        hex: "42 53 54 31"
+    source_format: "bsnes saved states"
+    game: "blueMSX save State"
+    type: "存档"
+  -
+    exts: ".xml"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 22 31 2E 30 22 3F 3E"
+    source_format: "User Interface Language"
+    game: "bsnes saved states"
+    type: "存档"
+  -
+    exts: ".xml"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 22 31 2E 30 22 3F 3E"
+    source_format: "User Interface Language"
+    game: "iMindMap Map (Data)"
+    type: "思维导图"
+  -
+    exts: ".bin"
+    specificity: "high"
+    magic:
+      - offset: 6
+        hex: "07 00 07 09 54 61 54 69 63 6B 65 74 73"
+    source_format: "DINO"
+    game: "iMindMap Map (Presentations)"
+    type: "思维导图"
+  -
+    exts: ".ztq"
+    specificity: "high"
+    magic:
+      - offset: 10
+        hex: "45 45 58 51 75 65 73 74 65 72"
+    source_format: "z-Tree Questionnaire"
+    game: "v86 saved state"
+    type: "存档"
+  -
+    exts: ".sav"
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "24 46 4C 32 40 28 23 29"
+    source_format: "SPSS Data file"
+    game: "z-Tree Questionnaire"
+    type: "任务数据"
+  -
+    specificity: "high"
+    magic:
+      - offset: 0
+        hex: "45 52 46 53 53 41 56 45"
+    source_format: "EasyRecovery Saved State file"
+    game: "zBoy Saved state"
+    type: "存档"

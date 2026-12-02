@@ -1,0 +1,1129 @@
+# text_crypto.yaml — 纯文本层加密/编码/语言/Unicode 分析知识库 v2
+# 定位：详细报告中「文本分析」区块的数据源。只针对「纯文本内容」，
+#       二进制/容器层加密（ZIP-AES/RAR/PDF/7z/PGP...）走 crypto_hints.yaml。
+# v2 新增：每条加密/编码/哈希增加 decrypt（如何解密/验证，思路级）与 warning（警告）。
+#
+# 能力边界（诚实声明）：
+#   ✅ 可精确点名：编码(Base64/Hex/URL/QP)、古典密码(凯撒/ROT13/Atbash/摩斯)、
+#      哈希(MD5/SHA 族)、字符集(UTF-8/UTF-16/GBK/Latin-1...)、Unicode 块、同形字、乱码模式
+#   ⚠️ 启发式：维吉尼亚(需长文本)、单字节 XOR
+#   ❌ 不可点名：AES/DES/ChaCha20 等现代对称加密——密文与随机不可区分是密码学
+#      设计目标，无指纹可寻；只报「高熵疑似加密」，指向 crypto_hints 容器头识别。
+# 门控：仅引擎第一轮筛选未命中且 TextProbe 判定为纯文本时执行；有签名文件不跑本模块。
+# 硬约束：MiniYaml 不支持多行标量，长文本一律单行双引号。
+
+schema_version: 2.0
+module: text_crypto_forensics
+
+# ============================================================
+# 一、编码指纹（字符表 + 填充 + 长度规则，命中即高置信）
+# ============================================================
+encodings:
+  -
+    id: base64
+    name: "Base64"
+    born: "1992 (MIME, RFC 1341)"
+    char_table: "A-Z a-z 0-9 + / = (padding)"
+    detect:
+      - "可打印字符全部落在 A-Za-z0-9+/= 表内（URL-safe 变体用 -_）"
+      - "总长 % 4 == 0（去掉空白后）"
+      - "末尾 padding = 或 ==，且 = 只出现在结尾"
+      - "长度 >= 16 才有判定意义"
+    confidence: "high"
+    background: "把二进制转成 64 个可打印字符，源自 uuencode，1992 年 MIME 规范定为标准。逆向里最常见的编码层：识别它只是第一步，解出来才是内容。"
+    decrypt: "解码即还原原始字节：每 4 个字符按 6 bit 分组映射回 3 字节。验证：解出的字节再按内容特征看（可执行头/图片魔数/压缩头/是否仍是编码）——Base64 只是传输层，真正的内容在解出来之后。"
+    warning: "Base64 不是加密——任何人可逆，别把它当安全措施。它常被用于规避关键词检测（邮件附件、恶意载荷、混淆配置）；解出内容后必须按新内容继续分析，警惕多层嵌套。"
+    suggests: ["CyberChef From Base64", "解码后继续分析"]
+    risk: "LOW（编码不是加密）"
+
+  -
+    id: hex
+    name: "Hex（十六进制）"
+    born: "1960s (程序设计早期)"
+    char_table: "0-9 a-f A-F"
+    detect:
+      - "字符全部落在 0-9a-fA-F"
+      - "总长必须为偶数"
+      - "长度 >= 16 才有判定意义"
+    confidence: "high"
+    background: "每字节用两个十六进制字符表示，是十六进制转储（hexdump）与 shellcode 的常见形态。"
+    decrypt: "每两个十六进制字符还原一个字节。验证：还原后看字节内容是否为可读文本/已知魔数/另一层编码。"
+    warning: "同 Base64，只是表示法。恶意样本常见 Hex→Base64→URL 多层嵌套，必须逐层剥开再分析。"
+    suggests: ["CyberChef From Hex"]
+    risk: "LOW"
+
+  -
+    id: url_encode
+    name: "URL 百分号编码"
+    born: "1994 (RFC 1738)"
+    char_table: "% XX 与可打印 ASCII"
+    detect:
+      - "%XX 三元组出现率 >= 30%（XX 为 hex）"
+      - "无空格（或空格为 %20）"
+    confidence: "high"
+    background: "浏览器与 HTTP 表单把非 ASCII 与保留字符转成 %XX。攻击载荷（XSS/SQLi 混淆）常叠多层编码，识别后要逐层剥。"
+    decrypt: "把 %XX 还原为对应字节。注意 URL 编码可以叠加多层（%25 表示 % 本身），逐层解码直到不再变化。"
+    warning: "攻击载荷常用多层 URL 编码规避 WAF/IDS，逐层解码并留意是否出现可执行片段（脚本标签/SQL 关键字/命令）。"
+    suggests: ["CyberChef URL Decode", "注意多层嵌套"]
+    risk: "LOW（但常被用于规避检测）"
+
+  -
+    id: quoted_printable
+    name: "Quoted-Printable"
+    born: "1992 (MIME, RFC 1341)"
+    char_table: "可打印 ASCII + =XX 软换行"
+    detect:
+      - "出现 =XX（XX 为 hex）但 % 出现率低（区别于 URL 编码）"
+      - "常见于邮件头/体"
+    confidence: "medium"
+    background: "MIME 邮件对 7-bit 传输的适配编码，=XX 表示非 ASCII 字节。"
+    decrypt: "=XX 还原为对应字节；行尾 = 是软换行（拼接下一行）。"
+    warning: "多出现在邮件场景；警惕邮件附件名/头字段里的 QP 混淆。"
+    suggests: ["CyberChef From Quoted Printable"]
+    risk: "LOW"
+
+  -
+    id: uuencode
+    name: "UUencode"
+    born: "1980s (Unix 邮件传统)"
+    char_table: "A-Z a-z 0-9 与 + 空格 - _ (0x20-0x5F)"
+    detect:
+      - "首行 begin <权限> <文件名>"
+      - "每行以长度字节开头（0x20-0x5F）"
+      - "尾行 end"
+    confidence: "high（有 begin/end 头时）"
+    background: "Unix 时代把二进制编码成可打印文本邮递的标准，Base64 的前辈。"
+    decrypt: "begin 头后每行首字节为长度，其余字符 -0x20 还原位组；end 结束。"
+    warning: "老式形态但恶意样本/僵尸网络配置仍在用，还原后按二进制分析。"
+    suggests: ["CyberChef From UUencode"]
+    risk: "LOW"
+  -
+    id: base32
+    name: "Base32"
+    born: "2003 (RFC 3548; 现版 RFC 4648, 2006)"
+    char_table: "A-Z 2-7 = (padding)"
+    detect:
+      - "字符全部落在 A-Z2-7= 表内"
+      - "去空白后长度 % 8 余数属于 {0,2,4,5,7}"
+      - "长度 >= 16 才有判定意义"
+    confidence: "high"
+    background: "5 bit 一组的 Base 编码，TOTP/2FA 密钥的标准表示。字符表避开易混淆的 0/O/1/I 中大部分。"
+    decrypt: "每 8 字符按 5 bit 分组还原 5 字节；2FA 密钥场景直接用于 TOTP 计算。"
+    warning: "TOTP/2FA 密钥、恶意配置都常见；解码后按明文继续分析。"
+    suggests: ["CyberChef From Base32"]
+    risk: "LOW"
+  -
+    id: base58
+    name: "Base58"
+    born: "2009（比特币社区引入）"
+    char_table: "1-9 A-H J-N P-Z a-k m-z（去掉 0 O I l）"
+    detect:
+      - "字符全部落在 1-9A-HJ-NP-Za-km-z 表内（无 0OIl）"
+      - "长度 >= 16"
+    confidence: "high"
+    background: "比特币地址/编码的字符表，刻意去掉易混淆的 0/O/I/l，双击选择友好。"
+    decrypt: "58 进制还原字节；检查前缀（比特币地址等）与钱包场景。"
+    warning: "加密货币地址（含混淆场景）；解码后检查前缀与用途。"
+    suggests: ["CyberChef From Base58"]
+    risk: "LOW"
+  -
+    id: html_entity
+    name: "HTML 实体编码"
+    born: "1990s（HTML 2.0 起，万维网早期）"
+    char_table: "& #数字; 或 &字母;"
+    detect:
+      - "&#数字; 或 &amp; &lt; 等实体出现率 >= 10%"
+    confidence: "high"
+    background: "HTML 用实体表示保留字符与不可见字符（&lt; &gt; &amp; &#x3C;）。XSS 载荷与钓鱼链接的经典混淆层。"
+    decrypt: "实体还原为对应字符；审查解出后是否出现 <script> 等脚本标签。"
+    warning: "XSS 绕过、邮件钓鱼链接混淆常用；解码后重点找脚本标签与可执行上下文。"
+    suggests: ["CyberChef From HTML Entity", "解码后查 script 标签"]
+    risk: "LOW（但常作 Web 攻击规避手段）"
+  -
+    id: js_escape
+    name: "JS 字符串转义"
+    born: "1995（JavaScript 语言内置机制）"
+    char_table: "\\xXX / \\uXXXX"
+    detect:
+      - "\\x[0-9a-f]{2} 或 \\u[0-9a-f]{4} 出现率 >= 10%"
+    confidence: "high"
+    background: "JavaScript 字符串里的十六进制/Unicode 转义。恶意 JS 用它隐藏字符串，配合 eval 动态执行。"
+    decrypt: "转义序列还原为字符；审查是否出现 eval/document.write 等高危函数。"
+    warning: "恶意 JS 的 eval 混淆核心手法；还原后找高危函数与外部请求地址。"
+    suggests: ["CyberChef From JS Escaped", "还原后查 eval"]
+    risk: "LOW-MEDIUM"
+  -
+    id: sql_hex
+    name: "SQL 十六进制字符串"
+    born: "SQL 数据库引擎特性（1970s SQL 起源）"
+    char_table: "0x[0-9a-f]+"
+    detect:
+      - "0x 开头的连续 hex 串占文本比例 >= 30%"
+    confidence: "medium"
+    background: "SQL 支持 0x 前缀十六进制字符串字面量。SQL 注入绕过 WAF 关键词过滤的常用手法（把关键字转 hex）。"
+    decrypt: "0x 串还原为 ASCII；审查是否出现 UNION/SELECT/DROP 等关键字。"
+    warning: "SQLi 绕过场景；解出 UNION/SELECT/DROP 即高危漏洞探测信号。"
+    suggests: ["还原后查 SQL 关键字"]
+    risk: "LOW（但涉及数据库时意味着高危漏洞探测）"
+
+# ============================================================
+# 二、古典密码（频率/字符表/结构检测，可精确点名）
+# ============================================================
+classical_ciphers:
+  -
+    id: caesar
+    name: "凯撒密码"
+    born: "古罗马（凯撒用于军事通信，传统位移 3）"
+    detect:
+      - "输入以字母为主（字母占比 >= 80%）"
+      - "对 26 个位移逐一算与英文频率分布的相关/卡方，最佳位移相关度 >= 0.75 判定命中"
+      - "位移 13 = ROT13（见下条）"
+    confidence: "high"
+    background: "字母表整体位移 N 的替换密码。因只有 25 种可能，任何频率分析都能秒破——它存在的意义是历史与 CTF 教学，不是安全。出处：苏维托尼乌斯《罗马十二帝王传》记载凯撒以位移 3 与部下通信。"
+    decrypt: "26 种位移逐一试（或频率分析自动找：英文 e 最高频，取密文最高频字母与 e 的差值即位移）。工具类别：CyberChef Caesar Brute Force。"
+    warning: "无任何安全性，纯教学/历史。密文背后才是分析对象——解出内容后要看它是什么（命令/配置/线索），凯撒本身只是障眼层。"
+    suggests: ["显示位移与解密预览"]
+    risk: "LOW（无安全性）"
+
+  -
+    id: rot13
+    name: "ROT13"
+    born: "1980s (Usenet 时代)"
+    detect:
+      - "凯撒检测的最佳位移恰为 13"
+      - "自逆：加密=解密，常用于遮挡剧透而非保密"
+    confidence: "high"
+    background: "位移 13 的凯撒特例，因 13*2=26 而自逆。1980-90 年代 Usenet 新闻组用来遮挡剧透与冒犯内容。"
+    decrypt: "对同一文本再跑一次 ROT13 即还原（自逆）。"
+    warning: "Usenet 时代的剧透遮挡，现代见它 = 几乎肯定是故意藏信息（CTF/隐藏消息）。"
+    suggests: ["直接反转显示"]
+    risk: "LOW"
+
+  -
+    id: atbash
+    name: "Atbash（字母表反转）"
+    born: "公元前（希伯来圣经时代）"
+    detect:
+      - "输入以字母为主"
+      - "A<->Z, B<->Y 反转后文本频率分布显著改善（相关度 >= 0.75）"
+    confidence: "medium"
+    background: "字母表首尾对调的最古老替换密码，希伯来字母在圣经文本中即已出现（耶利米书中的示沙克/巴比伦）。"
+    decrypt: "A↔Z、B↔Y 逐字母反转即可还原（自逆）。"
+    warning: "希伯来文的原版是字母表顺序反转；英文版同样是 26 种以内的平凡变换，解出内容才是重点。"
+    suggests: ["显示反转预览"]
+    risk: "LOW"
+
+  -
+    id: morse
+    name: "摩斯电码"
+    born: "1830s（塞缪尔·摩斯 / 阿尔弗雷德·维尔）"
+    detect:
+      - "非空白字符中 . 与 - 合计占比 >= 90%"
+      - "token 长度以 1-4 为主（字母），5-6 为数字，词间用空格或 / 分隔"
+      - "出现标准 SOS 序列（...---...）可立即定案"
+    confidence: "high"
+    background: "1830-40 年代电报通信的点划编码，人类历史上第一种实用的电子通信编码。SOS（...---...）1912 年后成为国际标准遇险信号。如今多出现在 CTF 与音频频谱图隐藏信息里。"
+    decrypt: "点划查表解码：. 与 - 的间隔是字符内分隔，空格分隔字母，/（或长空格）分隔单词。SOS=...---... 立即定案。"
+    warning: "摩斯常藏在音频频谱/波形里（CTF 高频考点）——音频场景要提示用户查频谱图；解码后内容可能是下一步线索。"
+    suggests: ["解码显示", "音频场景查频谱图"]
+    risk: "LOW"
+
+  -
+    id: vigenere
+    name: "维吉尼亚密码"
+    born: "1553（贝拉索 Bellaso 提出；19 世纪误归维吉尼亚）"
+    detect:
+      - "纯字母文本，长度 >= 200（长文本分支：IC/Kasiski 可靠）"
+      - "纯字母文本，60 <= 长度 < 200（短文本分支：走 vigenere_short 特化管线，见模块十三）"
+      - "重合指数 IC 落在 [0.038, 0.05]（英文单表 IC≈0.066，随机≈0.038）"
+      - "用 Kasiski 检验 / IC 分块估计密钥长度（仅长文本可靠）"
+    confidence: "medium（长文本 IC 可靠；短文本 60-200 走特化算法：L>=90 且 K<=4 实验室全对，K=6 部分命中降级）"
+    background: "多表替换密码，用关键词循环决定每位位移。1553 年吉奥万·巴蒂斯塔·贝拉索发表，19 世纪被错误归功于布莱斯·德·维吉尼亚。三百年间被称为「不可破解的密码」，直到 1863 年 Kasiski 发表破解法。"
+    decrypt: "Kasiski 检验找重复片段间隔的公约数估密钥长度 → 按密钥长度分列 → 每列是凯撒，用频率分析逐列找位移 → 拼出密钥 → 解密。工具类别：CyberChef Vigenère Decode / dCode。"
+    warning: "密钥长度未知时是启发式；长文本（>=200）走 IC/Kasiski，短文本（60-200）走特化管线并有三态输出（完全命中/部分命中/置信度不足），L<60 直接置信度不足——这不是算法失败，是短文本信息极限（香农）。解出文本仍可能被二次加密（多层密码），注意继续分析。"
+    suggests: ["估计密钥长度并尝试", "CyberChef Vigenère Decode"]
+    risk: "LOW"
+
+  -
+    id: xor_single
+    name: "单字节 XOR"
+    born: "20 世纪（经典混淆/早期加密）"
+    detect:
+      - "字节熵高（>= 0.9 归一化）但存在大量可打印字节候选"
+      - "对 256 个 key 逐一遍历，解密后可打印率 >= 95% 且频率分布像自然语言的 key 命中"
+      - "输入长度 >= 32 才有意义"
+    confidence: "medium（启发式）"
+    background: "每个字节与单一 key 异或。实现极简，是 CTF 最经典的「加密」，本质是加法密码的二进制版——单字节 key 256 种穷举即破。多字节重复 key 是它的升级（Vigenère 的二进制版）。"
+    decrypt: "256 个 key 穷举，看哪个解出可打印文本（可打印率 + 词频评分）；多字节重复 key 先 Kasiski 找周期再按列做单字节 XOR。工具类别：CyberChef XOR Brute Force。"
+    warning: "本质是加法密码，256 种穷举即破，不是安全方案；但它在恶意软件混淆里真实存在——解密后可能是 shellcode/配置/命令，必须继续分析。"
+    suggests: ["输出命中 key 与解密预览"]
+    risk: "LOW（256 种穷举）"
+
+# ============================================================
+# 三、哈希指纹（长度 + 字符表即定，不依赖内容）
+# ============================================================
+hashes:
+  -
+    id: md5
+    name: "MD5"
+    born: "1992 (RFC 1321, Ron Rivest)"
+    regex: "^[0-9a-f]{32}$"
+    background: "输出固定 32 位十六进制。1996 年发现碰撞理论漏洞，2011 年 RFC 6151 明确不再用于安全用途，但文件校验与老系统仍在用。"
+    decrypt: "哈希不可逆——没有「解密」只有「验证」：对候选原文重算 MD5 比对。弱口令可走字典/彩虹表（工具类别：hashcat、在线彩虹表，仅限授权环境）。"
+    warning: "MD5 已碰撞，不可作安全凭据、签名或完整性保证；哈希值是内容的指纹，不是内容本身——报告里看到 32 位 hex 先确认是哈希还是普通 Hex 编码。"
+    risk: "MEDIUM（碰撞可伪造）"
+  -
+    id: sha1
+    name: "SHA-1"
+    born: "1995 (NIST, FIPS 180-1)"
+    regex: "^[0-9a-f]{40}$"
+    background: "40 位十六进制。2017 年 SHAttered 攻击实现首个公开碰撞，Git 等仍在用但逐步迁移。"
+    decrypt: "同 MD5：重算比对验证；弱口令字典攻击（授权环境）。"
+    warning: "2017 年已实现公开碰撞（SHAttered），证书/签名场景不可用；文件校验（Git）仍在但逐步迁移。"
+    risk: "MEDIUM（已碰撞）"
+  -
+    id: sha256
+    name: "SHA-256"
+    born: "2001 (NIST, FIPS 180-2, SHA-2 家族)"
+    regex: "^[0-9a-f]{64}$"
+    background: "64 位十六进制。SHA-2 家族当前最普及成员，比特币地址、证书签名、文件校验都在用。目前无有效攻击。"
+    decrypt: "不可逆，只能重算比对验证；无可行破解路径（非弱口令场景）。"
+    warning: "安全的指纹——看到 64 位 hex 先确认用途：文件校验值 / 下载完整性 / 内容标识，哈希本身不泄露内容。"
+    risk: "LOW（安全）"
+  -
+    id: sha512
+    name: "SHA-512"
+    born: "2001 (NIST, FIPS 180-2, SHA-2 家族)"
+    regex: "^[0-9a-f]{128}$"
+    background: "128 位十六进制，SHA-2 家族 64 位字长成员，速度在 64 位平台上优于 SHA-256。"
+    decrypt: "同 SHA-256：重算比对，无破解路径。"
+    warning: "与 SHA-256 同族，注意与「128 字符长 Hex 编码」区分（内容不同）。"
+    risk: "LOW"
+  -
+    id: bcrypt
+    name: "bcrypt"
+    born: "1999 (OpenBSD, Niels Provos & David Mazières)"
+    regex: "^\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}$"
+    background: "基于 Blowfish 的密码哈希，内建盐与成本因子（$2a$10$ 中的 10）。慢哈希设计的代表，现代口令存储标准之一。"
+    decrypt: "不可逆；验证=带同盐同成本因子重算。弱口令可字典攻击（工具类别：hashcat，授权环境），成本因子越高越慢。"
+    warning: "出现在报告里 = 很可能来自口令数据库/配置文件，提示敏感信息暴露风险；$2a$/$2b$/$2y$ 前缀差异影响兼容性。"
+    risk: "LOW（用于口令存储合理）"
+  -
+    id: argon2
+    name: "Argon2"
+    born: "2015 (PHC 竞赛冠军, 2017 RFC 9106)"
+    regex: "^\\$argon2(id|i|d)\\$"
+    background: "内存硬哈希，2015 年密码哈希竞赛冠军。抗 GPU/ASIC 暴力破解设计，现代系统逐步采用。"
+    decrypt: "不可逆；验证=同参数重算。内存硬特性使字典攻击成本极高。"
+    warning: "内存参数（m=）泄露设计意图；出现在非口令场景（如密钥派生）属正常。"
+    risk: "LOW"
+
+# ============================================================
+# 四、字符集识别（字节模式 + 合法性校验）
+# ============================================================
+charsets:
+  -
+    id: ascii
+    name: "ASCII"
+    detect: "全部字节 < 0x80"
+    note: "纯英文/数字/符号的最简形态，无多字节"
+  -
+    id: utf8
+    name: "UTF-8"
+    detect: "BOM EF BB BF 或有合法多字节序列：首字节 C2-DF 后跟 1 个 80-BF；E0-EF 后跟 2 个；F0-F4 后跟 3 个；且全部序列合法"
+    note: "现代默认编码。无 BOM 时靠模式合法性判断。含 CJK 时首字节 E4-E9 常见"
+  -
+    id: utf16le
+    name: "UTF-16LE"
+    detect: "BOM FF FE，或字节对中大量 00 与 ASCII 交替"
+    note: "Windows 原生文本编码；00 密度高是它区别于 UTF-8 的硬特征"
+  -
+    id: utf16be
+    name: "UTF-16BE"
+    detect: "BOM FE FF，或 ASCII 后跟 00 交替"
+    note: "大端序，Java 字符串与旧 Mac 文本常见"
+  -
+    id: gbk
+    name: "GBK"
+    detect: "非合法 UTF-8 且存在大量双字节：首字节 81-FE，次字节 40-FE（排除 7F）"
+    note: "GB2312 的超集（微软 1993 扩展），中文 Windows 事实标准；与 UTF-8 的判别靠「UTF-8 合法性校验失败 + GBK 双字节特征」"
+  -
+    id: latin1
+    name: "Latin-1 / ISO-8859-1"
+    detect: "字节 C0-FF 出现但 UTF-8 合法性校验失败且无双字节 GBK 特征"
+    note: "西欧单字节编码；UTF-8 被它误读是经典乱码源头（æ–‡ 等）"
+
+# ============================================================
+# 五、Unicode 块知识（码位区间 → 语言/用途）
+# ============================================================
+unicode_blocks:
+  -
+    block: "CJK 统一表意文字"
+    range: "U+4E00 - U+9FFF"
+    note: "中日韩共用汉字区。字面完全相同但含义随语言而异的字符集中在此，是「看起来一样、其实是不同码位」的重灾区"
+  -
+    block: "CJK 扩展 A"
+    range: "U+3400 - U+4DBF"
+    note: "生僻汉字扩展区，正常文本极少出现"
+  -
+    block: "平假名"
+    range: "U+3040 - U+309F"
+    note: "日文音节文字（かな），语法助词用"
+  -
+    block: "片假名"
+    range: "U+30A0 - U+30FF"
+    note: "日文外来语/拟声词用"
+  -
+    block: "西里尔字母"
+    range: "U+0400 - U+04FF"
+    note: "俄语/保加利亚等斯拉夫语言。与拉丁字母存在大量视觉同形（а о е с р х）——安全上最高危的混淆来源。APT 场景：俄语系攻击组织（Turla/APT28/Sandworm 等）样本的字符串、注释、C2 域名、互斥体命名常含西里尔字母；检测到西里尔字符时建议按明文/编码（Base64 等）路径继续分析，不启用古典密码破译（俄语凯撒实战样本趋近于零），重点排查恶意样本内嵌标识"
+  -
+    block: "希腊字母"
+    range: "U+0370 - U+03FF"
+    note: "数学符号常用区；α ο 与拉丁 a o 部分同形"
+  -
+    block: "全角形式"
+    range: "U+FF00 - U+FFEF"
+    note: "CJK 排版的全角字母数字（ａｂｃ １２３）。复制粘贴来源的典型痕迹，也是混淆手段"
+  -
+    block: "拉丁扩展"
+    range: "U+00C0 - U+00FF"
+    note: "西欧带音符字母；也是 UTF-8 被单字节误读后乱码的主要落点"
+  -
+    block: "阿拉伯文"
+    range: "U+0600 - U+06FF"
+    note: "从右向左书写"
+  -
+    block: "希伯来文"
+    range: "U+0590 - U+05FF"
+    note: "从右向左书写"
+  -
+    block: "数学运算符"
+    range: "U+2200 - U+22FF"
+    note: "≠ ≤ ∞ 等；混淆场景偶尔混入肉眼难辨的数学同形符"
+  -
+    block: "CJK 兼容表意"
+    range: "U+F900 - U+FAFF"
+    note: "与 CJK 主区码位重复的表意字符——同一汉字两个码位，检测特征字可揭示来源"
+
+# ============================================================
+# 六、同形字表（confusable，U+ 码位级。视觉相似 ≠ 相同码位）
+# 用途：发现「看起来正常的文本里藏着不同码位」——变量名混淆、钓鱼域名、隐藏信息
+# 检测规则：统计文本各 Unicode 块分布，若 ASCII 文本混入西里尔/希腊/全角，
+#           按本表列出具体码位替换
+# ============================================================
+confusables:
+  -
+    group: "a 族"
+    members:
+      - {char: "a", cp: "U+0061", block: "基本拉丁"}
+      - {char: "а", cp: "U+0430", block: "西里尔"}
+      - {char: "ａ", cp: "U+FF41", block: "全角"}
+      - {char: "α", cp: "U+03B1", block: "希腊"}
+    warning: "变量名/URL/口令混淆高发——攻击者用它注册视觉相同域名、混淆标识符、藏隐藏消息"
+  -
+    group: "o 族"
+    members:
+      - {char: "o", cp: "U+006F", block: "基本拉丁"}
+      - {char: "о", cp: "U+043E", block: "西里尔"}
+      - {char: "ｏ", cp: "U+FF4F", block: "全角"}
+      - {char: "ο", cp: "U+03BF", block: "希腊"}
+    warning: "数字 0 与 o 之外最常见的肉眼混淆；域名与口令场景重点提示"
+  -
+    group: "e 族"
+    members:
+      - {char: "e", cp: "U+0065", block: "基本拉丁"}
+      - {char: "е", cp: "U+0435", block: "西里尔"}
+      - {char: "ｅ", cp: "U+FF45", block: "全角"}
+    warning: "英文词内混入极难察觉，变量名混淆常用"
+  -
+    group: "c 族"
+    members:
+      - {char: "c", cp: "U+0063", block: "基本拉丁"}
+      - {char: "с", cp: "U+0441", block: "西里尔"}
+      - {char: "ｃ", cp: "U+FF43", block: "全角"}
+    warning: "钓鱼域名注册常利用此族与 c 的视觉一致性"
+  -
+    group: "p 族"
+    members:
+      - {char: "p", cp: "U+0070", block: "基本拉丁"}
+      - {char: "р", cp: "U+0440", block: "西里尔"}
+      - {char: "ｐ", cp: "U+FF50", block: "全角"}
+    warning: "与 c 族并称西里尔混淆双雄；示例：раssword 首字母即西里尔 р"
+  -
+    group: "x 族"
+    members:
+      - {char: "x", cp: "U+0078", block: "基本拉丁"}
+      - {char: "х", cp: "U+0445", block: "西里尔"}
+      - {char: "ｘ", cp: "U+FF58", block: "全角"}
+    warning: "小写 x 的混淆，标识符/密钥串场景留意"
+  -
+    group: "1 / l 族"
+    members:
+      - {char: "1", cp: "U+0031", block: "数字"}
+      - {char: "l", cp: "U+006C", block: "基本拉丁"}
+      - {char: "１", cp: "U+FF11", block: "全角"}
+      - {char: "I", cp: "U+0049", block: "基本拉丁大写"}
+    warning: "l 与 1 在等宽字体下几乎无差；凭证/密钥抄写错源"
+  -
+    group: "0 / o 族"
+    members:
+      - {char: "0", cp: "U+0030", block: "数字"}
+      - {char: "o", cp: "U+006F", block: "基本拉丁"}
+      - {char: "０", cp: "U+FF10", block: "全角"}
+      - {char: "о", cp: "U+043E", block: "西里尔"}
+    warning: "凭证/密钥抄写错源；0 与 o 混淆可致密钥失效或录入错误"
+  -
+    group: "H 族"
+    members:
+      - {char: "H", cp: "U+0048", block: "基本拉丁大写"}
+      - {char: "Н", cp: "U+041D", block: "西里尔"}
+      - {char: "Ｈ", cp: "U+FF28", block: "全角"}
+    warning: "大写字母混淆；域名与标识符场景注意"
+
+confusable_overall_warning: "同形字是安全混淆的经典手段：钓鱼域名（视觉相同的字母替换）、变量名混淆（标识符替换使代码审查失效）、隐藏信息（看似正常的文本里藏着另一层内容）。检出混入码位 ≠ 恶意，但必须提示用户逐位核对；攻击者常只替换一两个字符，肉眼几乎无法发现。"
+
+# ============================================================
+# 七、乱码模式（mojibake，编码错读特征）
+# ============================================================
+mojibake_patterns:
+  -
+    id: utf8_as_latin1
+    name: "UTF-8 被 Latin-1 误读"
+    pattern: "UTF-8 字节 C2-DF 被当成 Ã-ß；典型产出 æ–‡ (中) çš„ (的) ä¸- (一)"
+    detect: "出现 Ã© Ã¤ æ ± ç 等「拉丁扩展 + 无意义组合」高频串"
+    fix: "字节原样转 Latin-1 -> UTF-8"
+    warning: "乱码可能是无意的编码错读，也可能是故意伪装的隐藏层——修复后内容才是分析对象"
+  -
+    id: utf8_as_gbk
+    name: "UTF-8 被 GBK 误读"
+    pattern: "UTF-8 字节对在 GBK 下组成汉字；典型产出 鎴戠殑 杩欐槸 缃戠粶（我是/这是/网络 的错读）"
+    detect: "出现 鎴 鐨 杩 缃 缁 娑 璐 等 GBK 生僻区高频字"
+    fix: "字节原样转 GBK -> UTF-8"
+    warning: "工具只给修复方向、不自动转换（取证原则：不改内容）"
+  -
+    id: gbk_as_utf8
+    name: "GBK 被 UTF-8 误读"
+    pattern: "GBK 双字节多为非法 UTF-8 序列，解码直接失败，产出大量 U+FFFD 替换符"
+    detect: "U+FFFD（�）占比 >= 1%"
+    fix: "按 GBK 重读"
+    warning: "替换符大量出现 = 原始数据可能已损坏或被截断，注意完整性"
+  -
+    id: double_utf8
+    name: "双重 UTF-8（字节被二次编码）"
+    pattern: "UTF-8 字节再次按 UTF-8 编码，产出 3-4 字节的乱码"
+    detect: "乱码本身是合法 UTF-8，但内容是奇怪汉字（如 鈥 锟）"
+    fix: "字节解码一次 UTF-8，再解码一次"
+    warning: "多层编码常见于数据管道错误或故意混淆"
+  -
+    id: latin1_as_utf8
+    name: "Latin-1 被 UTF-8 误读"
+    pattern: "Latin-1 字节 C0-FF 单独出现即非法 UTF-8，被替换符吞掉"
+    detect: "� 与可读文本混合"
+    fix: "按 Latin-1 重读"
+    warning: "同上，注意完整性"
+
+# ============================================================
+# 八、语言启发式（字符集 + 码位分布 + 常见词，非官方 NLP）
+# ============================================================
+languages:
+  -
+    id: english
+    name: "英语"
+    detect: "字符集 ASCII 或 Latin-1；空格分词后词长 2-10 为主；常见词 the/of/and 高频"
+    confidence: "medium（纯字符集无法 100% 定语言，词频表辅助）"
+  -
+    id: chinese
+    name: "中文（简体/繁体）"
+    detect: "CJK 主区占比 >= 60%"
+    confidence: "high（字符集即定）"
+  -
+    id: japanese
+    name: "日语"
+    detect: "CJK + 平假名 U+3040-309F 或片假名 U+30A0-30FF 混排"
+    confidence: "high（假名是硬特征）"
+  -
+    id: korean
+    name: "韩语"
+    detect: "谚文音节 U+AC00-D7AF 占比 >= 50%"
+    confidence: "high"
+  -
+    id: russian
+    name: "俄语"
+    detect: "西里尔 U+0400-04FF 占比 >= 60%"
+    confidence: "high"
+  -
+    id: mixed_confusable
+    name: "同形字混淆文本"
+    detect: "ASCII 为主但混入西里尔/希腊/全角同形字符（见 confusables 表）"
+    confidence: "high"
+    note: "这不是一种语言，而是一种「伪装」——提示用户逐位检查码位"
+
+
+# ============================================================
+# 九、协议与结构标记（非编码，但逆向高价值，命中即提示）
+# ============================================================
+protocol_markers:
+  -
+    id: pem
+    name: "PEM 证书/密钥"
+    born: "1993（RFC 1421，早期加密标准）"
+    detect:
+      - "出现 -----BEGIN <名称>----- 头且对应 -----END 尾"
+    confidence: "high"
+    background: "PEM 是 DER 二进制证书/密钥的 Base64 文本封装。出现即高价值目标——私钥/证书/公钥。"
+    decrypt: "Base64 解出 DER；可用标准工具解析证书链。"
+    warning: "私钥文件是高价值机密——出现此文本即提示该文件极其重要，禁止外泄。"
+    risk: "LOW（文件本身无害，但属于核心机密）"
+  -
+    id: jwt
+    name: "JWT（JSON Web Token）"
+    born: "2015（RFC 7519）"
+    detect:
+      - "三段式 xxx.yyy.zzz，每段字符 A-Za-z0-9_- 且无填充"
+      - "每段长度 >= 8"
+    confidence: "high"
+    background: "Header.Payload.Signature 三段 Base64URL。会话令牌/API 鉴权的事实标准。"
+    decrypt: "Base64URL 解码 Header 与 Payload（中间段无签名保护）；验证签名。"
+    warning: "会话令牌篡改/伪造身份；检查 Header 的 alg 字段是否被改成 none（CVE-2015-9235 等）。"
+    risk: "MEDIUM（若签名校验不严则高危）"
+
+# ============================================================
+# 十、变形文本标记（启发式）
+# ============================================================
+misc_markers:
+  -
+    id: leet
+    name: "Leet speak（1337）"
+    born: "1980s（黑客 BBS 文化）"
+    detect:
+      - "数字 4/3/7/1/0 出现率异常高且可按 4=A 3=E 7=T 1=L 0=O 还原"
+    confidence: "low（启发式）"
+    background: "黑客 BBS 时代的文字变形文化，数字替换字母。口令变形与绕过简单关键词过滤的常用手段。"
+    decrypt: "数字还原为字母；与弱口令字典比对。"
+    warning: "口令变形场景；还原后按明文或弱口令字典比对。"
+    risk: "LOW"
+
+# ============================================================
+# 十一、知识库（报告「┌ 知识库 ─」块的内容源）
+# 渲染规则：引擎命中某加密/编码/哈希后，按 id 查本表输出知识库块。
+#          applies_to 表示一条知识库服务多个检测 id（如 QP/UU 合并条目）。
+# ============================================================
+knowledge_base:
+  -
+    id: caesar
+    title: "凯撒密码"
+    born: "古罗马 —— 凯撒用于军事通信，传统位移 3"
+    principle: "字母表整体位移 N；仅 25 种可能，频率分析秒破"
+    motive: "现代实战中，不仅用于初级 WAF 绕过或 CTF 教学，更常见于 C2 远控的简单回传技术（Exfiltration）。攻击者用它快速混淆窃取的内部凭证、IP 坐标或用户敏感数据，试图在流量审计中「隐身」。真实样本中若出现，通常暗示：1. 攻击链的最外层伪装；2. 脚本小子或自动化工具生成的低级载荷；3. 内网横向移动时的轻量级通信。"
+    cases: "公元 1 世纪：高卢战争期间，凯撒使用位移 3 传递军情；现代 CTF：几乎成为每场 CTF 比赛的签到题（Misc 类）。"
+    defense: "危险程度：低（易于解密）/ 敏感程度：取决于明文！直接使用本工具解密预览，检查明文内容。若明文含 IP、URL、个人信息（PII）、账号密码，请立即视为「高危信息泄漏」，并阻断任何可能的外联请求。"
+    risk: "LOW"
+  -
+    id: confusable
+    title: "同形字混淆（Homoglyph）"
+    born: "Unicode 多语种共存时代；IDN 国际化域名普及后泛滥"
+    principle: "视觉相似的字符来自不同 Unicode 块，码位不同（a U+0061 vs а U+0430）"
+    motive: "身份伪装：用西里尔字母 а(U+0430) 替代拉丁 a(U+0061)，伪造逼真的钓鱼域名（如 gооgle.com）劫持流量；审查绕过：利用 Unicode 双向文本算法（Bidi）隐藏恶意逻辑；变量投毒：在供应链攻击中替换开源库标识符，静默劫持下游代码。"
+    cases: "2000 年代初 IDN 同形字钓鱼攻击泛滥，浏览器厂商被迫引入 Punycode 显示策略；2021 年 Trojan Source（CVE-2021-42574）：仅靠插入不可见的 Unicode 字符就能让编译器执行不可见恶意代码，波及 Python/C++/Rust 等整个开源生态；现代 npm/PyPI 投毒：同形字替换包名诱导下载恶意依赖。"
+    defense: "危险程度：中等 —— 文本被混淆，人眼无法直接感知，但本身不具备代码结构。切勿在未经审查的代码仓库、数据库配置中直接运行含有此类字符的文本；可用 Unicode 规范化（NFKC）剥离同形字符后复查；若文本位于 URL、代码变量名或配置文件中，一律视为「恶意混淆」，立即进行逐字节十六进制审查。"
+    risk: "MEDIUM"
+  -
+    id: base64
+    title: "Base64（编码）"
+    born: "1992（MIME, RFC 1341），源自 uuencode"
+    principle: "二进制 → 64 个可打印字符，每 4 字符还原 3 字节"
+    motive: "邮件传输二进制的历史需求；现代攻击者常用它规避关键词检测（恶意载荷/配置/凭证回传的传输层）。"
+    cases: "WannaCry 等勒索软件载荷的 Base64 传输；恶意宏里利用 Base64 混淆 PowerShell 脚本。"
+    defense: "危险 LOW（可逆），但敏感程度看明文 —— 解出内容后必须继续分析，警惕多层嵌套（如 Base64 套 Base64）。"
+    risk: "LOW"
+  -
+    id: hex
+    title: "Hex（十六进制）"
+    born: "1960s 程序设计早期"
+    principle: "每字节两个 hex 字符，偶数长"
+    motive: "常作为 shellcode/固件的文本表示；恶意文档与 PowerShell 脚本常用 hex 混淆（一条命令藏整个载荷）。"
+    cases: "恶意邮件附件的 hex 编码脚本；C2 配置的 hex 存储。"
+    defense: "还原后看魔数/可读性；与 MD5 的 32 位 hex 区分（哈希不可逆，编码可逆）。"
+    risk: "LOW"
+  -
+    id: url_encode
+    title: "URL 百分号编码"
+    born: "1994（RFC 1738）"
+    principle: "%XX 表示非 ASCII/保留字节"
+    motive: "WAF/IDS 绕过 —— 攻击载荷叠多层 URL 编码逃避检测。"
+    cases: "Log4Shell 利用的编码混淆载荷；XSS/SQLi 的 %00 截断与双层编码。"
+    defense: "逐层解码直到不再变化；留意解出后是否出现脚本标签/SQL 关键字/系统命令。若解出 URL，请谨慎访问。"
+    risk: "LOW-MEDIUM"
+  -
+    id: rot13
+    title: "ROT13（编码/古典密码）"
+    born: "1980s（Usenet 社区）"
+    principle: "字母表位移 13，自逆（13×2=26）"
+    motive: "论坛防剧透/冒犯内容遮挡；现代多为故意隐藏信息。"
+    cases: "Usenet 传统；CTF 签到题常客。"
+    defense: "自逆，直接使用本工具再跑一次即可还原。"
+    risk: "LOW"
+  -
+    id: atbash
+    title: "Atbash（古典密码）"
+    born: "公元前（希伯来圣经时代）"
+    principle: "字母表首尾对调（A↔Z, B↔Y）"
+    motive: "最古老的替换密码；常用于宗教文本中隐藏地名或敏感词。"
+    cases: "圣经《耶利米书》中的「示沙克」（Sheshach = 巴比伦）；现代英语 CTF 变体。"
+    defense: "A↔Z 逐字母反转，自逆。"
+    risk: "LOW"
+  -
+    id: morse
+    title: "摩斯电码（Morse）"
+    born: "1830s（摩斯/维尔）"
+    principle: "点划编码，1-4 点划=字母，5-6=数字，SOS=...---..."
+    motive: "音频/频谱隐写 —— 藏进波形肉眼不可见；CTF 常客。"
+    cases: "二战通信传统；CTF 音频频谱图考点。"
+    defense: "音频场景请务必查频谱图；文本场景直接查表解码。"
+    risk: "LOW"
+  -
+    id: vigenere
+    title: "维吉尼亚密码（Vigenère）"
+    born: "1553（贝拉索 Bellaso 发表；19 世纪被错误归功于布莱斯·德·维吉尼亚）"
+    principle: "关键词循环位移的多表替换密码：密钥第 j 位决定所有位置 i≡j(mod K) 的凯撒位移。密钥长度 K 决定分列结构——K 个独立凯撒列，这是所有破解法的数学根基"
+    motive: "对抗频率分析 —— 单表替换的字母频率指纹被多表循环打散，曾三百年号称「不可破解的密码」。现代实战中它几乎不提供任何安全性，但仍在三类场景出现：1. CTF 与教学（Misc 签到题）；2. 恶意样本的轻量混淆层（攻击者用它藏命令/配置，意图只是绕过自动化扫描）；3. 老式军事/政治通信的考古样本。看到它不要兴奋——解出后的明文才是分析对象，它只是障眼层"
+    cases: "1553 贝拉索发表，19 世纪误归维吉尼亚；1863 年 Kasiski 发表重复片段间隔破解法，终结「不可破解」神话；美国内战时期联邦军曾使用维吉尼亚类密码（据传，部分密报存于国会图书馆）；现代 CTF：Misc 类高频考点"
+    defense: "长文本（>=200）：Kasiski 找密钥长 → 分列 → 每列凯撒频率分析。短文本（60-200）：引擎走短文本特化管线（K 综合排序+分列枚举+质量门+容器共识），三态输出——完全命中（置信度 92%）、部分命中（92%×共识列比例，如 5/6≈78%，报告可疑列位置）、置信度不足（L<60 或未过质量门，不做无意义盲猜）。危险程度：低（古典密码无安全性）/ 敏感程度：取决于明文。解出后若明文含 IP/URL/凭证，按高危信息泄漏处置。注意：解出文本可能仍是二次加密（多层密码），继续分析"
+    risk: "LOW"
+  -
+    id: xor_single
+    title: "单字节 XOR"
+    born: "20 世纪（经典混淆手段）"
+    principle: "每字节异或单 key，穷举仅有 256 种可能"
+    motive: "恶意软件配置/载荷混淆的真实常用手段（C2 通信）。"
+    cases: "多款勒索软件家族的配置 XOR 混淆。"
+    defense: "256 key 穷举看可打印率（本工具已内置该能力）；多字节重复 key 先 Kasiski 找周期。"
+    risk: "LOW"
+  -
+    id: md5
+    title: "MD5（哈希算法）"
+    born: "1992（RFC 1321, Rivest）"
+    principle: "32 位 hex 指纹，不可逆（设计上单向）"
+    motive: "旧系统误当安全哈希；攻击者伪造碰撞文件。"
+    cases: "2011 RFC 6151 弃用声明；碰撞攻击演示（不同文件同 MD5）。"
+    defense: "不可逆只能重算比对；弱口令字典（授权环境）；绝对不可作签名/凭据。"
+    risk: "MEDIUM"
+  -
+    id: sha1
+    title: "SHA-1（哈希算法）"
+    born: "1995（NIST FIPS 180-1）"
+    principle: "40 位 hex，不可逆"
+    motive: "旧签名/校验仍在用；攻击者利用碰撞伪造签名。"
+    cases: "2017 SHAttered 首个公开碰撞（两个不同 PDF 同 SHA-1）。"
+    defense: "迁移 SHA-256；重算比对。"
+    risk: "MEDIUM"
+  -
+    id: sha256
+    title: "SHA-256（哈希算法）"
+    born: "2001（NIST FIPS 180-2）"
+    principle: "64 位 hex，不可逆，目前无有效攻击"
+    motive: "完整性校验/下载指纹；攻击者替换文件需同步改哈希。"
+    cases: "比特币地址派生；软件发行校验。"
+    defense: "重算比对；哈希是指纹不是内容。"
+    risk: "LOW"
+  -
+    id: sha512
+    title: "SHA-512（哈希算法）"
+    born: "2001（SHA-2 家族）"
+    principle: "128 位 hex，64 位平台更快"
+    motive: "同 SHA-256，用于强哈希场景。"
+    cases: "高安全完整性校验。"
+    defense: "重算比对。"
+    risk: "LOW"
+  -
+    id: bcrypt
+    title: "bcrypt（密钥派生/哈希）"
+    born: "1999（OpenBSD）"
+    principle: "Blowfish 派生，内建盐+成本因子（$2a$10$）"
+    motive: "口令存储标准；攻击者常窃取泄露库里的哈希串。"
+    cases: "历史口令泄露库中的 bcrypt 串；成本因子设计对抗暴力。"
+    defense: "同盐同参数重算验证；弱口令字典（授权环境）；出现即提示口令泄露风险。"
+    risk: "LOW"
+  -
+    id: argon2
+    title: "Argon2（密钥派生）"
+    born: "2015（PHC 冠军，RFC 9106）"
+    principle: "内存硬哈希，抗 GPU/ASIC 暴力破解"
+    motive: "现代口令存储/密钥派生。"
+    cases: "PHC 竞赛；现代新系统逐步采用。"
+    defense: "同参数重算验证。"
+    risk: "LOW"
+  -
+    id: mojibake
+    title: "乱码（Mojibake）"
+    born: "编码错读现象，Unicode 时代高发"
+    principle: "字节被错误字符集解读（UTF-8→Latin-1/GBK）"
+    motive: "无意的数据管道错误；或者故意的伪装（把密文伪造成乱码）。"
+    cases: "GBK/UTF-8 互换的中文乱码；攻击者把 Base64 伪装成乱码。"
+    defense: "按字节原样重读（工具只给方向，不自动转）；乱码修复后的内容才是分析对象。"
+    risk: "LOW"
+  -
+    id: base32
+    title: "Base32（编码）"
+    born: "2003（RFC 3548；现版 RFC 4648, 2006）"
+    principle: "字符表 A-Z 2-7，= 填充"
+    motive: "TOTP/OTP 密钥、少见混淆。"
+    cases: "2FA 密钥展示；恶意配置的 Base32 编码。"
+    defense: "解码后按明文继续分析。"
+    risk: "LOW"
+  -
+    id: base58
+    title: "Base58（编码）"
+    born: "2009（比特币社区引入）"
+    principle: "字符表去 0OIl（防混淆）"
+    motive: "比特币地址。"
+    cases: "加密货币地址（含混淆场景）。"
+    defense: "解码后检查前缀，注意与钱包地址区分。"
+    risk: "LOW"
+  -
+    id: html_entity
+    title: "HTML 实体编码"
+    born: "1990s 万维网早期"
+    principle: "&#xx; / &amp; 形式"
+    motive: "XSS 绕过、邮件钓鱼混淆。"
+    cases: "邮件钓鱼的 HTML 实体混淆链接；XSS payload 编码。"
+    defense: "解码后审查是否出现脚本标签（<script>）。"
+    risk: "LOW"
+  -
+    id: js_escape
+    title: "JS 字符串转义"
+    born: "JavaScript 语言内置机制"
+    principle: "\\x41 / \\u0041 形式"
+    motive: "JS 混淆（隐藏恶意字符串）。"
+    cases: "恶意 JS 的 eval 混淆（加密字符串执行）。"
+    defense: "解码后查看是否存在高危函数（eval, document.write）。"
+    risk: "LOW-MEDIUM"
+  -
+    id: sql_hex
+    title: "SQL 十六进制字符串"
+    born: "SQL 数据库引擎特性"
+    principle: "0x... 形式"
+    motive: "SQLi 绕过（绕过关键词过滤器）。"
+    cases: "SQL 注入的 hex 绕过 WAF。"
+    defense: "解码后审查是否出现 UNION, SELECT, DROP 等关键字。"
+    risk: "LOW"
+  -
+    id: pem
+    title: "PEM 证书/密钥"
+    born: "1993（RFC 1421）"
+    principle: "-----BEGIN ...----- 头；DER→Base64"
+    motive: "证书/私钥/公钥文件识别（高价值目标）。"
+    cases: "渗透测试窃取的私钥文件；恶意软件通信证书。"
+    defense: "出现此文本即提示：该文件极其重要，禁止外泄。"
+    risk: "LOW"
+  -
+    id: jwt
+    title: "JWT（JSON Web Token）"
+    born: "2015（RFC 7519）"
+    principle: "三段式 xxx.yyy.zzz，Base64URL 编码"
+    motive: "会话令牌篡改，伪造身份。"
+    cases: "会话令牌；alg=none 攻击历史（CVE-2015-9235 等）。"
+    defense: "检查 Header 的 alg 字段是否被改成 none；验证签名。"
+    risk: "MEDIUM"
+  -
+    id: leet
+    title: "Leet speak（1337）"
+    born: "1980s 黑客 BBS 文化"
+    principle: "数字替换字母（4=A 3=E 7=T）"
+    motive: "口令变形、绕过简单的关键词过滤。"
+    cases: "口令字典规则的 leet 变形。"
+    defense: "还原字母后按明文或弱口令字典比对。"
+    risk: "LOW"
+  -
+    id: qp_uu
+    title: "Quoted-Printable / UUencode"
+    born: "早期邮件协议（1990s）"
+    principle: "=XX 或字符偏移编码"
+    applies_to: [quoted_printable, uuencode]
+    motive: "邮件场景传输二进制；老式恶意载荷载体。"
+    cases: "老式电子邮件病毒；邮件附件中的混淆脚本。"
+    defense: "解码后检查附件魔数或脚本特征。"
+    risk: "LOW"
+
+
+# ============================================================
+# 十二、英文可读性评分（Readability）——「什么叫可读、什么叫不可读」
+# 范围：仅 ASCII 拉丁字母文本。非英文语言由字符集/U+ 检测先拦截，
+#       引导到对应语言模块；只有拉丁字母落入本漏斗。
+# 理念：不内置词典，只内置统计矩阵（几 KB）：频率/元音/连缀/结构。
+# 管线：凯撒/ROT13/Atbash 试错必须先于可读性评分——
+#       凯撒密文对频率相关是位移敏感（实测相关 -0.21），
+#       先解密再评分；命中凯撒后对解密文本评分。
+# v3 关键设计：分词层（分割符探测）+ 边界统计（剥分割符文本鲁棒性）
+#       —— 不搞二极管：分割符/隐含边界识别后置信度分级输出。
+# 阈值：must_calibrate，实测样本见 verify_readability_v3.py
+# ============================================================
+readability:
+  enabled: true
+  score_range: "0-100（>=60 可读 / 30-59 弱可读 / <30 极低）"
+  too_short: "字母数 < 4 走短文本兜底，不评分"
+  # ---------- 分词层：分割符探测（先于一切统计） ----------
+  # 单词可能被 . _ - , | ; : / \ 空格等分割，也可能完全无分割。
+  # 引擎必须知道「词被什么分割了」，而不是假定只有空格。
+  tokenization:
+    delimiters: "空格 _ - . , | ; : / \\ tab"
+    probe_rule: "该字符出现次数 / 字母数 > 5% 且分段 >= 3 且平均段长 2-14 才认定分割符"
+    exclusions: "= + / 不参与（Base64/URL 场景由编码检测先行拦截，避免 = 填充符被当分割符）"
+    note: "句号陷阱：正常英文句号密度 < 0.5%，'the.quick.brown.fox' 的 . 密度 23% —— 阈值 5% 区分两者"
+    modes:
+      - "delimiter:空格 —— 常规文本"
+      - "delimiter:_ - . , | 等 —— snake_case/kebab/点分/CSV 风格，按该分割符分词重估，结构不扣分"
+      - "boundary-implied —— 无分割但词尾+词首边界统计吻合，疑似分割符被移除，置信度降级"
+      - "none —— 无分割且边界不吻合，按原始串统计"
+  # ---------- 边界统计（无分割文本的唯一希望） ----------
+  boundary_stats:
+    head_top: "t s a c b p m d f h（词首 TOP10）"
+    tail_top: "e s d t n y r l f o（词尾 TOP10）"
+    rule: "无分割全小写文本：词尾高频字母后接词首高频字母 = 候选边界；候选密度 >= 0.5（候选数 / 期望词数，期望词长 4.7）判定为疑似剥分割符"
+    note: "例如 thequickbrownfoxjumpsoverthelazydog：e|q n|f s|o r|t e|l y|d 六处边界命中，密度高"
+    confidence: "medium —— 结构异常扣分减半，报告提示「疑似分割符被移除，不可解读置信度降级」"
+  # ---------- 短文本降权（避免短样本暴论） ----------
+  short_text:
+    threshold: "字母数 < 60 进入短样本模式"
+    rule: "频率相关只对软异常（0.60-0.92）降权一半；硬异常（< 0.60）不降权——系统性偏离短样本也救不回"
+    rationale: "30 字母真实英文频率相关天然只有 0.6（噪声），但随机串/Base64 相关 -0.3 是硬异常；降权若对硬异常生效，随机串会从 0 升到 30 误报弱可读"
+  features:
+    -
+      id: letter_freq_corr
+      name: "字母频率拟合（ETAOIN 分布）"
+      weight: "最强 —— Base64/哈希/随机的均匀分布唯一可靠特征"
+      rule: "Pearson 相关 < 0.60 扣 40（硬，不降权）；< 0.85 扣 25（短样本降为 12）；< 0.92 扣 10（短样本降为 5）"
+      note: "正常英文相关 > 0.90；凯撒密文对该指标位移敏感（相关可低至 -0.2），故凯撒检测先行"
+    -
+      id: vowel_ratio
+      name: "元音比例"
+      expected: "38.1%（A+E+I+O+U 标准频率之和）"
+      rule: "硬异常 < 25% 或 > 60% 扣 25；软异常 < 32% 或 > 46% 扣 10"
+    -
+      id: consonant_cluster
+      name: "词内辅音簇（word-internal）"
+      rule: ">= 6 连扣 25；5 连扣 12（合法词上限：strengths/sixths）；4 连扣 6"
+      note: "必须按词边界算——跨词拼接会造出假簇（runs+through → s+thr）；分割符分词后天然满足"
+    -
+      id: bad_bigram
+      name: "极低频连缀（word-internal）"
+      table: "jq jx qx qv qz xq vq jv wq wx zq xz zx jh qj wz wv vx zw"
+      rule: "每个 -8，上限 -24"
+      note: "不加 zz/jj/qq/vv/xx——pizza/jazz 等合法词含 zz，会误报"
+    -
+      id: good_bigram
+      name: "高频连缀覆盖率（word-internal）"
+      table: "th he in er an re on at en nd ti es or te of ed is it al ar"
+      rule: "覆盖率 < 10% 扣 15；< 16% 扣 8；正常英文 ≈ 25-35%"
+    -
+      id: structure
+      name: "结构特征"
+      rule: "无分割符 + 无空格长串(>12 非驼峰) 扣 20（边界隐含扣 10，有分割符不扣）；异常单字母词(仅 a/I 合法) 扣 10；平均词长 > 8 扣 5"
+  verdict:
+    readable: "可读（自然英语）"
+    weak: "弱可读（混合/异常结构）"
+    unreadable: "极低（非自然语言）"
+  confidence:
+    high: "有明确分割符且分词后统计正常 / 无分割且统计硬异常"
+    medium: "boundary-implied（疑似分割符被移除）——不可解读置信度降级，避免二极管暴论"
+  warning_text: "该文本缺乏自然语言的统计学特征，大概率是：令牌/密钥片段、加密或哈希的字符串化、无意义数据。不建议对无统计意义的文本盲猜解密——解密结果无统计学意义，请结合文件来源（内存 dump、抓包、进程环境）做上下文物证审查。"
+  report_example:
+    - "可读性     极低（评分 12/100）"
+    - "           · 字母频率偏离英语分布（相关 0.31）"
+    - "           · 词内辅音簇异常：连续 4 个辅音（shsj）"
+    - "           · 元音比例失衡：30%（正常英语 ≈ 38%）"
+    - "           · 结构异常：长度 13，无空格，非驼峰"
+  report_example_delimiter:
+    - "可读性     可读（评分 78/100）· 置信度：高"
+    - "           · 检测到分割符「.」（占比 23%），已按该分隔符分词重估"
+    - "           · 字母频率偏离英语分布（相关 0.61，短样本降权）"
+  report_example_boundary:
+    - "可读性     弱可读（评分 54/100）· 置信度：中"
+    - "           · ⚠ 疑似分割符被移除：词尾+词首边界统计吻合，不可解读置信度降级"
+    - "           · 无分割符但边界统计吻合（密度 75%），按隐含词边界轻判"
+
+# ============================================================
+# 十三、维吉尼亚短文本特化检测（vigenere_short）——填补 IC 缺口
+# 定位：IC/Kasiski 可靠区间是 L >= 200；本模块覆盖 60 <= L < 200 的
+#       「IC 失灵带」。算法 = K 综合排序 + 主层分列枚举 + 质量门 + 容器共识。
+# 实验来源：六轮演进（vig_test → vig_compare → vig_calib_experiment），
+#   样本 K∈{3,4,6} × L∈{60,90,120} × 随机密钥 + 随机负样本：
+#   - L>=90 且 K<=4：实验室全对（key/blue/qwer 完全恢复）
+#   - K=6 L=90~120：5/6 列对（oratge→orange），降级为「部分命中」
+#   - L=60：信息极限（每列 10-20 字符做不了统计），一律「置信度不足」
+#   - 随机负样本：误报 0/3（容器共识 + 质量门双重拦截）
+# 门控：仅纯字母文本且 60 <= L < 200 时启用；L>=200 走 IC 长文本管线；
+#       L<60 直接置信度不足（香农极限，不做无意义盲猜）。
+# 硬约束：MiniYaml 不支持多行标量，长文本一律单行双引号。
+# 阈值：must_calibrate —— 下列数值基于简化打分器（频率+trigram+48 常见词），
+#       接真实 NLP 模块后必须重标；结构不变。
+# ============================================================
+vigenere_short:
+  enabled: true
+  scope: "纯字母文本，60 <= L < 200（L>=200 走 IC/Kasiski；L<60 直接置信度不足）"
+  # ---------- 管线（顺序执行） ----------
+  pipeline:
+    -
+      step: "K 综合排序"
+      detail: "① 粗筛：对 K=1..8，密文按 i mod K 分 K 列，每列独立枚举 26 位移凯撒打分（col_score：频率卡方+元音比，顺序无关），取列最高分 × 样本量惩罚 w=min(1, 列样本数/15) → 列分加权平均 → 取 top-4 K。② 精排：对 top-4 K 各跑主层，按 (top1 得分 + gap×3) 综合排序。样本量惩罚防「高 K 占便宜」：K 越大每列样本越少，列最高分越易碰巧虚高"
+    -
+      step: "主层分列枚举"
+      detail: "对每个候选 K：按 i mod K 分 K 列；每列枚举 26 位移取 top-m（K<=4 用 m=4，K>=5 用 m=3）；组合 m^K 个候选密钥，全段解密后 nlp_score（频率+trigram+常见词+元音）打分，取 top-3。组合剪枝把 26^K 爆炸压到 m^K（K=6,m=3 仅 729）"
+    -
+      step: "容器共识验证"
+      detail: "A=头部/B=尾部/C=中段三容器，W=min(30, L/3)，各容器独立枚举（列 top-2 + 组合 2^K），容器段全段打分取 top1 密钥，循环右移 phase%K 位反推全局密钥，与主层 top-3 候选集比对，汉明距离 <= max(1, K//3) 记一票；>=2 容器投票通过。关键：容器必须独立枚举（不能拿主层候选自证——循环论证会让错误密钥自洽，实测 ao 案例即此陷阱）"
+    -
+      step: "质量门"
+      detail: "通过条件：(容器共识 >= 2 且 得分 >= 52) 或 (得分 >= 55 且 gap >= 3.0)。gap 门单独可放行（实测 K=3 L=120 共识仅 1 但 gap=9.0，高分+大差距即真英文信号）；两道门是 OR 关系"
+  # ---------- 信号定义（引擎按 id 取值） ----------
+  signals:
+    -
+      id: gap
+      name: "top1-top2 得分差距"
+      role: "主判别器（自然语言 vs 伪英文）"
+      formula: "gap = Score(top1 候选密钥) - Score(top2 候选密钥)"
+      evidence: "实测真英文 4.6-9.1；伪英文/随机 0.1-3.1 —— 分得极干净"
+      threshold: ">= 3.0"
+      note: "比绝对得分鲁棒：不同长度得分基线不同，但 gap 是相对的"
+    -
+      id: col_consensus
+      name: "列共识数"
+      role: "部分命中的列级度量（报告「可疑列」的数据源）"
+      formula: "每列 top-1 位移与主层密钥对应位移一致计数；K=6 时 5/6 = 一列噪声"
+      evidence: "K=6 L=90~120 实测 oratge/orange 5 列一致、1 列被噪声带偏"
+      threshold: ">= K-1 为高置信；< K-1 且 >= 2 容器投票为部分命中"
+    -
+      id: score_abs
+      name: "绝对得分"
+      role: "基础质量线（防「一致但错」）"
+      evidence: "成功案例 >= 54.3；伪英文一致案例（ao）仅 37.9-42.4；随机文本 41.8-53.7"
+      threshold: ">= 52（配合共识）/ >= 55（配合 gap）"
+    -
+      id: poisson_tail
+      name: "泊松尾概率（多重比较校正）"
+      role: "随机误报概率估计 —— 「这个得分是随机碰出来的概率」"
+      formula: "对打分分布做正态近似：P(score >= S | 随机) = 1 - Phi((S - mu)/sigma)；mu/sigma 由负样本集标定；Bonferroni 校正：P_bonf = min(1, P × N)，N = 候选密钥数（m^K）；P_bonf < 0.01 才允许高置信输出"
+      calibration:
+        source: "poisson_calib.py：40 个随机字母串（L 60/90/120/200 均匀），K=3 全段枚举 26^3 取 top1 得分"
+        mu: 42.4
+        sigma: 1.7
+        p95: 44.9
+        p99: 45.7
+        max_observed: 45.7
+        note: "简化打分器标定值。随机 top1 连 46 都破不了，质量门 52 天然远高于 p99 —— 这是负样本 0 误报的数学原因。接真实 NLP 模块后必须重跑本标定（mu/sigma 会变，结构不变）"
+  # ---------- 三态输出（报告模板，TUI 风格） ----------
+  output_states:
+    -
+      state: "完全命中"
+      cond: "质量门通过且列共识 == K"
+      confidence: "92%（稳健基础置信度，策略性保守锁定）"
+      report: "[破解状态] 完全命中（K 列密钥全部达成共识）│[密钥预览] <密钥> │[解密预览] <明文前 60 字符>...（可读性高）│[置信度] 92% │[防御指令] 明文高可读，结合文件上下文复核最终结论"
+    -
+      state: "部分命中"
+      cond: "质量门通过但列共识 < K（如 K=6 时 5/6）"
+      confidence: "92% × 共识列数/总列数（5/6 ≈ 76.7% ≈ 78%）"
+      report: "[破解状态] 部分命中（K 列密钥中 <n> 列达成共识）│[密钥预览] ora?ge -> 疑似 orange │[解密预览] the secret... is hidden...（可读性高）│[可疑列] 第 <j> 列（位移候选竞争：+11 得分 52.1 vs +7 得分 49.8，gap 仅 2.3）│[置信度] 78%（存在 1 列频率噪声，未达到全局 NLP 阈值）│[防御指令] 明文具备高可读性，但存在单列误差，建议结合文件上下文验证"
+      suspect_col_rule: "报告「可疑列」：该列 top-1 与 top-2 位移得分差最小者；逆向用户可凭上下文猜该位字母"
+    -
+      state: "置信度不足"
+      cond: "未过质量门，或 L < 60，或 K 无候选"
+      confidence: "不足"
+      report: "[定性结论] 疑似维吉尼亚，但短文本信息量不足，无法可靠解算 │[置信度] 不足（未达到全局 NLP 阈值，gap=<x> < 3.0）│[建议] 提供更长密文样本，或结合文件来源上下文人工研判"
+      note: "L<60 是香农极限（每列样本不足），不做无意义盲猜；这是正确行为不是失败"
+  # ---------- 引擎实现注意 ----------
+  engine_notes:
+    - "K 上限 8；L<60 直接跳过本模块（返回置信度不足）"
+    - "m=4 时 K=6 组合 4096，Kotlin 毫秒级无压力；K>=5 可降 m=3 控算力"
+    - "容器独立枚举是验证层成立的前提——绝不能用主层候选自证（循环论证陷阱，实测 ao 案例）"
+    - "降级链：完全命中 > 部分命中 > 置信度不足；K=6 的 5/6 位必须输出「疑似 + 近似密钥」，不硬报错也不静默"
+    - "泊松尾概率与阈值全部 must_calibrate：接真实 NLP 模块后重标 mu/sigma/52/55/3.0，结构不变"
+  # ---------- 报告渲染样例（引擎输出参考，TUI 风格） ----------
+  report_sample: "════ 密码学分析 · 维吉尼亚（短文本特化）════ │[定性结论] 该密文经自然语言检测模块分析，疑似为【维吉尼亚密码】加密 │[算法披露] ByteForensic 引擎自研「多模块交叉采样计算」：K 综合排序 + 分列枚举 + 组合剪枝 + 容器共识，不依赖本地词库，纯统计与 NLP 打分 │[密钥长度预估] K = 3（主候选）│[分列枚举状态] 容器 A/B/C 交叉采样完成 │[组合打分器] 命中 3^3 组合空间 │[偏置共识] 已通过（多容器位移偏差容忍度 ±1）│[解密明文预览] THE QUICK BROWN...（已触发自然语言高可读性验证）│[置信度] 92%（多重比较校正 · 泊松尾概率 p<0.01）│⚠ 重要声明：短文本存在天然多解性（数学巧合），解密结果不代表 100% 原始明文，务必结合样本上下文来源复核 │[免责声明] 本模块为纯离线扩展，不破坏原始文件，结果仅供高级参考"
+  report_sample_partial: "════ 密码学分析 · 维吉尼亚（部分命中）════ │[破解状态] 部分命中（6 列密钥中 5 列达成共识）│[密钥预览] ora?ge -> 疑似 orange │[解密预览] the secret... is hidden...（可读性高）│[可疑列] 第 4 列（位移候选 +11 得分 52.1 vs +7 得分 49.8，gap 仅 2.3）│[置信度] 78%（92% × 5/6；存在 1 列频率噪声，未达全局 NLP 阈值）│[防御指令] 明文具备高可读性，但存在单列误差，建议结合文件上下文验证 |[免责声明] 纯离线扩展，不破坏原始文件，结果仅供高级参考"
+
+# ============================================================
+# 模块十四 pinyin_short —— 拼音文本维吉尼亚/凯撒破译（中文特化）
+# 第四轮扩展实验：正样本 36/36、负样本 0/9、gap 32-92（英文 4-9）
+# 触发链：英文可读性低分 → 拼音工业特征过滤(O(n)) → 音节合法性预检 → 破译
+# ============================================================
+pinyin_short:
+  enabled: true
+  scope: "纯 ASCII 拉丁字母文本；仅当英文可读性打分判定「非自然英文」后触发。拼音工业特征过滤器 O(n) 零负担；命中音节语法检验后才付出破译算力。"
+  # ---------- 六步管线 ----------
+  pipeline:
+    - step: "工业特征过滤"
+      detail: "拼音字母频率与英文差异极大（n=15.1/e=10.5/i=12.4 vs 英文 e=12.7/t=9.1/a=8.2），v 近零（ü 转写）。仅当英文可读性低分时进入，O(n) 频率比较，主路径零负担。"
+    - step: "音节合法性预检"
+      detail: "标准声韵搭配表（约 430 音节：21 声母×韵母 + 零声母 + y/w/yu 特殊 + 空韵 zhi/chi/shi/ri/zi/ci/si）DP 贪心切分。覆盖率 <0.5 直接判「非拼音」，不付任何破译算力。"
+    - step: "K 估计（音节复核版）"
+      detail: "逐 K=1..8：各列 26 位移 col_score（真实拼音频率表）取最优 → 拼回整段 → 音节覆盖率打分。K 正确时拼回必 100% 覆盖（决定性信号）；仅作排序参考，不作剪枝依据。"
+    - step: "主层分列枚举"
+      detail: "动态 m：K=1→26 / K=2→10 / K=3→8 / K=4→6 / K>=5→5；组合 m^K 全段 pinyin_score。列内乱序导致频率判别弱，小 K 大 m 兜底正确位移（K=3 正确位移曾排第 6）。"
+    - step: "爬山修正"
+      detail: "对主层 top1 近似密钥逐列尝试 26 位移，保留提升音节覆盖率的替换（救回 K=6 短列剪枝丢失：brange→orange）。"
+    - step: "质量门"
+      detail: "score>=70 且 gap>=5.0。真拼音 87-116 vs 随机 21-53（判别空间 2-4 倍）；gap 32-92 vs 英文 4-9（判别力 6-10 倍）。"
+  # ---------- 信号 ----------
+  signals:
+    - id: "syllable_cover"
+      name: "音节覆盖率"
+      role: "主判别器（硬约束）"
+      detail: "真拼音恒 1.00；随机/英文/base64 全部 <0.05。约 430 合法音节白名单 DP 切分，确定性规则。"
+    - id: "gap_pinyin"
+      name: "top1-top2 得分差"
+      role: "区分度信号"
+      detail: "真拼音 32.4-92.0；随机 1.4-16.7。远超英文 gap（4-9），拼音破译判别力比英文强 6-10 倍。"
+    - id: "freq_pinyin"
+      name: "拼音频率卡方"
+      role: "列级弱判别"
+      detail: "n/e/i/a 高频、v 近零（ü 转写）。真实频率表（n=15.1/e=10.5/i=12.4）必须语料统计校准——手拍表导致列级判别失效（正确位移排第 6 被剪枝）。"
+    - id: "pinyin_word"
+      name: "常见拼音词"
+      role: "词级加分"
+      detail: "de/le/yi/shi/zhe/ge/ren/wo/ni/ta/you/bu/zai/men/zhong/guo... 需在完整音节切分内命中。"
+  # ---------- 三态输出 ----------
+  output_states:
+    - state: "完全命中"
+      cond: "score>=70 且 gap>=5.0"
+      confidence: "95%（实验 36/36 正样本全中，0/9 负样本误报；K<=4 L>=40 即 100%）"
+      report: "[定性结论] 疑似【拼音文本 · 维吉尼亚/凯撒加密】│[音节合法率] 100% │[解密明文预览] NIHAOSHIJIE... │[转写提示] 疑似「你好世界...」，同音候选存在，请结合上下文 │[置信度] 95%"
+    - state: "部分命中"
+      cond: "密钥还原但 1-2 位偏差（如 birthdzi→birthday），或覆盖率 0.7-1.0"
+      confidence: "70-90%"
+      report: "[定性结论] 疑似拼音密文，密钥部分还原 │[近似密钥] BIRTHDZI（第 8 位存疑，疑似 Y）│[音节覆盖率] 0.9X │[置信度] 78% │[防御指令] 结合文件上下文验证；若明文含凭证视为高危泄漏"
+      suspect_col_rule: "报告「可疑列」：该列 top1-top2 得分差最小者；可凭上下文猜该位字母"
+    - state: "置信度不足"
+      cond: "L<40 或未过质量门"
+      confidence: "不足"
+      report: "[定性结论] 疑似拼音结构，但文本过短或特征不足 │[置信度] 不足 │[建议] 提供更长样本，或按编码（Base64 等）路径继续分析"
+      note: "L<40 不做无意义盲猜（无统计学意义）；短文本拼音多解性由同音字转写体现"
+  # ---------- 引擎实现注意 ----------
+  engine_notes:
+    - "拼音破译 = 维吉尼亚管线完全复用，只换打分器（pinyin_score 替代 nlp_score）——验证了 language_model 可插拔接口设计。"
+    - "音节合法性是确定性硬约束（约 430 合法音节），比英文 trigram 统计约束强一个量级：随机文本在音节切分面前几乎 100% 露馅。"
+    - "真实拼音频率表（n=15.1/e=10.5/i=12.4）与手拍估计差异巨大，必须语料统计校准——第一版手拍表导致列级判别失效。"
+    - "K 估计用「列最优位移拼回整段 + 音节覆盖率」而非纯列打分：K 正确时拼回必然 100% 覆盖，拼音独有的决定性信号。"
+    - "ü 在 j/q/x 后简写为 u：音节库必须同时收录 jv/ju 两种形式，否则真实文本 ju/qu/xu 全部切分失败（覆盖率 0.07 事故根因）。"
+    - "ü 在 n/l 后保留（nü/lü）；零声母 yu/yue/yuan/yun 单独收录；空韵 zhi/chi/shi/ri/zi/ci/si 必须显式入表。"
+    - "负样本：随机 0/5、英文维吉尼亚密文 0/2、base64 样 0/2 全拒——英文密文在拼音打分器下得分 36，永不误报。"
+    - "K=8 L=120 时部分命中（birthday→birthdzi 第 8 位偏差）：降级链输出「疑似 + 近似密钥」，不硬报错也不静默。"
+    - "爬山修正救回 K=6 短列场景（L=60 每列仅 10 字符，正确位移被 m=3 剪掉；brange→orange）。"
+    - "阈值 must_calibrate：70/5.0 基于本实验打分器，接入真实引擎 NLP 模块后重标（结构不变）。"
+  # ---------- 实验数据 ----------
+  experiment:
+    round: 4
+    pos_samples: 36
+    pos_hits: 36
+    neg_samples: 9
+    neg_false: 0
+    k_spectrum: "K=1/3/4/5/6/7/8 全对（K=8 一例部分命中 birthdzi→birthday）"
+    short_text: "L=40/50/60 K<=4 全部 100%"
+    score_true: "87.1-116.4"
+    score_random: "20.9-52.6"
+    gap_true: "32.4-92.0"
+    gap_random: "1.4-16.7"
+    calibration_note: "must_calibrate：接入真实引擎后重标 70/5.0 阈值与频率表"
+  # ---------- 报告渲染样例 ----------
+  report_sample: "════ 密码学分析 · 拼音（中文特化）════ │[定性结论] 该密文经工业特征过滤，疑似为【拼音文本 · 维吉尼亚/凯撒加密】 │[算法披露] 复用维吉尼亚多模块交叉采样管线，仅替换语言模型为拼音音节合法性打分（声韵搭配表约 430 音节） │[音节合法率] 100%（硬约束，DP 贪心切分） │[密钥长度预估] K = 3（主候选）│[分列枚举状态] 动态 m=8 覆盖 │[爬山修正] 已收敛 │[解密明文预览] NIHAOSHIJIE...（音节全覆盖 + 常见词命中）│[转写提示] 疑似「你好世界...」，同音候选存在，请结合上下文 │[置信度] 95%（实验 36/36 正样本，0/9 负样本误报）│[免责声明] 本模块纯离线扩展，不破坏原始文件；同音字转写存在多解，结果仅供高级参考"
+  report_sample_partial: "════ 密码学分析 · 拼音（部分命中）════ │[定性结论] 疑似拼音密文，密钥部分还原 │[近似密钥] BIRTHDZI（第 8 位存疑，疑似 Y）│[解密预览] ...（音节覆盖率 0.9X）│[置信度] 78% │[防御指令] 明文具拼音特征但存在单列误差，建议结合文件上下文验证；若明文含个人信息/凭证，视为高危信息泄漏"

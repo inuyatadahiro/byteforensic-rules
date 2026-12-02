@@ -1,0 +1,7730 @@
+formats:
+- id: 3000001
+  key: fpx_00e41194e44b
+  name: "II - THE\tSidmon 2.0 Module sound file"
+  exts: []
+  mime: ''
+  magic:
+  - offset: 58
+    hex: 53 49 44 4D 4F 4E 5C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000002
+  key: fpx_0bf88912fc95
+  name: 203        Linuxdoom save
+  exts: []
+  mime: ''
+  magic:
+  - offset: 24
+    hex: 4C 78 44 5C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Doom 存档，id 1993 年《DOOM》关卡存档；记录玩家状态/地图进度；出现在 Doom 安装目录/doom 玩家存档；FPS 存档格式鼻祖，还原玩家进度与关卡状态。
+- id: 3000003
+  key: fpx_fed467daeb09
+  name: Photoshop filter plug-in
+  exts:
+  - 8bf
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4D 5A
+  - offset: 3
+    hex: '00'
+  - offset: 5
+    hex: 00 00 00 04 00 00 00 FF FF 00 00 B8 00 00 00 00 00 00 00 40
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Photoshop 插件/动作/画笔：8BF 滤镜/ATN 动作/ABR 画笔；出现在 Photoshop 插件目录；识别处理工具链，图像真实性鉴定（合成/滤镜痕迹）。
+- id: 3000004
+  key: fpx_57be96ec0d03
+  name: Adlib Tracker II instrument bank (with macro)
+  exts:
+  - a2w
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 5F
+  - offset: 2
+    hex: 32 69 6E 73 62 61 6E 6B 5F 77 2F 6D 61 63 72 6F 73 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000005
+  key: fpx_825c8a1d3708
+  name: X-Plane Aircraft
+  exts:
+  - acf
+  mime: ''
+  magic:
+  - offset: 32
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00
+  - offset: 150
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: X-Plane 飞行模拟（1995 起 Laminar Research）；.acf 飞机/气动文件；出现在 X-Plane 安装目录；提取飞机模型与气动参数，模拟飞行模组。
+- id: 3000006
+  key: fpx_35eb0537227f
+  name: X-Plane Airfoils
+  exts:
+  - afl
+  mime: ''
+  magic:
+  - offset: 1
+    hex: 0D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: X-Plane 飞行模拟（1995 起 Laminar Research）；.acf 飞机/气动文件；出现在 X-Plane 安装目录；提取飞机模型与气动参数，模拟飞行模组。
+- id: 3000007
+  key: fpx_ed70deb39fc1
+  name: Sierra AGI music format
+  exts:
+  - agi
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 08 00
+  - offset: 9
+    hex: '00'
+  - offset: 14
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Sierra On-Line 冒险游戏音频，1980s 金版系列（King's Quest/Police Quest）数字音频/音乐；DOS 游戏音效早期代表；出现在老冒险游戏安装目录；分析可识别游戏与版本，游戏考古/盗版鉴定相关。
+- id: 3000008
+  key: fpx_2e905200374d
+  name: Amazon Kindle Page Number index
+  exts:
+  - apnx
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 01 00 01
+  - offset: 12
+    hex: 7B 22 63 6F 6E 74 65 6E 74 47 75 69 64 22 3A 22
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000009
+  key: fpx_63dd05aae16e
+  name: ACE compressed archive
+  exts:
+  - ace
+  mime: ''
+  magic:
+  - offset: 3
+    hex: 00 00
+  - offset: 7
+    hex: 2A 2A 41 43 45 2A 2A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ACE 压缩格式，WinAce 1999 年发布，压缩率高但闭源；2000s 初网络分发常用；出现在老压缩包；分析需专用工具，已停止维护的格式常被恶意利用（WinAce
+    曾爆 RCE 漏洞 CVE-2018-20250）。
+- id: 3000010
+  key: fpx_3fda5cfd83a2
+  name: ARJ compressed archive (multi volume 0x14)
+  exts:
+  - arj
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 60 EA
+  - offset: 8
+    hex: '14'
+  - offset: 10
+    hex: '02'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ARJ 压缩格式，Robert Jung 1990s 开发；90 年代 DOS 时代与 ZIP/RAR 三分天下；出现在老软件分发/BBS 时代存档；分析需专用解压，内含文件清单可还原归档内容。
+- id: 3000011
+  key: fpx_4cf3dca19ace
+  name: ARJ compressed archive (standard)
+  exts:
+  - arj
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 60 EA
+  - offset: 6
+    hex: '01'
+  - offset: 10
+    hex: '02'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ARJ 压缩格式，Robert Jung 1990s 开发；90 年代 DOS 时代与 ZIP/RAR 三分天下；出现在老软件分发/BBS 时代存档；分析需专用解压，内含文件清单可还原归档内容。
+- id: 3000012
+  key: fpx_06661d0e03ae
+  name: ARJZ compressed archive
+  exts:
+  - arj
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 60 EA
+  - offset: 5
+    hex: '33'
+  - offset: 10
+    hex: '02'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ARJ 压缩格式，Robert Jung 1990s 开发；90 年代 DOS 时代与 ZIP/RAR 三分天下；出现在老软件分发/BBS 时代存档；分析需专用解压，内含文件清单可还原归档内容。
+- id: 3000013
+  key: fpx_c67b61acd485
+  name: B1 compressed archive
+  exts:
+  - b1
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 62 31 3A
+  - offset: 6
+    hex: 76 3A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: B1 压缩，2011 年捷克开发者开源，面向移动设备，支持多卷/加密；出现在移动端分享；分析可还原多卷归档。
+- id: 3000014
+  key: fpx_a7015b275a2c
+  name: C64 Archiver archive
+  exts:
+  - car
+  mime: ''
+  magic:
+  - offset: 1
+    hex: C3 36 34 C1 52 43 48 49 56 45
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000015
+  key: fpx_80b03ffd7898
+  name: LHARC/LZARK compressed archive (generic)
+  exts:
+  - lzh
+  - lha
+  mime: ''
+  magic:
+  - offset: 2
+    hex: 2D 6C 68
+  - offset: 6
+    hex: 2D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: LHA/LHARC 压缩，Haruyasu Yoshizaki 1988 年开发；日本互联网 90 年代默认压缩格式；出现在日系老软件/同人资源；分析可还原归档文件，日文编码文件名需注意
+    Shift-JIS。
+- id: 3000016
+  key: fpx_61a6f941b1e3
+  name: NSIS compressed archive
+  exts:
+  - nsis
+  mime: ''
+  magic:
+  - offset: 1
+    hex: 00 00 00 EF BE AD DE 4E 75 6C 6C 73 6F 66 74 49 6E 73 74
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: NSIS 安装包，Nullsoft 2000 年开源；Windows 免费软件安装包事实标准；出现在几乎所有 Windows 免费软件；分析可提取安装脚本（.nsi
+    编译后为字节码）与内嵌文件，恶意安装包分析常见目标。
+- id: 3000017
+  key: fpx_09ac48e3ad47
+  name: NanoZip compressed archive (generic)
+  exts:
+  - nz
+  mime: ''
+  magic:
+  - offset: 3
+    hex: 61 6E 6F
+  - offset: 7
+    hex: 69 70 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: NanoZip 压缩，2009 年发布，主打极限压缩比但速度慢；压缩率竞赛常用；出现在追求极限压缩的稀有场景；分析需专用工具。
+- id: 3000018
+  key: fpx_fe157cceb340
+  name: NanoZip Self Extracting archive
+  exts:
+  - exe
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00 B8 00 00 00 00 00 00 00 40
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 80 00 00 00 0E 1F BA 0E 00 B4 09 CD 21 B8 01 4C CD
+      21 54 68 69 73 20 70 72 6F 67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75
+      6E 20 69 6E 20 44 4F 53 20 6D 6F 64 65 2E 0D 0D 0A 24 00 00 00 00 00 00 00 50
+      45 00 00 4C 01 03 00
+  - offset: 376
+    hex: 55 50 58 30
+  - offset: 416
+    hex: 55 50 58 31
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: NanoZip 压缩，2009 年发布，主打极限压缩比但速度慢；压缩率竞赛常用；出现在追求极限压缩的稀有场景；分析需专用工具。
+- id: 3000019
+  key: fpx_7b902c18af25
+  name: NanoZip compressed archive
+  exts:
+  - nz
+  mime: ''
+  magic:
+  - offset: 0
+    hex: AE 01 4E 61 6E 6F 5A 69 70 20
+  - offset: 11
+    hex: 2E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: NanoZip 压缩，2009 年发布，主打极限压缩比但速度慢；压缩率竞赛常用；出现在追求极限压缩的稀有场景；分析需专用工具。
+- id: 3000020
+  key: fpx_a8f840a47b15
+  name: StuffIt compressed archive (var.2)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 49 54 21 00
+  - offset: 6
+    hex: '00'
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000021
+  key: fpx_e26b57fa10d2
+  name: StuffIt compressed archive (with MacBinary header)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 49 54 21 53 49 54 21
+  - offset: 128
+    hex: 53 49 54 21
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000022
+  key: fpx_0850f405b6f7
+  name: StuffIt compressed archive (var. ST46)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 34 36
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000023
+  key: fpx_83f8c81c107a
+  name: StuffIt compressed archive (var. ST50)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 35 30
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000024
+  key: fpx_95e47f278bbb
+  name: StuffIt compressed archive (var. ST60)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 36 30
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000025
+  key: fpx_c6ed3b76fdd7
+  name: StuffIt compressed archive (var. ST65)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 36 35
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000026
+  key: fpx_adeb2ae73412
+  name: StuffIt compressed archive (var. STi2)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 69 32
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000027
+  key: fpx_7f132d5f4e09
+  name: StuffIt compressed archive (var. STi3)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 69 33
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000028
+  key: fpx_d592ddc55716
+  name: StuffIt compressed archive (var. STi4)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 69 34
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000029
+  key: fpx_2d7f96e3f748
+  name: StuffIt compressed archive (var. STin)
+  exts:
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 69 6E
+  - offset: 10
+    hex: 72 4C 61 75
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000030
+  key: fpx_1af4012b3573
+  name: SQX compressed archive
+  exts:
+  - sqx
+  mime: ''
+  magic:
+  - offset: 2
+    hex: '52'
+  - offset: 7
+    hex: 2D 73 71 78 2D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SQX 压缩，2000s 德国 SpeedProject 开发；压缩率优于 ZIP，德语区常用；出现在欧洲软件分发；分析需专用工具，主流杀毒早年曾因解析漏洞被利用。
+- id: 3000031
+  key: fpx_5432fced5943
+  name: EVE Online Game Contents archive
+  exts:
+  - stuff
+  mime: ''
+  magic:
+  - offset: 2
+    hex: 00 00
+  - offset: 9
+    hex: 00 00 00 72 65 73 5C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: EVE Online 资源归档（.stuff），CCP Games 2003 年太空 MMO；出现在 EVE 客户端资源目录；拆包可提取模型/贴图/本地化文本，EVE
+    工具生态核心。
+- id: 3000032
+  key: fpx_ecde402d49ca
+  name: TAR - Tape ARchive (directory)
+  exts:
+  - tar
+  mime: ''
+  magic:
+  - offset: 156
+    hex: '35'
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000033
+  key: fpx_511b2d03cf9d
+  name: TAR - Tape ARchive (file)
+  exts:
+  - tar
+  mime: ''
+  magic:
+  - offset: 156
+    hex: '30'
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000034
+  key: fpx_a2b7281ba72c
+  name: TAR - Tape ARchive (GNU)
+  exts:
+  - tar
+  - gtar
+  mime: ''
+  magic:
+  - offset: 257
+    hex: 75 73 74 61 72 20 20 00
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000035
+  key: fpx_02b8e27ce538
+  name: TAR - Tape ARchive (hard link)
+  exts:
+  - tar
+  mime: ''
+  magic:
+  - offset: 156
+    hex: '31'
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000036
+  key: fpx_39024d12cfda
+  name: TAR - Tape ARchive (longname)
+  exts:
+  - tar
+  - gtar
+  mime: ''
+  magic:
+  - offset: 156
+    hex: 4C
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000037
+  key: fpx_f2ca7c4a1c78
+  name: TAR - Tape ARchive (multi volume)
+  exts:
+  - tar
+  - gtar
+  mime: ''
+  magic:
+  - offset: 156
+    hex: 4D
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000038
+  key: fpx_ee91799d1000
+  name: TAR - Tape ARchive (POSIX)
+  exts:
+  - tar
+  - ustar
+  mime: ''
+  magic:
+  - offset: 257
+    hex: 75 73 74 61 72 00 30 30
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000039
+  key: fpx_af8a220300de
+  name: TAR - Tape ARchive (symlink)
+  exts:
+  - tar
+  mime: ''
+  magic:
+  - offset: 156
+    hex: '32'
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000040
+  key: fpx_e152cbf4b353
+  name: TAR - Tape ARchive (volume)
+  exts:
+  - tar
+  - gtar
+  mime: ''
+  magic:
+  - offset: 156
+    hex: '56'
+  - offset: 500
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 511
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: tar 归档，1979 年 UNIX V7 引入；Linux/服务器备份与软件分发的标准打包格式；出现在服务器备份卷/安装包/容器镜像层；分析可还原归档文件清单与文件时间戳，取证中常含被删文件的残留。
+- id: 3000041
+  key: fpx_b3a42df4765b
+  name: ZOO compressed archive (strict)
+  exts:
+  - zoo
+  mime: ''
+  magic:
+  - offset: 20
+    hex: DC A7 C4 FD
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ZOO 归档，1985 年 Rahul Dhesi 开发；BBS 早期分发常用，跨平台可移植；出现在 BBS 时代老存档；分析需专用工具，已成考古格式。
+- id: 3000042
+  key: fpx_22a54e50c8da
+  name: Aseprite Animated sprite
+  exts:
+  - ase
+  - aseprite
+  mime: ''
+  magic:
+  - offset: 4
+    hex: E0 A5
+  - offset: 43
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00
+  - offset: 132
+    hex: FA F1
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Aseprite 像素动画编辑器工程，2001 年源于 Allegro 库示例，独立游戏像素美术事实标准；出现在独立游戏资产/动画工程；分析可还原精灵表、调色板与动画帧，游戏资产取证相关。
+- id: 3000043
+  key: fpx_c79c3b7fc576
+  name: Photoshop Action
+  exts:
+  - atn
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 00 00 00
+  - offset: 8
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Photoshop 插件/动作/画笔：8BF 滤镜/ATN 动作/ABR 画笔；出现在 Photoshop 插件目录；识别处理工具链，图像真实性鉴定（合成/滤镜痕迹）。
+- id: 3000044
+  key: fpx_3ba3a880336f
+  name: Westwood Studios audio
+  exts:
+  - aud
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 22 56
+  - offset: 14
+    hex: 00 08 AF DE 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Westwood 游戏媒体（命令与征服/红色警戒）：VQA 视频/TLK 语音/FNT 字体；1990s 西木自研格式；出现在西木 RTS 游戏；分析可提取过场动画与语音，游戏逆向常见。
+- id: 3000045
+  key: fpx_9f6d25e1b96f
+  name: Nintendo 3DS Binary CTR Wave audio
+  exts:
+  - cwav
+  - bcwav
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 43 57 41 56
+  - offset: 64
+    hex: 49 4E 46 4F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 任天堂主机镜像家族：GameCube（2001）/Wii（2006）/3DS（2011）/Switch（2017）光盘/卡带；出现在各代游戏镜像；提取游戏与更新数据，主机游戏取证/模拟相关。
+- id: 3000046
+  key: fpx_c39a89bf4251
+  name: Apple Lossless Audio Codec
+  exts:
+  - m4a
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 4D 34 41 20 00 00 00 00 4D 34 41 20 6D 70 34 32 69 73 6F 6D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000047
+  key: fpx_e624ee011ad3
+  name: iTunes Audio Book
+  exts:
+  - m4b
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 4D 34 42 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000048
+  key: fpx_88b51e10cf53
+  name: Protected iTunes Music Store audio track
+  exts:
+  - m4p
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 4D 34 41 20 00 00 00 00 4D 34 41 20 6D 70 34 32 69 73 6F 6D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000049
+  key: fpx_ffa5ba0663ab
+  name: MP3 audio (RIFF container)
+  exts:
+  - mp3
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 52 4D 50 33 64 61 74 61
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000050
+  key: fpx_c30ce0d40717
+  name: MPEG-4 ALS (Audio Lossless coding Standard)
+  exts:
+  - als
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00
+  - offset: 8
+    hex: '00'
+  - offset: 12
+    hex: FF 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000051
+  key: fpx_cf2eb1637cfb
+  name: Sierra On-Line King Quest 8 audio
+  exts:
+  - sol
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 0D
+  - offset: 2
+    hex: 53 4F 4C 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Sierra On-Line 冒险游戏音频，1980s 金版系列（King's Quest/Police Quest）数字音频/音乐；DOS 游戏音效早期代表；出现在老冒险游戏安装目录；分析可识别游戏与版本，游戏考古/盗版鉴定相关。
+- id: 3000052
+  key: fpx_fe5682b3ee5e
+  name: Sierra On-Line audio
+  exts:
+  - sol
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 8D
+  - offset: 2
+    hex: 53 4F 4C 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Sierra On-Line 冒险游戏音频，1980s 金版系列（King's Quest/Police Quest）数字音频/音乐；DOS 游戏音效早期代表；出现在老冒险游戏安装目录；分析可识别游戏与版本，游戏考古/盗版鉴定相关。
+- id: 3000053
+  key: fpx_fa439b63cd15
+  name: ALF2 CD encoded RIFF/WAVe standard audio
+  exts:
+  - wav
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 57 41 56 45 66 6D 74
+  - offset: 40
+    hex: 66 61 63 74
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000054
+  key: fpx_09df2cd55d29
+  name: RIFF/WAVe Audio (Logic Pro X with BEXT/ADTL)
+  exts:
+  - wav
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 57 41 56 45 4A 55 4E 4B 1C 00 00 00
+  - offset: 72
+    hex: 64 61 74 61
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000055
+  key: fpx_7328d107f9de
+  name: RIFF/WAVe Audio (edited with Sound Forge)
+  exts:
+  - wav
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 57 41 56 45 66 6D 74 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000056
+  key: fpx_0ca2f66484d2
+  name: RIFF/WAVe standard Audio (big-endian)
+  exts:
+  - wav
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 58
+  - offset: 8
+    hex: 57 41 56 45 66 6D 74 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000057
+  key: fpx_d773285d50ff
+  name: RIFF/WAVe standard Audio
+  exts:
+  - wav
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 57 41 56 45
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000058
+  key: fpx_cc1efe6274d0
+  name: Amazon Kindle eBook (with DRM)
+  exts:
+  - azw
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 43 52 21
+  - offset: 44
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 42 4F 4F 4B 4D 4F 42 49 00
+      00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000059
+  key: fpx_8ed9ab00ff8a
+  name: Amazon Kindle eBook
+  exts:
+  - azw
+  mime: ''
+  magic:
+  - offset: 31
+    hex: 00 00 00 00 00
+  - offset: 44
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 42 4F 4F 4B 4D 4F 42 49 00
+      00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000060
+  key: fpx_1a0421db9c38
+  name: Amazon Kindle KF8 eBook (with DRM)
+  exts:
+  - azw3
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 43 52 21
+  - offset: 44
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 42 4F 4F 4B 4D 4F 42 49 00
+      00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000061
+  key: fpx_0e517fd5af00
+  name: Amazon Kindle KF8 eBook
+  exts:
+  - azw3
+  mime: ''
+  magic:
+  - offset: 31
+    hex: 00 00 00 00 00
+  - offset: 44
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 42 4F 4F 4B 4D 4F 42 49 00
+      00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000062
+  key: fpx_137195dbccf2
+  name: Flymaster B1 Nav firmware
+  exts:
+  - b1n
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 6C 79 6D 61 73 74 65 72 20 42 31 6E 61 76 20 66 69 72 6D 77 61 72 65 20
+  - offset: 32
+    hex: 1A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: B1 压缩，2011 年捷克开发者开源，面向移动设备，支持多卷/加密；出现在移动端分享；分析可还原多卷归档。
+- id: 3000063
+  key: fpx_45e653020952
+  name: MSX BASIC tokenized source
+  exts:
+  - bas
+  mime: ''
+  magic:
+  - offset: 0
+    hex: FF
+  - offset: 2
+    hex: '80'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MSX BASIC 源码，MSX 标准（1983，微软+ASCII）；日韩 8 位电脑编程起点；出现在 MSX 老软件；分析 token 化源码可还原程序逻辑，MSX
+    生态考古。
+- id: 3000064
+  key: fpx_4513a5491c68
+  name: Nintendo 3DS Bitmap Font Format
+  exts:
+  - bcfnt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 43 46 4E 54
+  - offset: 20
+    hex: 46 49 4E 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 任天堂主机镜像家族：GameCube（2001）/Wii（2006）/3DS（2011）/Switch（2017）光盘/卡带；出现在各代游戏镜像；提取游戏与更新数据，主机游戏取证/模拟相关。
+- id: 3000065
+  key: fpx_4513a5491c68
+  name: Nintendo 3DS Bitmap Font Format
+  exts:
+  - bcfnu
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 43 46 4E 55
+  - offset: 20
+    hex: 46 49 4E 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 任天堂主机镜像家族：GameCube（2001）/Wii（2006）/3DS（2011）/Switch（2017）光盘/卡带；出现在各代游戏镜像；提取游戏与更新数据，主机游戏取证/模拟相关。
+- id: 3000066
+  key: fpx_4513a5491c68
+  name: Nintendo 3DS Bitmap Font Format
+  exts:
+  - bffnt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 46 4E 54
+  - offset: 20
+    hex: 46 49 4E 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 任天堂主机镜像家族：GameCube（2001）/Wii（2006）/3DS（2011）/Switch（2017）光盘/卡带；出现在各代游戏镜像；提取游戏与更新数据，主机游戏取证/模拟相关。
+- id: 3000067
+  key: fpx_a0bfd3a4e4a7
+  name: Cisco ASA firmware
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: FA 67 2E 0F 01 15 BC 7D 00 00 66 0F 01 E0 66 83 C8 01
+  - offset: 420
+    hex: 00 00 00 00 00 00 00 00 FF FF 00 00 00 9F CF 00 FF FF 00 00 00 93 CF 00 17
+      00 A4 7D 00 00 0D 0A 46 69 6E 65 73 73 65 20 66 6C 6F 70 70 79 20 62 6F 6F 74
+      73 74 72 61 70 20 28 56 32 2E 30 29 0D 0A 00 E6 00 00 00 00 02 12 1B FF 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 55 AA 0B 01 64 00 00
+  - offset: 518
+    hex: 00 00 00 10 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Cisco ASA 防火墙固件；企业网络安全设备固件；固件取证/漏洞研究。
+- id: 3000068
+  key: fpx_869f1c2153cd
+  name: D-Link firmware (generic)
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 44 4C 4B
+  - offset: 9
+    hex: 30 30 31 00 00
+  - offset: 64
+    hex: 42 48 02 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: D-Link 路由器固件；固件逆向目标，D-Link 曾多次爆 RCE。
+- id: 3000069
+  key: fpx_56f914f034df
+  name: Espressif ESP32 IDF application image
+  exts:
+  - bin
+  - app-bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: E9
+  - offset: 8
+    hex: EE 00 00 00
+  - offset: 13
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ESP32/ESP8266 固件（Arduino/IDF/Tasmota）；物联网设备；出现在 IoT 设备固件；IoT 安全取证。
+- id: 3000070
+  key: fpx_47d982988b84
+  name: ESP8266 device firmware (generic)
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: E9
+  - offset: 6
+    hex: 10 40 00
+  - offset: 10
+    hex: 10 40
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ESP32/ESP8266 固件（Arduino/IDF/Tasmota）；物联网设备；出现在 IoT 设备固件；IoT 安全取证。
+- id: 3000071
+  key: fpx_37efcb015e8a
+  name: HackRF firmware
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: E0
+  - offset: 2
+    hex: 08 10
+  - offset: 1024
+    hex: 48 41 43 4B 52 46 46 57
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HackRF One 软件无线电（SDR）固件镜像，2013 年开源项目（Great Scott Gadgets）；出现在 HackRF 刷机包或设备固件
+    dump；分析可确认设备型号与固件版本、校验刷机包完整性，无线电取证。
+- id: 3000072
+  key: fpx_d7400677d6a3
+  name: Linux kernel/bootloader/tools x86 bootable (v1)
+  exts:
+  - bin
+  - b
+  mime: ''
+  magic:
+  - offset: 0
+    hex: B8 C0 07 8E D8
+  - offset: 499
+    hex: '00'
+  - offset: 510
+    hex: 55 AA
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Linux 内核/启动镜像（含 ARM/RISC-V zImage）；固件与磁盘镜像常见；提取内核版本/配置，逆向与版本鉴定。
+- id: 3000073
+  key: fpx_efc89878259e
+  name: Spreadtrum (UNISOC) firmware components
+  exts:
+  - bin
+  - img
+  - pac
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 18 F0 9F E5 18 F0 9F E5 18 F0 9F E5 18 F0 9F E5 18 F0 9F E5 18 F0 9F E5 18
+      F0 9F E5 18 F0 9F E5
+  - offset: 101
+    hex: 00 09 00 00 00 38 00 FF 00 32 00 EB 00 75 00 7A 00 01 01
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 展锐（UNISOC）固件组件；国产手机 SoC；手机固件取证。
+- id: 3000074
+  key: fpx_ede0a169223f
+  name: TP-Link router firmware (v1)
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 01 00 00 00
+  - offset: 128
+    hex: 00 00 02 00
+  - offset: 158
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: TP-Link 路由器固件（v1/gzip/lzma）；出现在路由器刷机文件；固件逆向（挖洞/后门分析）目标。
+- id: 3000075
+  key: fpx_d3465bd8c126
+  name: TP-Link router firmware (v1 gzip)
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 01 00 00 00
+  - offset: 128
+    hex: 00 00 02 00
+  - offset: 158
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: TP-Link 路由器固件（v1/gzip/lzma）；出现在路由器刷机文件；固件逆向（挖洞/后门分析）目标。
+- id: 3000076
+  key: fpx_76a1dc83dfcf
+  name: TP-Link router firmware (v1 gzip+lzma)
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 01 00 00 00
+  - offset: 128
+    hex: 00 00 02 00
+  - offset: 158
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: TP-Link 路由器固件（v1/gzip/lzma）；出现在路由器刷机文件；固件逆向（挖洞/后门分析）目标。
+- id: 3000077
+  key: fpx_869bdde64a31
+  name: Broadcom TRX firmware package
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 48 44 52 30
+  - offset: 7
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Broadcom TRX 固件包；路由器常见；固件拆包逆向。
+- id: 3000078
+  key: fpx_6c0aa3e866c0
+  name: IFF Amiga Contiguous BitMap
+  exts:
+  - acbm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 41 43 42 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000079
+  key: fpx_41d5ac87a521
+  name: IFF ANimated BitMap
+  exts:
+  - anbm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 6F 72 6D
+  - offset: 8
+    hex: 41 4E 42 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000080
+  key: fpx_17eabf4d9d59
+  name: OS/2 Bitmap
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 41
+  - offset: 14
+    hex: 42 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000081
+  key: fpx_39ead311a62b
+  name: Windows Bitmap (generic)
+  exts:
+  - bmp
+  - rle
+  - dib
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 12
+    hex: '00'
+  - offset: 15
+    hex: 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000082
+  key: fpx_41a8fe000bfe
+  name: Windows Bitmap (v1)
+  exts:
+  - bmp
+  - os2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 0C 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000083
+  key: fpx_c62cca900665
+  name: Windows Bitmap (v2-24)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 18 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000084
+  key: fpx_e9a03c18349c
+  name: Windows Bitmap (v2-48)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 30 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000085
+  key: fpx_26ac64153d69
+  name: Windows Bitmap (v2)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 40 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000086
+  key: fpx_5c9d606f4479
+  name: Windows Bitmap (v2a)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 34 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000087
+  key: fpx_7a1a16ca58ed
+  name: Windows Bitmap (v2o)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 10 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000088
+  key: fpx_b3d11f5fe0fa
+  name: Windows Bitmap (v3)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 28 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000089
+  key: fpx_40596a9af00d
+  name: Windows Bitmap (v3a)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 38 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000090
+  key: fpx_22cf782874bd
+  name: Windows Bitmap (v4)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 6C 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000091
+  key: fpx_ba5ff7dc53d1
+  name: Windows Bitmap (v5)
+  exts:
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 42 4D
+  - offset: 14
+    hex: 7C 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000092
+  key: fpx_51e693fb6c80
+  name: IFF Chunky bitmap
+  exts:
+  - ciff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 43 48 4B 59 43 48 48 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000093
+  key: fpx_f1bb5f2ffc29
+  name: Scitex Continuous Tone bitmap
+  exts:
+  - ct
+  mime: ''
+  magic:
+  - offset: 80
+    hex: 43 54
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Scitex CT/Intergraph 光栅，印刷/工程扫描行业格式（1980s-90s）；出现在印刷制版/工程扫描存档；专业扫描取证。
+- id: 3000094
+  key: fpx_efec512820a3
+  name: DICOM medical imaging bitmap (w/o header)
+  exts:
+  - dcm
+  - dic
+  - dicom
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 08 00
+  - offset: 3
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DICOM 医学影像标准，NEMA/ACR 1985 年起；全球医院影像设备通用格式；出现在医疗影像系统/PACS 导出；可提取患者信息/扫描参数/设备信息，医疗取证核心。
+- id: 3000095
+  key: fpx_23d980fe71ba
+  name: DICOM medical imaging bitmap
+  exts:
+  - dcm
+  - dic
+  - dicom
+  mime: ''
+  magic:
+  - offset: 128
+    hex: 44 49 43 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DICOM 医学影像标准，NEMA/ACR 1985 年起；全球医院影像设备通用格式；出现在医疗影像系统/PACS 导出；可提取患者信息/扫描参数/设备信息，医疗取证核心。
+- id: 3000096
+  key: fpx_51ad80cae226
+  name: DCTV encoded ILBM bitmap
+  exts:
+  - dctv
+  - ilbm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 49 4C 42 4D 42 4D 48 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000097
+  key: fpx_74abe401f73f
+  name: DCTV raw bitmap
+  exts:
+  - raw
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 44 43 54 56 41 4E 4E 4F 00 00 00
+  - offset: 20
+    hex: 57 72 69 74 74 65 6E 20 62 79 20 44 43 54 56 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000098
+  key: fpx_0e614dcc667d
+  name: Windows Device Dependent Bitmap
+  exts:
+  - ddb
+  - bmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 02 00 00 00
+  - offset: 12
+    hex: 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: BMP 位图家族（v1-v5/OS2），微软 1990s Windows 标准图像；出现在 Windows 壁纸/截图/老软件资源；可提取尺寸/色深/压缩方式与
+    DIB 头，Windows 图像取证基础。
+- id: 3000099
+  key: fpx_7b44b7896535
+  name: HEIF bitmap (heic)
+  exts:
+  - heic
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 68 65 69 63 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HEIF 高效图像容器，MPEG 2015 年标准化（ISO 23008-12）；iPhone 2017 年起默认照片格式，基于 HEVC；出现在现代手机照片/连拍序列；分析可定位拍摄设备、时间与编辑痕迹。
+- id: 3000100
+  key: fpx_99d2ac3ee885
+  name: HEIF bitmap (heis)
+  exts:
+  - heic
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 68 65 69 73 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HEIF 高效图像容器，MPEG 2015 年标准化（ISO 23008-12）；iPhone 2017 年起默认照片格式，基于 HEVC；出现在现代手机照片/连拍序列；分析可定位拍摄设备、时间与编辑痕迹。
+- id: 3000101
+  key: fpx_8243e6f9248b
+  name: HEIF bitmap (heix)
+  exts:
+  - heic
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 68 65 69 78 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HEIF 高效图像容器，MPEG 2015 年标准化（ISO 23008-12）；iPhone 2017 年起默认照片格式，基于 HEVC；出现在现代手机照片/连拍序列；分析可定位拍摄设备、时间与编辑痕迹。
+- id: 3000102
+  key: fpx_037cb3693efe
+  name: HEIF bitmap (hevc)
+  exts:
+  - heic
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 68 65 76 63 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HEIF 高效图像容器，MPEG 2015 年标准化（ISO 23008-12）；iPhone 2017 年起默认照片格式，基于 HEVC；出现在现代手机照片/连拍序列；分析可定位拍摄设备、时间与编辑痕迹。
+- id: 3000103
+  key: fpx_4512b0a10494
+  name: HEIF bitmap (hevx)
+  exts:
+  - heic
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 68 65 76 78 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HEIF 高效图像容器，MPEG 2015 年标准化（ISO 23008-12）；iPhone 2017 年起默认照片格式，基于 HEVC；出现在现代手机照片/连拍序列；分析可定位拍摄设备、时间与编辑痕迹。
+- id: 3000104
+  key: fpx_edbbb3b4f34c
+  name: HEIF bitmap (mif1)
+  exts:
+  - heif
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 6D 69 66 31 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HEIF 高效图像容器，MPEG 2015 年标准化（ISO 23008-12）；iPhone 2017 年起默认照片格式，基于 HEVC；出现在现代手机照片/连拍序列；分析可定位拍摄设备、时间与编辑痕迹。
+- id: 3000105
+  key: fpx_f53eb8666197
+  name: HEIF bitmap (msf1)
+  exts:
+  - heif
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 6D 73 66 31 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HEIF 高效图像容器，MPEG 2015 年标准化（ISO 23008-12）；iPhone 2017 年起默认照片格式，基于 HEVC；出现在现代手机照片/连拍序列；分析可定位拍摄设备、时间与编辑痕迹。
+- id: 3000106
+  key: fpx_372d9ef60172
+  name: IFF Direct Color bitmap
+  exts:
+  - dcol
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 44 43 4F 4C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000107
+  key: fpx_aa4d085344c0
+  name: IFF ILBM bitmap (variant)
+  exts:
+  - ilbm
+  - bbm
+  - lbm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 12
+    hex: 42 4D 48 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000108
+  key: fpx_29b89eb5f933
+  name: Maya IFF bitmap
+  exts:
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 34
+  - offset: 8
+    hex: 43 49 4D 47
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000109
+  key: fpx_9b2cdda6ff7f
+  name: OpalVision IFF InterLeaved BitMap
+  exts:
+  - ilbm
+  - lbm
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 49 4C 42 4D 4F 56 54 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000110
+  key: fpx_54f5a65e4c9b
+  name: IFF Packed Bitmap
+  exts:
+  - pbm
+  - bbm
+  - lbm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 50 42 4D 20 42 4D 48 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000111
+  key: fpx_6baa0d32e6ab
+  name: IFF YUVN bitmap
+  exts:
+  - yuvn
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 52 4F 4D
+  - offset: 8
+    hex: 59 55 56 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000112
+  key: fpx_c299cffd04cf
+  name: IFF InterLeaved BitMap
+  exts:
+  - ilbm
+  - lbm
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 49 4C 42 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000113
+  key: fpx_5fd313473dbc
+  name: IFF Newtek Dynamic HAM bitmap
+  exts:
+  - ilbm
+  - lbm
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 49 4C 42 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000114
+  key: fpx_b48ad163f91c
+  name: IFF Palette Changes HAM bitMap
+  exts:
+  - ilbm
+  - lbm
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 49 4C 42 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000115
+  key: fpx_51982cdc1c3e
+  name: IFF Sliced HAM bitmap
+  exts:
+  - ilbm
+  - lbm
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 49 4C 42 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000116
+  key: fpx_eff7863e813c
+  name: IFF Atari ST Interleaved bitmap
+  exts:
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 49 4C 42 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000117
+  key: fpx_c464cd1efb8b
+  name: Intergraph Raster bitmap (CCITT Group 4, 1-bit)
+  exts:
+  - cit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 08 09 FE
+  - offset: 4
+    hex: 18 00
+  - offset: 7
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Scitex CT/Intergraph 光栅，印刷/工程扫描行业格式（1980s-90s）；出现在印刷制版/工程扫描存档；专业扫描取证。
+- id: 3000118
+  key: fpx_ed2223a52799
+  name: Intergraph Raster bitmap (Adaptive RLE RGB)
+  exts:
+  - rgb
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 08 09 FE
+  - offset: 4
+    hex: 1B 00
+  - offset: 7
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Scitex CT/Intergraph 光栅，印刷/工程扫描行业格式（1980s-90s）；出现在印刷制版/工程扫描存档；专业扫描取证。
+- id: 3000119
+  key: fpx_bdf525478bc2
+  name: Intergraph Raster bitmap (Run-Length Encoded, 1-bit)
+  exts:
+  - rle
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 08 09 FE
+  - offset: 4
+    hex: 09 00
+  - offset: 7
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Scitex CT/Intergraph 光栅，印刷/工程扫描行业格式（1980s-90s）；出现在印刷制版/工程扫描存档；专业扫描取证。
+- id: 3000120
+  key: fpx_9bf3614703a7
+  name: Intergraph Raster bitmap
+  exts:
+  - itg
+  - ing
+  - cot
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 08 09 FE
+  - offset: 5
+    hex: '00'
+  - offset: 7
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Scitex CT/Intergraph 光栅，印刷/工程扫描行业格式（1980s-90s）；出现在印刷制版/工程扫描存档；专业扫描取证。
+- id: 3000121
+  key: fpx_d073140e3c3d
+  name: DjVu grayscale IW44 bitmap
+  exts:
+  - djvu
+  - djv
+  - iw44
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 41 54 26 54 46 4F 52 4D 00 00
+  - offset: 12
+    hex: 42 4D 34 34 42 4D 34 34
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DjVu，AT&T 1996 年发布，扫描文档高压缩；图书馆/古籍数字化；出现在电子书/扫描存档；文档取证提取。
+- id: 3000122
+  key: fpx_e6fc32575d72
+  name: DjVu color IW44 bitmap
+  exts:
+  - djvu
+  - djv
+  - iw44
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 41 54 26 54 46 4F 52 4D
+  - offset: 12
+    hex: 50 4D 34 34 50 4D 34 34
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DjVu，AT&T 1996 年发布，扫描文档高压缩；图书馆/古籍数字化；出现在电子书/扫描存档；文档取证提取。
+- id: 3000123
+  key: fpx_58239980d454
+  name: Infinity Ward Image bitmap
+  exts:
+  - iwi
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 49 57 69 06
+  - offset: 10
+    hex: 01 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Infinity Ward 图像（.iwi），《使命召唤》系列游戏纹理；出现在 COD 游戏资源；提取纹理用于模组与逆向，COD 社区常用。
+- id: 3000124
+  key: fpx_b5d900f0291a
+  name: JBIG raster bitmap
+  exts:
+  - jbg
+  - jbig
+  - bie
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 3
+    hex: 00 00 00
+  - offset: 8
+    hex: 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: JBIG 二值图像编码，ISO/ITU 1993 年标准；传真/文档扫描二值压缩；被 JBIG2 取代；出现在老传真/扫描文档；文档取证提取。
+- id: 3000125
+  key: fpx_7b257819ff62
+  name: JPEG 2000 bitmap
+  exts:
+  - jp2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00 0C 6A 50 20 20
+  - offset: 16
+    hex: 66 74 79 70 6A 70 32 20
+  - offset: 28
+    hex: 6A 70 32 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: JPEG 2000，ISO 2000 年标准，小波压缩；专业影像/医学/卫星图像；出现在专业摄影/医疗/遥感数据；可提取分辨率/图层，专业图像取证。
+- id: 3000126
+  key: fpx_b66191685514
+  name: JPEG 2000 Multi-layer bitmap
+  exts:
+  - jpm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00 0C 6A 50 20 20 0D 0A 87 0A
+  - offset: 16
+    hex: 66 74 79 70 6A 70 6D 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: JPEG 2000，ISO 2000 年标准，小波压缩；专业影像/医学/卫星图像；出现在专业摄影/医疗/遥感数据；可提取分辨率/图层，专业图像取证。
+- id: 3000127
+  key: fpx_1ee4bea09e0b
+  name: JPEG 2000 eXtended bitmap
+  exts:
+  - jpf
+  - jpx
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00 0C 6A 50 20 20 0D 0A 87 0A
+  - offset: 16
+    hex: 66 74 79 70 6A 70 78 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: JPEG 2000，ISO 2000 年标准，小波压缩；专业影像/医学/卫星图像；出现在专业摄影/医疗/遥感数据；可提取分辨率/图层，专业图像取证。
+- id: 3000128
+  key: fpx_2bb3bd8da387
+  name: MandelBlitz IFF Mandelbrot bitmap
+  exts:
+  - man
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D 00
+  - offset: 8
+    hex: 49 4C 42 4D 42 4D 48 44
+  - offset: 40
+    hex: 43 41 4D 47
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000129
+  key: fpx_cd671a16089f
+  name: IFF MLDF bitmap
+  exts:
+  - mld
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 4D 4C 44 46 42 4D 48 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000130
+  key: fpx_0858b3bfabbb
+  name: OpenRaster bitmap
+  exts:
+  - ora
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 50 4B 03 04
+  - offset: 30
+    hex: 6D 69 6D 65 74 79 70 65 69 6D 61 67 65 2F 6F 70 65 6E 72 61 73 74 65 72
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: OpenRaster（.ora），2009 年开源图像工程格式；Krita/MyPaint/GIMP 支持；出现在数字绘画工程；可还原图层，作品归属鉴定。
+- id: 3000131
+  key: fpx_6690596b6a83
+  name: Kodak PhotoCD bitmap
+  exts:
+  - pcd
+  mime: ''
+  magic:
+  - offset: 0
+    hex: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+      FF FF FF FF FF FF FF
+  - offset: 36
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Kodak Photo CD，1992 年推出；胶片扫描多分辨率 PCD；数码摄影早期冲洗标准；出现在老照片存档；提取多分辨率扫描，图像考古。
+- id: 3000132
+  key: fpx_4ca02267ecdf
+  name: IFF Planar Bitmap
+  exts:
+  - plbm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 50 4C 42 4D 42 4D 48 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000133
+  key: fpx_8ca3e3ef66b0
+  name: RIFF Device Independent Bitmap
+  exts:
+  - rdi
+  - rib
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 52 44 49 42
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000134
+  key: fpx_3653fc1ba729
+  name: IFF 12-bit RGB bitmap
+  exts:
+  - iff
+  - rgb4
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4C 49 53 54
+  - offset: 8
+    hex: 52 47 42 34
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000135
+  key: fpx_9313ab3cdb0d
+  name: IFF 24-bit RGB bitmap
+  exts:
+  - iff
+  - rgb8
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 52 47 42 38
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000136
+  key: fpx_3653fc1ba729
+  name: IFF 12-bit RGB bitmap
+  exts:
+  - iff
+  - rgbn
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 52 47 42 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000137
+  key: fpx_8b84e892dc32
+  name: IFF Retargetable Graphics bitmap
+  exts:
+  - rgfx
+  - rgx
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 52 47 46 58 52 47 48 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000138
+  key: fpx_f47f23b5496c
+  name: Silicon Graphics RGB bitmap
+  exts:
+  - rgb
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 01 DA 01 01 00 03
+  - offset: 10
+    hex: 00 03 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SGI 图像（.sgi/.rgb/.rgba），SGI 工作站 1980s-90s；影视制作/科学可视化；出现在 SGI 老工作站数据；提取高动态图像，影视考古。
+- id: 3000139
+  key: fpx_894568c50a25
+  name: Silicon Graphics bitmap
+  exts:
+  - sgi
+  - bw
+  - rgb
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 01 DA
+  - offset: 4
+    hex: '00'
+  - offset: 10
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SGI 图像（.sgi/.rgb/.rgba），SGI 工作站 1980s-90s；影视制作/科学可视化；出现在 SGI 老工作站数据；提取高动态图像，影视考古。
+- id: 3000140
+  key: fpx_c7070e9b8128
+  name: SPIFF Still Picture Interchange File Format bitmap
+  exts:
+  - spiff
+  - spf
+  mime: ''
+  magic:
+  - offset: 0
+    hex: FF D8 FF E8
+  - offset: 6
+    hex: 53 50 49 46 46 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SPIFF 静止图像交换格式，ISO 1990s；JPEG 官方容器扩展；极少使用；考古。
+- id: 3000141
+  key: fpx_a3b8e80d9c4a
+  name: Truevision TGA/TARGA bitmap (image id field, no palette)
+  exts:
+  - tga
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 1A 00
+  - offset: 3
+    hex: 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: TGA 图像，Truevision 1984 年随 TARGA 显卡推出，最早支持真彩色；游戏纹理与视频合成沿用至今；出现在游戏资产/视频后期；分析可提取图像尺寸、色深与制作工具痕迹。
+- id: 3000142
+  key: fpx_70baa5aa7a33
+  name: Truevision TGA/TARGA bitmap (image id field, palette)
+  exts:
+  - tga
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 1A 01
+  - offset: 3
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: TGA 图像，Truevision 1984 年随 TARGA 显卡推出，最早支持真彩色；游戏纹理与视频合成沿用至今；出现在游戏资产/视频后期；分析可提取图像尺寸、色深与制作工具痕迹。
+- id: 3000143
+  key: fpx_7c0d6a50b4e8
+  name: KiriKiri TLG5 bitmap
+  exts:
+  - tlg
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 54 4C 47 30 2E 30 00 73 64 73 1A
+  - offset: 15
+    hex: 54 4C 47 35 2E 30 00 72 61 77 1A 04 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: KiriKiri 引擎 TLG 图像（TLG5/TLG6），日本视觉小说引擎 KiriKiri（吉里吉里）自研压缩；出现在视觉小说游戏资源；提取立绘/背景，视觉小说拆包常见目标。
+- id: 3000144
+  key: fpx_ac8f12bebc8d
+  name: KiriKiri TLG6 bitmap
+  exts:
+  - tlg
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 54 4C 47 30 2E 30 00 73 64 73 1A
+  - offset: 15
+    hex: 54 4C 47 36 2E 30 00 72 61 77 1A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: KiriKiri 引擎 TLG 图像（TLG5/TLG6），日本视觉小说引擎 KiriKiri（吉里吉里）自研压缩；出现在视觉小说游戏资源；提取立绘/背景，视觉小说拆包常见目标。
+- id: 3000145
+  key: fpx_0ec1830d67ed
+  name: The Need For Speed sounds Bank
+  exts:
+  - bnk
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00 00 00
+  - offset: 552
+    hex: 45 41 43 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 《极品飞车》系列音效/纹理库，EA 1994 年起；.bnk/.fam/.fmm；出现在 NFS 游戏目录；提取音频/纹理用于模组与逆向，NFS 改装社区常用。
+- id: 3000146
+  key: fpx_0e419dafa0e5
+  name: Adlib instruments/sound bank
+  exts:
+  - bnk
+  mime: ''
+  magic:
+  - offset: 2
+    hex: 41 44 4C 49 42 2D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000147
+  key: fpx_f669e2f15688
+  name: BP SoundMon 1 module
+  exts: []
+  mime: ''
+  magic:
+  - offset: 20
+    hex: 00 00 00 00 00 00 42 50 53 4D 00
+  - offset: 34
+    hex: 2D 30 31 3A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000148
+  key: fpx_eee63d609790
+  name: BP SoundMon 2 module
+  exts:
+  - bp
+  mime: ''
+  magic:
+  - offset: 23
+    hex: 00 00 00 56 2E 32
+  - offset: 54
+    hex: 00 00
+  - offset: 62
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000149
+  key: fpx_091e77d37c1b
+  name: BP SoundMon 3 module
+  exts:
+  - bp3
+  mime: ''
+  magic:
+  - offset: 26
+    hex: 56 2E 33
+  - offset: 60
+    hex: '00'
+  - offset: 62
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000150
+  key: fpx_c48248031c72
+  name: BSC ZX Spectrum tape data
+  exts:
+  - bsc
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '03'
+  - offset: 15
+    hex: 00 80
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ZX Spectrum 磁带数据，Sinclair 1982 年发布；英国 8 位电脑；.tap/.bsc 磁带镜像；出现在 Spectrum 老软件；提取程序与游戏，英伦
+    8 位计算考古。
+- id: 3000151
+  key: fpx_58d819802562
+  name: Quake Map
+  exts:
+  - bsp
+  mime: ''
+  magic:
+  - offset: 1
+    hex: 00 00 00
+  - offset: 7
+    hex: '00'
+  - offset: 10
+    hex: 00 00 7C 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Quake 引擎地图（BSP），id 1996 年发布，开创 BSP 树/光照图；影响所有后续 FPS；出现在 Quake/金源引擎游戏；分析可还原关卡几何与实体，游戏模组/逆向核心格式。
+- id: 3000152
+  key: fpx_736be9b708b3
+  name: Buzzic 1.x module
+  exts:
+  - buz
+  mime: ''
+  magic:
+  - offset: 9
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000153
+  key: fpx_27285873477e
+  name: Chem3D Format
+  exts:
+  - c3d
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 57 61
+  - offset: 171
+    hex: 53 79 6D 62 6F 6C
+  - offset: 200
+    hex: 53 79 6D 62 6F 6C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ChemDraw/Chem3D 化学结构，PerkinElmer 1985 年起；化学论文/药物研发标准结构格式；出现在化学实验室环境；可提取分子结构，科研/专利取证。
+- id: 3000154
+  key: fpx_f1130da2e029
+  name: CINEMA 4D model (generic)
+  exts:
+  - c4d
+  mime: ''
+  magic:
+  - offset: 1
+    hex: 43 34 44 43 34 44 36
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Cinema 4D 模型，Maxon 1990 年起；影视包装行业 3D 软件；.c4d 工程；出现在设计工作站；提取模型与材质，作品归属鉴定。
+- id: 3000155
+  key: fpx_2232e7ff4632
+  name: C64 Studio project
+  exts:
+  - c64
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 10
+  - offset: 4
+    hex: 00 00
+  - offset: 7
+    hex: 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000156
+  key: fpx_1044c51a7618
+  name: EFI Capsule
+  exts:
+  - cap
+  mime: ''
+  magic:
+  - offset: 17
+    hex: 00 00 00 00 00
+  - offset: 34
+    hex: 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: UEFI 固件更新胶囊（EFI Capsule）；BIOS 更新文件；固件安全取证（Bootkit 分析）。
+- id: 3000157
+  key: fpx_57f9259f7d18
+  name: Microsoft Security Catalog (DER encoded)
+  exts:
+  - cat
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 30 82
+  - offset: 4
+    hex: 06 09
+  - offset: 6
+    hex: 2A 86 48 86 F7 0D 01 07 02 A0
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Windows 安全目录（.cat），微软 XP 起代码签名校验；出现在驱动/系统组件旁；校验文件签名是否被篡改，系统完整性取证。
+- id: 3000158
+  key: fpx_38a149ad07b5
+  name: Microsoft Security Catalog
+  exts:
+  - cat
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 30 83
+  - offset: 5
+    hex: 06 09
+  - offset: 7
+    hex: 2A 86 48 86 F7 0D 01 07 02 A0
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Windows 安全目录（.cat），微软 XP 起代码签名校验；出现在驱动/系统组件旁；校验文件签名是否被篡改，系统完整性取证。
+- id: 3000159
+  key: fpx_1d20d6c10a20
+  name: CorelDRAW drawing (generic)
+  exts:
+  - cdr
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 57 4C
+  - offset: 3
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: CorelDRAW 矢量绘图，Corel 1989 年发布；PC 平面设计老牌矢量格式；出现在印刷/设计工作流；分析可提取矢量元素、字体与元数据，用于作品归属鉴定。
+- id: 3000160
+  key: fpx_60219946b0de
+  name: CorelDRAW drawing (zipped v14-v16)
+  exts:
+  - cdr
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 50 4B 03 04
+  - offset: 30
+    hex: 6D 69 6D 65 74 79 70 65 61 70 70 6C 69 63 61 74 69 6F 6E 2F 78 2D 76 6E 64
+      2E 63 6F 72 65 6C 2E 64 72 61 77 2E 64 6F 63 75 6D 65 6E 74 2B 7A 69 70 50 4B
+      03 04
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: CorelDRAW 矢量绘图，Corel 1989 年发布；PC 平面设计老牌矢量格式；出现在印刷/设计工作流；分析可提取矢量元素、字体与元数据，用于作品归属鉴定。
+- id: 3000161
+  key: fpx_19556a431e24
+  name: CorelDRAW drawing (zipped v17-v21)
+  exts:
+  - cdr
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 50 4B 03 04
+  - offset: 30
+    hex: 6D 69 6D 65 74 79 70 65 61 70 70 6C 69 63 61 74 69 6F 6E 2F 78 2D 76 6E 64
+      2E 63 6F 72 65 6C 2E 7A 63 66 2E 64 72 61 77 2E 64 6F 63 75 6D 65 6E 74 2B 7A
+      69 70 50 4B 03 04
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: CorelDRAW 矢量绘图，Corel 1989 年发布；PC 平面设计老牌矢量格式；出现在印刷/设计工作流；分析可提取矢量元素、字体与元数据，用于作品归属鉴定。
+- id: 3000162
+  key: fpx_76357ba5b97b
+  name: CorelDRAW drawing template (zipped v14-v16)
+  exts:
+  - cdrt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 50 4B 03 04
+  - offset: 30
+    hex: 6D 69 6D 65 74 79 70 65 61 70 70 6C 69 63 61 74 69 6F 6E 2F 78 2D 76 6E 64
+      2E 63 6F 72 65 6C 2E 64 72 61 77 2E 74 65 6D 70 6C 61 74 65 2B 7A 69 70 50 4B
+      03 04
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: CorelDRAW 矢量绘图，Corel 1989 年发布；PC 平面设计老牌矢量格式；出现在印刷/设计工作流；分析可提取矢量元素、字体与元数据，用于作品归属鉴定。
+- id: 3000163
+  key: fpx_4f0387a2a452
+  name: CorelDRAW drawing template (zipped v17-v21)
+  exts:
+  - cdrt
+  - cdt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 50 4B 03 04
+  - offset: 30
+    hex: 6D 69 6D 65 74 79 70 65 61 70 70 6C 69 63 61 74 69 6F 6E 2F 78 2D 76 6E 64
+      2E 63 6F 72 65 6C 2E 7A 63 66 2E 64 72 61 77 2E 74 65 6D 70 6C 61 74 65 2B 7A
+      69 70 50 4B 03 04
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: CorelDRAW 矢量绘图，Corel 1989 年发布；PC 平面设计老牌矢量格式；出现在印刷/设计工作流；分析可提取矢量元素、字体与元数据，用于作品归属鉴定。
+- id: 3000164
+  key: fpx_3f6058e48d51
+  name: ChemDraw model
+  exts:
+  - cdx
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '56'
+  - offset: 12
+    hex: 00 00 00 00
+  - offset: 18
+    hex: 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ChemDraw/Chem3D 化学结构，PerkinElmer 1985 年起；化学论文/药物研发标准结构格式；出现在化学实验室环境；可提取分子结构，科研/专利取证。
+- id: 3000165
+  key: fpx_9090e07410b0
+  name: AutoCAD Configuration
+  exts:
+  - cfg
+  mime: ''
+  magic:
+  - offset: 2
+    hex: 2F
+  - offset: 5
+    hex: 2F 31
+  - offset: 8
+    hex: 20 31
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: AutoCAD 配置，Autodesk 1982 年起；出现在 CAD 工作站；配置可揭示软件版本/许可/工作流，工程环境取证。
+- id: 3000166
+  key: fpx_58147d5ed4d6
+  name: NO$C64 Configuration (v1.x)
+  exts:
+  - cfg
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 3B 6E 6F 24 63 36 34 20 31 2E
+  - offset: 11
+    hex: 20 67 65 6E 65 72 61 74 65 64 20 63 6F 6E 66 69 67 20 66 69 6C 65 20 2D 20
+      64 6F 20 6E 6F 74 20 65 64 69 74 0D 0A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000167
+  key: fpx_0a7153f70875
+  name: Computer Graphics Metafile (Clear Text)
+  exts:
+  - cgm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '42'
+  - offset: 3
+    hex: 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: CGM 计算机图形元文件，ANSI/ISO 1986 年标准；工业/工程矢量图交换格式，S1000D 技术文档仍在用；出现在工程图纸/技术手册；分析可提取图形对象与标注，工业文档取证相关。
+- id: 3000168
+  key: fpx_5657876c2928
+  name: DCTV Paint Clip
+  exts:
+  - clip
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 44 43 43 4C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000169
+  key: fpx_ada3f54a7ac0
+  name: IFF Color Map
+  exts:
+  - cmap
+  - pal
+  - iff
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 49 4C 42 4D 43 4D 41 50
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000170
+  key: fpx_28bbfa9926d2
+  name: Linux kernel x86 bootable
+  exts:
+  - dat
+  - bin
+  mime: ''
+  magic:
+  - offset: 510
+    hex: 55 AA EB
+  - offset: 514
+    hex: 48 64 72 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Linux 内核/启动镜像（含 ARM/RISC-V zImage）；固件与磁盘镜像常见；提取内核版本/配置，逆向与版本鉴定。
+- id: 3000171
+  key: fpx_9e0991c4de50
+  name: MapInfo MapBasic tabular DataBase
+  exts:
+  - dat
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '03'
+  - offset: 7
+    hex: '00'
+  - offset: 12
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MapInfo GIS（.mif/.tab/.wor），Pitney Bowes 1986 年起；桌面地理信息系统；出现在 GIS 工作目录；可提取空间数据/坐标，位置取证与城市规划分析。
+- id: 3000172
+  key: fpx_5c7c8a77758a
+  name: Bitcoin Core wallet
+  exts:
+  - dat
+  mime: ''
+  magic:
+  - offset: 1
+    hex: 00 00 00
+  - offset: 7
+    hex: 00 00 00 00 00 62 31 05 00 09 00 00 00 00
+  - offset: 22
+    hex: 00 00 00 09 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 比特币核心钱包数据文件，2009 年中本聪发布，存储私钥/交易历史/地址簿；加密货币取证与资金流分析的核心目标；出现于安装过 Bitcoin Core
+    的设备或冷钱包备份，分析可还原地址归属与转账网络。
+- id: 3000173
+  key: fpx_e0dc9ae2e718
+  name: Corel DESIGNER graphics (generic RIFF)
+  exts:
+  - des
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 44 45 53
+  - offset: 12
+    hex: 76 72 73 6E 02 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000174
+  key: fpx_25b4ea2edf19
+  name: HackRF firmware
+  exts:
+  - dfu
+  mime: ''
+  magic:
+  - offset: 0
+    hex: DA FF
+  - offset: 1040
+    hex: 48 41 43 4B 52 46 46 57
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HackRF One 软件无线电（SDR）固件镜像，2013 年开源项目（Great Scott Gadgets）；出现在 HackRF 刷机包或设备固件
+    dump；分析可确认设备型号与固件版本、校验刷机包完整性，无线电取证。
+- id: 3000175
+  key: fpx_6232d961e8ef
+  name: DjVu multi-page document
+  exts:
+  - djvu
+  - djv
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 41 54 26 54 46 4F 52 4D
+  - offset: 12
+    hex: 44 4A 56 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DjVu，AT&T 1996 年发布，扫描文档高压缩；图书馆/古籍数字化；出现在电子书/扫描存档；文档取证提取。
+- id: 3000176
+  key: fpx_f8b91ade9f8e
+  name: DjVu single-page document
+  exts:
+  - djvu
+  - djv
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 41 54 26 54 46 4F 52 4D
+  - offset: 12
+    hex: 44 4A 56 55
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DjVu，AT&T 1996 年发布，扫描文档高压缩；图书馆/古籍数字化；出现在电子书/扫描存档；文档取证提取。
+- id: 3000177
+  key: fpx_162c793f1297
+  name: Tasmota firmware for ESP8266 configuration Dump (v5)
+  exts:
+  - dmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 09 12 5C 53
+  - offset: 469
+    hex: 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F 40 41
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ESP32/ESP8266 固件（Arduino/IDF/Tasmota）；物联网设备；出现在 IoT 设备固件；IoT 安全取证。
+- id: 3000178
+  key: fpx_77389a6c9bc2
+  name: Tasmota firmware for ESP8266 configuration Dump (v6.2.1.0)
+  exts:
+  - dmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 09 12 5C 53
+  - offset: 8
+    hex: 62 62 66 63
+  - offset: 469
+    hex: 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F 40 41
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ESP32/ESP8266 固件（Arduino/IDF/Tasmota）；物联网设备；出现在 IoT 设备固件；IoT 安全取证。
+- id: 3000179
+  key: fpx_23f158d580de
+  name: DeLorme Street Atlas Map Transfer
+  exts:
+  - dmt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: D0 CF 11 E0 A1 B1 1A E1 00
+  - offset: 1024
+    hex: 52 00 6F 00 6F 00 74 00 20 00 45 00 6E 00 74 00 72 00 79 00
+  - offset: 1152
+    hex: 44 00 65 00 4C 00 6F 00 72 00 6D 00 65 00 43 00 6F 00 6D 00 70 00 6F 00 6E
+      00 65 00 6E 00 74 00 73 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DeLorme/OziExplorer/Navitel/Sygic 导航地图，各国车载/户外导航软件；出现在导航设备/手机应用数据；位置取证提取轨迹与地图缓存。
+- id: 3000180
+  key: fpx_143092e36e58
+  name: Digital Sound Interface Kit (RIFF) module
+  exts:
+  - dsm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 44 53 4D 46 53 4F 4E 47
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000181
+  key: fpx_a0d6a49ed18b
+  name: DuckDB database
+  exts:
+  - duckdb
+  - ddb
+  - db
+  mime: ''
+  magic:
+  - offset: 8
+    hex: 44 55 43 4B
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DuckDB，2019 年开源的嵌入式分析型数据库（OLAP），列式存储；数据分析新贵；出现在数据科学家环境/分析管道；可提取表结构与数据，分析取证中处理新型数据库。
+- id: 3000182
+  key: fpx_df49a01f71e8
+  name: MediaTek preloader images
+  exts:
+  - bin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 45 4D 4D 43 5F 42 4F 4F 54
+  - offset: 512
+    hex: 42 52 4C 59 54
+  - offset: 532
+    hex: 42 42 42 42
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 联发科 preloader 引导；安卓手机 boot 链；手机固件逆向。
+- id: 3000183
+  key: fpx_a3e48b77b41f
+  name: EndNote Library
+  exts:
+  - enl
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 50 4B 03 04
+  - offset: 25
+    hex: 00 08 00 00 00 72 65 66 73 2E 4D 59 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: EndNote 文献库，Clarivate（原 ISI）1980s 起；出现在学术研究环境；可提取文献引用/PDF 链接，学术行为取证。
+- id: 3000184
+  key: fpx_ee55c1d1d723
+  name: EndNote Library (old)
+  exts:
+  - enl
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00
+  - offset: 30
+    hex: 20 20 40 40 40 20 00 00 40 40 40 40
+  - offset: 164
+    hex: 0D 0A 45 4E 0D 44 42 0A 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: EndNote 文献库，Clarivate（原 ISI）1980s 起；出现在学术研究环境；可提取文献引用/PDF 链接，学术行为取证。
+- id: 3000185
+  key: fpx_a0cb967ec232
+  name: Microsoft Streets and Trips map
+  exts:
+  - est
+  mime: ''
+  magic:
+  - offset: 0
+    hex: D0 CF 11 E0 A1 B1 1A E1 00
+  - offset: 1024
+    hex: 52 00 6F 00 6F 00 74 00 20 00 45 00 6E 00 74 00 72 00 79 00
+  - offset: 1152
+    hex: 43 00 6F 00 6E 00 74 00 65 00 6E 00 74 00 73
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 微软地图软件（MapPoint/Streets），1990s-2000s；出现在老 PC 导航数据；位置取证考古。
+- id: 3000186
+  key: fpx_4648098c2b17
+  name: ARJ self-extracting archive
+  exts:
+  - exe
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4D 5A
+  - offset: 5
+    hex: 00 00 00 02 00
+  - offset: 12
+    hex: FF FF
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ARJ 压缩格式，Robert Jung 1990s 开发；90 年代 DOS 时代与 ZIP/RAR 三分天下；出现在老软件分发/BBS 时代存档；分析需专用解压，内含文件清单可还原归档内容。
+- id: 3000187
+  key: fpx_d5caf2ddd438
+  name: NSIS - Nullsoft Scriptable Install System
+  exts:
+  - exe
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00 B8 00 00 00 00 00 00 00 40
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00
+  - offset: 61
+    hex: 00 00 00 0E 1F BA 0E 00 B4 09 CD 21 B8 01 4C CD 21 54 68 69 73 20 70 72 6F
+      67 72 61 6D 20 63 61 6E 6E 6F 74 20 62 65 20 72 75 6E 20 69 6E 20 44 4F 53 20
+      6D 6F 64 65 2E 0D 0D 0A 24 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: NSIS 安装包，Nullsoft 2000 年开源；Windows 免费软件安装包事实标准；出现在几乎所有 Windows 免费软件；分析可提取安装脚本（.nsi
+    编译后为字节码）与内嵌文件，恶意安装包分析常见目标。
+- id: 3000188
+  key: fpx_0004579aa6b2
+  name: PKLITE32 v1.1 compressed Win32 Executable
+  exts:
+  - exe
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4D 5A
+  - offset: 3
+    hex: '00'
+  - offset: 5
+    hex: 00 00 00 04 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: PKWARE 压缩家族，Phil Katz 1989 年发明 ZIP 后推出；PKLITE 压缩 DOS/Win 可执行文件，PKSFX 自解压，WinZip
+    1991 年图形化；出现在老软件安装包/自解压程序；分析可还原压缩前的可执行文件，逆向时先解壳再分析。
+- id: 3000189
+  key: fpx_c90083c0b6a1
+  name: The Need For Speed textures
+  exts:
+  - fam
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 77 77 77 77 04 00 00 00 18 00 00 00
+  - offset: 24
+    hex: 77 77 77 77
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 《极品飞车》系列音效/纹理库，EA 1994 年起；.bnk/.fam/.fmm；出现在 NFS 游戏目录；提取音频/纹理用于模组与逆向，NFS 改装社区常用。
+- id: 3000190
+  key: fpx_9e8119a62850
+  name: Windows CE / Pocket PC RIFF bitmap font
+  exts:
+  - font
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 46 4F 4E 54 63 68 72 73
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000191
+  key: fpx_1b579f545c9e
+  name: FMOD Sample Bank (RIFF format)
+  exts:
+  - bank
+  - fsb
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 46 45 56 20 46 4D 54 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000192
+  key: fpx_5080f0740c37
+  name: ZOOM G1Xon patch
+  exts:
+  - g1xon
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 64 00 00 00 50 4B 03 04
+  - offset: 34
+    hex: 54 6F 6E 65 4C 69 62 2E 64 61 74 61
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ZOO 归档，1985 年 Rahul Dhesi 开发；BBS 早期分发常用，跨平台可移植；出现在 BBS 时代老存档；分析需专用工具，已成考古格式。
+- id: 3000193
+  key: fpx_4fb6994b673b
+  name: Garmin Mapsource Img (actual compressed maps)
+  exts:
+  - img
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 96 96 96 96 96 96 96 96 96 96
+  - offset: 12
+    hex: 96 96 96
+  - offset: 16
+    hex: D2 C5 DD DF DB D1 96 94
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Garmin/Magellan 地图数据（GPS 设备）；出现在 GPS/导航设备导出；可提取航点/轨迹/地图包，位置取证还原行踪。
+- id: 3000194
+  key: fpx_6d83ab9ad145
+  name: GoDot C64 Image Processing - Loader
+  exts:
+  - ldr
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 C0 4C
+  - offset: 4
+    hex: C0 80
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000195
+  key: fpx_0abadfa467d2
+  name: GoDot C64 Image Processing - Module
+  exts:
+  - mod
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 2
+    hex: 4C
+  - offset: 5
+    hex: 20 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000196
+  key: fpx_06678d132e48
+  name: GoDot C64 Image Processing - Saver
+  exts:
+  - svr
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 C0 4C
+  - offset: 4
+    hex: C0 40 00 01
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000197
+  key: fpx_f9ccc1718034
+  name: ArcGIS ArcMap Graph
+  exts:
+  - grf
+  mime: ''
+  magic:
+  - offset: 0
+    hex: D0 CF 11 E0 A1 B1 1A E1
+  - offset: 1536
+    hex: 52 00 6F 00 6F 00 74 00 20 00 45 00 6E 00 74 00 72 00 79
+  - offset: 1664
+    hex: 44 00 61 00 74 00 61 00 47 00 72 00 61 00 70 00 68 00 54
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ArcGIS 制图工程，Esri 1990s 起行业标准 GIS；出现在 GIS 工作站；可提取地图图层与元数据，位置取证。
+- id: 3000198
+  key: fpx_f6a4f9da7d3a
+  name: Hierarchical Data Format Release 5
+  exts:
+  - he5
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 89 48 44 46 0D 0A 1A
+  - offset: 96
+    hex: 48 45 41 50
+  - offset: 136
+    hex: 48 44 46 45 4F 53 00 00 48 44 46 45 4F 53 20 49 4E 46 4F 52 4D 41 54 49 4F
+      4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: HDF5，HDF Group 1998 年开源；科学计算与深度学习权重标准存储；出现在科研数据/模型文件；可提取数据集结构与属性，科研数据取证。
+- id: 3000199
+  key: fpx_6225cd7022f2
+  name: Lotus Magellan all drives Index
+  exts:
+  - idx
+  mime: ''
+  magic:
+  - offset: 2
+    hex: 46 69 6C 65 73 20 6F 6E 20 41 6C 6C 20 44 72 69 76 65 73 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Garmin/Magellan 地图数据（GPS 设备）；出现在 GPS/导航设备导出；可提取航点/轨迹/地图包，位置取证还原行踪。
+- id: 3000200
+  key: fpx_ed1af453d556
+  name: IFF ANIM (Amiga delta/RLE encoded bitmap animation)
+  exts:
+  - anim
+  - anm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 41 4E 49 4D 46 4F 52 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000201
+  key: fpx_528ecf8d4160
+  name: AVM FRITZ!Box firmware
+  exts:
+  - image
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 2E 2F
+  - offset: 5
+    hex: 2F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 30
+  - offset: 103
+    hex: 30 37 35
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 德国 AVM 公司 FRITZ!Box 路由器固件镜像；出现在 FRITZ!Box 刷机包；分析可确认固件版本/设备型号，路由器固件取证与供应链核验。
+- id: 3000202
+  key: fpx_8b0fd9c155a4
+  name: Imago Orpheus module
+  exts:
+  - imf
+  mime: ''
+  magic:
+  - offset: 60
+    hex: 49 4D 31 30
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000203
+  key: fpx_3021fb1cac35
+  name: Garmin basemap
+  exts:
+  - img
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00 00 00 00 00 00
+  - offset: 16
+    hex: 44 53 4B 49 4D 47
+  - offset: 64
+    hex: 02 47 41 52 4D 49 4E 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Garmin/Magellan 地图数据（GPS 设备）；出现在 GPS/导航设备导出；可提取航点/轨迹/地图包，位置取证还原行踪。
+- id: 3000204
+  key: fpx_5e6b6cf3c2c3
+  name: NeXT DiskCopyII floppy image
+  exts:
+  - diskimage
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 02 00 00 00 00 50 00 00 00
+  - offset: 14
+    hex: 00 00 00 07 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 老软盘镜像（DOS 360k/720k/1440k、Atari ST、NeXT DiskCopy、PC98、IPF 高保真）；1980s-90s 分发介质；软盘考古与数据恢复。
+- id: 3000205
+  key: fpx_b791c6ca34df
+  name: Anex86 PC98 floppy image (generic)
+  exts:
+  - fdi
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00 00
+  - offset: 8
+    hex: 00 10 00 00
+  - offset: 32
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 老软盘镜像（DOS 360k/720k/1440k、Atari ST、NeXT DiskCopy、PC98、IPF 高保真）；1980s-90s 分发介质；软盘考古与数据恢复。
+- id: 3000206
+  key: fpx_46cca0fe630f
+  name: C64 NBZ disk image
+  exts:
+  - nbz
+  mime: ''
+  magic:
+  - offset: 1
+    hex: 4D 4E 49 42 2D 31 35 34 31 2D 52 41 57
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000207
+  key: fpx_50ef039f9851
+  name: QNX volume disk image
+  exts:
+  - img
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 76 6F 6C 20
+  - offset: 34
+    hex: 2F
+  - offset: 38
+    hex: 2F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: QNX 文件系统（1980s 实时 OS）；汽车/工业系统；工控取证。
+- id: 3000208
+  key: fpx_6814de911bb3
+  name: Trimmed Nintendo Switch Game Cartridge (NX Card Image)
+  exts:
+  - xci
+  mime: ''
+  magic:
+  - offset: 256
+    hex: 48 45 41 44
+  - offset: 263
+    hex: 00 FF FF FF FF 00
+  - offset: 270
+    hex: 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 任天堂主机镜像家族：GameCube（2001）/Wii（2006）/3DS（2011）/Switch（2017）光盘/卡带；出现在各代游戏镜像；提取游戏与更新数据，主机游戏取证/模拟相关。
+- id: 3000209
+  key: fpx_43ecd9266857
+  name: MapInfo MapBasic data Index
+  exts:
+  - ind
+  mime: ''
+  magic:
+  - offset: 0
+    hex: F8 E8 71 01 64 00 00 02 00
+  - offset: 11
+    hex: '00'
+  - offset: 13
+    hex: 00 E7 15 0A 00 1D 61 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MapInfo GIS（.mif/.tab/.wor），Pitney Bowes 1986 年起；桌面地理信息系统；出现在 GIS 工作目录；可提取空间数据/坐标，位置取证与城市规划分析。
+- id: 3000210
+  key: fpx_1b0f4e25a682
+  name: Interchangeable Preservation Format floppy disk image
+  exts:
+  - ipf
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 43 41 50 53
+  - offset: 12
+    hex: 49 4E 46 4F
+  - offset: 108
+    hex: 49 4D 47 45
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 老软盘镜像（DOS 360k/720k/1440k、Atari ST、NeXT DiskCopy、PC98、IPF 高保真）；1980s-90s 分发介质；软盘考古与数据恢复。
+- id: 3000211
+  key: fpx_942d9be006bd
+  name: ISO 9660 CD image
+  exts:
+  - iso
+  mime: ''
+  magic:
+  - offset: 436
+    hex: '00'
+  - offset: 461
+    hex: '00'
+  - offset: 477
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO 9660 光盘文件系统，1988 年标准；CD-ROM 统一文件系统；出现在光盘镜像/安装盘；提取光盘目录与文件，软件分发考古/取证。
+- id: 3000212
+  key: fpx_96eadd75627b
+  name: iTunes CoverFlow data
+  exts:
+  - itc
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 01 1C 69 74 63 68
+  - offset: 24
+    hex: 61 72 74 77
+  - offset: 288
+    hex: 69 74 65 6D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000213
+  key: fpx_a3db9e435a17
+  name: iTunes Cover Flow Data (v2)
+  exts:
+  - itc2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 01 1C 69 74 63 68
+  - offset: 24
+    hex: 61 72 74 77
+  - offset: 288
+    hex: 69 74 65 6D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000214
+  key: fpx_b6ed173a6ae0
+  name: iTunes Music Library
+  exts:
+  - itl
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 68 64 66 6D 00 00 00
+  - offset: 8
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000215
+  key: fpx_ad6480156cf4
+  name: SuperMap World GIS Line Style Library
+  exts:
+  - lsl
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 98 D1 C9 0F
+  - offset: 8
+    hex: 00 00 00 00
+  - offset: 13
+    hex: 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SuperMap GIS（中国超图），1997 年起国产 GIS 主流；出现在国内 GIS 项目；可提取空间数据，国产 GIS 取证。
+- id: 3000216
+  key: fpx_cacb1e519243
+  name: Mac StuffIt Self-Extracting Archive
+  exts:
+  - sea
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 50 50 4C 61 75 73 74 21
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000217
+  key: fpx_06f655dae8bf
+  name: Mac Adobe Photoshop native format (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 38 42 49 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000218
+  key: fpx_2929767792c1
+  name: Mac Pagemaker 6.5 (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 42 36 35
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000219
+  key: fpx_504f990257e4
+  name: Mac Aldus FreeHand drawing (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 61 63 66 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000220
+  key: fpx_f525aafa3046
+  name: Adobe/Outline Font Metric (Fontographer) (MacBinary)
+  exts:
+  - afm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 54 45 58 54 61 43 61 32
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000221
+  key: fpx_4550da32d3cd
+  name: Mac AIFF audio (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 49 46 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000222
+  key: fpx_fcb43c26f3b3
+  name: Mac PageMaker 3 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 4C 42 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000223
+  key: fpx_51c719760418
+  name: Mac PageMaker 4 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 4C 42 34
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000224
+  key: fpx_e7d2f870fc0a
+  name: Mac PageMaker 5 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 4C 42 35
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000225
+  key: fpx_aad797e67d85
+  name: Mac PageMaker 6 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 4C 42 36
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000226
+  key: fpx_e87b94d672ae
+  name: Mac PageMaker 3 template (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 4C 54 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000227
+  key: fpx_12899f9d40fd
+  name: Mac Microsoft Works data base (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 57 44 42
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000228
+  key: fpx_57dbf5a99d54
+  name: Mac Microsoft Works spreadsheet (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 57 53 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000229
+  key: fpx_7565b08e9c56
+  name: Mac AppleWorks word processor document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 57 57 50
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000230
+  key: fpx_58a5309ef1c9
+  name: Mac BMP bitmap (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 42 4D 50 70
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000231
+  key: fpx_4300666886bc
+  name: Mac Claris CAD drawing (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 43 43 41 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000232
+  key: fpx_9402628dfeb6
+  name: Mac control panel data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 63 64 65 76
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000233
+  key: fpx_cf699751182d
+  name: Mac simulated circuit (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 43 49 52 43
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000234
+  key: fpx_bd6164f9e01e
+  name: Mac Text clippings (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 63 6C 70 74
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000235
+  key: fpx_8aa786733345
+  name: Mac Toast 3 Project (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 43 72 54 43
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000236
+  key: fpx_cf5939f466a3
+  name: Mac Scitex data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 2E 2E 43 54
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000237
+  key: fpx_917139c35c82
+  name: Claris Works word processor (MacBinary)
+  exts:
+  - cwk
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 4F 52 44 42 4F 42 4F
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000238
+  key: fpx_a1739fa008ca
+  name: Claris Works text (MacBinary)
+  exts:
+  - cwk
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 43 57 57 50 42 4F 42 4F
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000239
+  key: fpx_6a494baaedb2
+  name: Mac Extensis Portfolio images data base (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 44 42 53 45
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000240
+  key: fpx_4ed8c6678733
+  name: Mac Microsoft Word dictionary (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 44 43 54 35
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000241
+  key: fpx_49964b6399e9
+  name: Mac Disk Doubler data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 44 44 46 4C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000242
+  key: fpx_cfc7fd41e046
+  name: Mac Claris Draw drawing (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 64 44 52 57
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000243
+  key: fpx_1cf35cf90093
+  name: Mac Desk Accessory suitcase (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 64 66 69 6C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000244
+  key: fpx_7d9f02b6c589
+  name: Mac MacDraw drawing (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 44 52 57 47
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000245
+  key: fpx_0656dd3e8019
+  name: Mac AutoCAD drawing (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 44 57 47 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000246
+  key: fpx_d127f0a6ebce
+  name: Mac After Effects project (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 45 67 67 50
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000247
+  key: fpx_84cee951ed00
+  name: Mac RagTime Classic document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 46 23 2B 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000248
+  key: fpx_0b5863fa8132
+  name: Mac Display font (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 66 66 69 6C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000249
+  key: fpx_fb03d941ca4b
+  name: Mac FreeHand 5 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 46 48 35 30
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000250
+  key: fpx_f8fa320249e4
+  name: Mac FreeHand 3 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 46 48 44 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000251
+  key: fpx_47d5cdbbc83b
+  name: Mac Function key (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 46 4B 45 59
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000252
+  key: fpx_0c0b9e3de4b9
+  name: Mac FileMaker 1 data base (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 46 4D 4B 24
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000253
+  key: fpx_b018fcdddfc9
+  name: Mac FileMaker Pro data base (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 46 4D 50 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000254
+  key: fpx_fbfc90d70db3
+  name: Mac Finder data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 46 4E 44 52
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000255
+  key: fpx_8d4c4a7eea95
+  name: Macintosh Application (MacBinary)
+  exts: []
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 41 50 50 4C
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000256
+  key: fpx_f809401e542b
+  name: Macintosh Encapsulated Postscript (MacBinary)
+  exts:
+  - eps
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 45 50 53 46
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000257
+  key: fpx_76c0a0eafaf9
+  name: Macintosh font suitcase (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 46 46 49 4C
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000258
+  key: fpx_135f538eefe1
+  name: Macintosh JPEG bitmap (MacBinary)
+  exts:
+  - jpg
+  - jpeg
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4A 50 45 47
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000259
+  key: fpx_434250eab76c
+  name: Macintosh Pict image (MacBinary)
+  exts:
+  - pct
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 49 43 54
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000260
+  key: fpx_4a5f228d6359
+  name: Mac StuffIt Deluxe archive (MacBinary)
+  exts:
+  - bin
+  - macbin
+  - sit
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 49 54 44
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000261
+  key: fpx_7c0e75fbd34a
+  name: Macintosh TIFF bitmap (MacBinary)
+  exts:
+  - tif
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 54 49 46 46
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000262
+  key: fpx_094c741372ef
+  name: Macintosh plain text (MacBinary)
+  exts:
+  - txt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 54 45 58 54
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000263
+  key: fpx_b28f07f6ec09
+  name: Mac PageMill's GIF bitmap (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 47 49 46 66
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000264
+  key: fpx_96e021e84618
+  name: Mac Microsoft Word glossary (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 47 4C 4F 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000265
+  key: fpx_8f7fe2f59950
+  name: Mac GNU gzip compressed data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 47 7A 69 70
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000266
+  key: fpx_ee22b25cde2e
+  name: Mac Toast 3 CD image (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 48 49 6D 67
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000267
+  key: fpx_b6f7b95eff51
+  name: Mac InDesign Document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 69 6E 44 64
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000268
+  key: fpx_72f4e2c83aa2
+  name: Mac System extension (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 49 4E 49 54
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000269
+  key: fpx_d38d2996d5d5
+  name: Mac JPEG 2000 bitmap (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 6A 70 32 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: JPEG 2000，ISO 2000 年标准，小波压缩；专业影像/医学/卫星图像；出现在专业摄影/医疗/遥感数据；可提取分辨率/图层，专业图像取证。
+- id: 3000270
+  key: fpx_6a3f10b0be6e
+  name: Mac True Type font (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 6C 66 69 6C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000271
+  key: fpx_f9018601569e
+  name: Mac Library (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4C 49 42 5C
+  - offset: 65
+    hex: 6C 69 62 72
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000272
+  key: fpx_2b55e85a8250
+  name: Mac Type 1 Font (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4C 57 46 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000273
+  key: fpx_e7aea0988cf3
+  name: MacDraw drawing (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 64 44 6F 63
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000274
+  key: fpx_94e8e7f58be5
+  name: Mac MIDI music (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 69 64 69
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000275
+  key: fpx_62ddb27aace6
+  name: Mac QuickTime video (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 6F 6F 56
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000276
+  key: fpx_e4d61ecf0cc6
+  name: Mac MP3 audio (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 50 33 5F
+  - offset: 65
+    hex: 4D 70 33 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000277
+  key: fpx_c83c63b58aec
+  name: Mac MPEG encoded data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 50 45 47
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000278
+  key: fpx_f920c1788d7a
+  name: Mac MPEG2 video (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 50 47 32
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000279
+  key: fpx_38e38a0258c0
+  name: Mac MacWrite Pro 1.5 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 50 57 64
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000280
+  key: fpx_84bd340add43
+  name: Mac Microsoft BASIC source (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 53 42 43
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000281
+  key: fpx_eb0f64a106f0
+  name: Microsoft Word document (MacBinary)
+  exts:
+  - doc
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 67
+    hex: 42 4E 4D 53 57 44
+  - offset: 74
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000282
+  key: fpx_bf1672604f62
+  name: Mac Director 8.5 project (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 56 38 35
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000283
+  key: fpx_3dd82baf6220
+  name: Mac Director 5 project (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 56 39 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000284
+  key: fpx_f191f23cbdf5
+  name: Mac MacWrite II document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 57 32 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000285
+  key: fpx_b64f16eec41c
+  name: Mac MacWrite II template (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 4D 57 32 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000286
+  key: fpx_64619acd524f
+  name: Mac WriteNow 3 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 6E 58 5E 32
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000287
+  key: fpx_cde2affec20d
+  name: Mac WriteNow 2 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 6E 58 5E 64
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000288
+  key: fpx_5bbbbf6147e5
+  name: Mac WriteNow dictionary (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 6E 58 5E 77
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000289
+  key: fpx_b631ad8aaeef
+  name: Mac Compact Pro compressed archive (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 41 43 54
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000290
+  key: fpx_623125cc50df
+  name: Mac Portable Document Format (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 44 46 5C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000291
+  key: fpx_4149c69f4b28
+  name: Mac Acrobat data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 44 46 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000292
+  key: fpx_f36875df9bf2
+  name: Mac PNG bitmap (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 4E 47 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000293
+  key: fpx_7ac01dfbda6e
+  name: Mac RealPlayer MP3 audio (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 4E 52 41
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000294
+  key: fpx_b9a373d6e822
+  name: Mac MacPaint bitmap (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 4E 54 47
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000295
+  key: fpx_546f040e3c75
+  name: Mac Preferences (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 52 45 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000296
+  key: fpx_ee81dbc377be
+  name: Mac THINK C project (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 52 4F 4A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000297
+  key: fpx_2727b3bc34ad
+  name: Mac Avid Pro Tools 5 project (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 50 54 35 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000298
+  key: fpx_6a833b2cf307
+  name: Mac THINK Pascal project (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 51 50 52 4A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000299
+  key: fpx_accbfb4ce1f7
+  name: Mac RagTime Classic text document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 52 23 2B 41
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000300
+  key: fpx_cbf516f608b2
+  name: Mac resource data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 72 73 72 63
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000301
+  key: fpx_c3d73bb4d9e8
+  name: Mac LiveCode stack (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 52 53 54 4B
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000302
+  key: fpx_8d2ca5db9154
+  name: Mac RTF document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 52 54 46 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000303
+  key: fpx_693fd8463470
+  name: Mac RagTime 2 text document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 23 2B 41
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000304
+  key: fpx_579c11ecb6b9
+  name: Mac Scrapbook (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 73 63 62 6B
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000305
+  key: fpx_2a3db019bb77
+  name: Mac Defender scores (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 43 46 4C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000306
+  key: fpx_71bba9b685c8
+  name: Mac Startup screen (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 43 52 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000307
+  key: fpx_ed17dc029e33
+  name: Sound Designer II audio (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 64 32 66 53 64 32 61
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000308
+  key: fpx_0ea0459556fe
+  name: Mac StuffIt segment (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 65 67 5C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: StuffIt 压缩，Aladdin Systems 1987 年推出；90 年代 Mac 互联网下载默认格式；出现在 Mac 老软件/分享包；分析需解压
+    Mac 资源分支（Data Fork/Resource Fork 分离）。
+- id: 3000309
+  key: fpx_8183e3487fa2
+  name: Mac OpenType font (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 73 66 6E 74
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000310
+  key: fpx_a526b9a3ce40
+  name: Mac shared library (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 73 68 6C 62
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000311
+  key: fpx_ecb4d8bc074c
+  name: Mac PowerPoint 3 presentation (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 4C 44 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000312
+  key: fpx_c8dabf6e86b5
+  name: Mac PowerPoint 8 presentation (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 4C 44 38
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000313
+  key: fpx_a3a6a637e505
+  name: Mac Flash editor data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 50 41 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000314
+  key: fpx_a26e6c61dd9e
+  name: Mac SuperPaint data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 50 6E 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000315
+  key: fpx_e09542c99169
+  name: Mac HyperCard stack (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 54 41 4B
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000316
+  key: fpx_db3fa737cdba
+  name: Mac Flash player data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 53 57 46 4C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000317
+  key: fpx_74df8b9e344e
+  name: Mac Unix tar archive (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 54 41 52 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000318
+  key: fpx_0243d8727dbb
+  name: Mac Eudora ToC (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 54 4F 56 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000319
+  key: fpx_9743b962889d
+  name: Mac SimpleText read-only (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 74 74 72 6F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000320
+  key: fpx_4ec4aebefe7f
+  name: Mac Universal Disk image (DMG) (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 75 64 69 66
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000321
+  key: fpx_1897e4d000cd
+  name: Mac U-LAW audio (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 55 4C 41 57
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000322
+  key: fpx_2c285b948300
+  name: Mac Microsoft Word document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 34 42 4E
+  - offset: 65
+    hex: 57 44 42 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000323
+  key: fpx_504767ec410b
+  name: Mac Mac Word 6 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 36 42 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000324
+  key: fpx_94b65624e692
+  name: Mac Mac Word 8 document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 38 42 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000325
+  key: fpx_e27213f91959
+  name: Mac Wave sound (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 2E 57 41 56
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000326
+  key: fpx_97a76a910b4d
+  name: Mac Wave audio (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 41 56 45
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000327
+  key: fpx_d4156996ae30
+  name: Mac Microsoft Word help (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 48 4C 50
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000328
+  key: fpx_0cfeb1c7ed8f
+  name: Mac WordPerfect 4 PC document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 2E 57 50 34
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000329
+  key: fpx_334a11d7ada8
+  name: Mac WordPerfect 4.2 PC document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 50 34 32
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000330
+  key: fpx_117a8beb961b
+  name: Mac WordPerfect 5.1 PC document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 2E 57 50 35
+  - offset: 65
+    hex: 57 50 35 30
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000331
+  key: fpx_f81ceb859cbb
+  name: Mac Wordperfect 1 text document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 50 44 30
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000332
+  key: fpx_bd9dad3f872f
+  name: Mac Wordperfect 2 text document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 50 44 31
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000333
+  key: fpx_dc8a0b5a5a93
+  name: Mac Wordperfect 3 text document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 50 44 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000334
+  key: fpx_232bb268bd3a
+  name: Mac Microsoft Word print data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 50 52 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000335
+  key: fpx_2dff43727014
+  name: Mac Microsoft Word template (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 57 54 42 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000336
+  key: fpx_580a9d426266
+  name: Mac QuarkXPress document (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 58 44 4F 43
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000337
+  key: fpx_7a8a8bbcb458
+  name: Mac Excel 1 spreadsheet (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 58 4C 42 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000338
+  key: fpx_409731a585fe
+  name: Mac Microsoft Excel (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 58 4C 53 5C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000339
+  key: fpx_c890b073f4fe
+  name: Mac Excel 3 spreadsheet (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 58 4C 53 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000340
+  key: fpx_0bfd0065e2a5
+  name: Mac Excel 4 spreadsheet (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 58 4C 53 34
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000341
+  key: fpx_38acdffc8040
+  name: Mac Excel 2.2 spreadsheet (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 58 4C 53 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000342
+  key: fpx_c3c379a7b3af
+  name: Mac QuarkXPress template (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 58 54 4D 50
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000343
+  key: fpx_23784438fd71
+  name: Mac Zip compressed archive (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 5A 49 50 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000344
+  key: fpx_5185cb539e75
+  name: Mac Compress compressed archive (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 5A 49 56 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000345
+  key: fpx_063d1b3e4276
+  name: Mac System data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 7A 73 79 73
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000346
+  key: fpx_6f3287b43043
+  name: Mac Pre-System 7 system data (MacBinary)
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 65
+    hex: 5A 53 59 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000347
+  key: fpx_3e152f74eb08
+  name: MacBinary 1
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 74
+    hex: '00'
+  - offset: 82
+    hex: 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000348
+  key: fpx_3b79238eacee
+  name: MacBinary 2
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 74
+    hex: '00'
+  - offset: 82
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000349
+  key: fpx_0a704451e834
+  name: MacBinary 3
+  exts:
+  - bin
+  - macbin
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '00'
+  - offset: 74
+    hex: '00'
+  - offset: 82
+    hex: '00'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MacPaint/MacBinary，Apple 1984 年 Mac 图像与封装；Mac 早期图像标准；出现在老 Mac 文档；平台考古。
+- id: 3000350
+  key: fpx_0537ea478749
+  name: OziExplorer Map data
+  exts:
+  - map
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4F 7A 69 45 78 70 6C 6F 72 65 72 20 4D 61 70 20 44 61 74 61 20 46 69 6C 65
+      20 56 65 72 73 69 6F 6E 20
+  - offset: 35
+    hex: 2E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DeLorme/OziExplorer/Navitel/Sygic 导航地图，各国车载/户外导航软件；出现在导航设备/手机应用数据；位置取证提取轨迹与地图缓存。
+- id: 3000351
+  key: fpx_5d419deab6ad
+  name: Magellan MapSend
+  exts:
+  - trk
+  - wpt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 0D 34 44 35 33 33 33 33
+  - offset: 9
+    hex: 20 4D 53 33
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Garmin/Magellan 地图数据（GPS 设备）；出现在 GPS/导航设备导出；可提取航点/轨迹/地图包，位置取证还原行踪。
+- id: 3000352
+  key: fpx_c280b00e1116
+  name: Qualcomm Modem Binary firmware
+  exts:
+  - mbn
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 47 46 43
+  - offset: 40
+    hex: 42 42 43 46 47 4D 42 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 高通 modem 固件（.mbn）；安卓手机基带；手机取证/基带安全研究。
+- id: 3000353
+  key: fpx_9633cb69e5c3
+  name: Mobipocket eBook Auxiliary data
+  exts:
+  - mbp
+  mime: ''
+  magic:
+  - offset: 60
+    hex: 42 50 41 52 4D 4F 42 49 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000354
+  key: fpx_db3673f8acf2
+  name: Amazon Kindle ebook metadata
+  exts:
+  - mbpv2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 7B 22 6D 64 35 22 3A 22
+  - offset: 40
+    hex: 22 2C 22 70 61 79 6C 6F 61 64 22 3A 7B 22 74 79 70 65 22 3A 22 45 42 4F 4B
+      22 2C 22
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000355
+  key: fpx_0ae1608f685d
+  name: MapInfo MapBasic application eXtension (generic)
+  exts:
+  - mbx
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 21 41 70 70 0A 21 56 65 72 73 69 6F 6E 20
+  - offset: 18
+    hex: 21 43 68 61 72 73 65 74 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MapInfo GIS（.mif/.tab/.wor），Pitney Bowes 1986 年起；桌面地理信息系统；出现在 GIS 工作目录；可提取空间数据/坐标，位置取证与城市规划分析。
+- id: 3000356
+  key: fpx_19907b6a4f41
+  name: MapLinx Data File (generic)
+  exts:
+  - mdf
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4D 44 46
+  - offset: 8
+    hex: 01 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SRF/TKUY/MapLinx 地图数据（各行业自研）；出现于垂直行业软件；取证价值低，识别用。
+- id: 3000357
+  key: fpx_c5dcff4cc18f
+  name: MapInfo Interchange Format
+  exts:
+  - mif
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '56'
+  - offset: 7
+    hex: '20'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MapInfo GIS（.mif/.tab/.wor），Pitney Bowes 1986 年起；桌面地理信息系统；出现在 GIS 工作目录；可提取空间数据/坐标，位置取证与城市规划分析。
+- id: 3000358
+  key: fpx_d44c77d104f8
+  name: Fasttracker 2-channel Amiga Module
+  exts:
+  - mod
+  mime: ''
+  magic:
+  - offset: 1080
+    hex: 32 43 48 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000359
+  key: fpx_3e7017261747
+  name: Fasttracker 6-channel Amiga Module
+  exts:
+  - mod
+  mime: ''
+  magic:
+  - offset: 1080
+    hex: 36 43 48 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000360
+  key: fpx_e58c4e43a205
+  name: Fasttracker 8-channel Amiga Module
+  exts:
+  - mod
+  mime: ''
+  magic:
+  - offset: 1080
+    hex: 38 43 48 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000361
+  key: fpx_2d5a44ffa01d
+  name: Octalyser 6-channel STe/Falcon Module
+  exts:
+  - mod
+  mime: ''
+  magic:
+  - offset: 1080
+    hex: 43 44 36 31
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000362
+  key: fpx_b13a4393d165
+  name: Octalyser 8-channel STe/Falcon Module
+  exts:
+  - mod
+  mime: ''
+  magic:
+  - offset: 1080
+    hex: 43 44 38 31
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000363
+  key: fpx_1e52a1ccb3ea
+  name: Protracker IFF module (v3.00)
+  exts: []
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 4D 4F 44 4C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000364
+  key: fpx_33ef72201673
+  name: SoundFX module (v1.3)
+  exts:
+  - mod
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 4F 4E 47
+  - offset: 9
+    hex: 00 00 00 00 00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000365
+  key: fpx_0f6b93963792
+  name: Microsoft Pocket Streets v8.0 (2004) Map
+  exts:
+  - mps
+  mime: ''
+  magic:
+  - offset: 1
+    hex: 00 09 00 B8 8A 08 00
+  - offset: 27
+    hex: 00 E4 04 00 00 00 00 00 00 4D 53 20 50 73 74 72 65 65 74 73 20 2D 20 56 38
+      2E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 微软地图软件（MapPoint/Streets），1990s-2000s；出现在老 PC 导航数据；位置取证考古。
+- id: 3000366
+  key: fpx_f19dfb6a2ecc
+  name: ZX Spectrum Next binary format (generic)
+  exts:
+  - nex
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4E 65 78 74 56
+  - offset: 6
+    hex: 2E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ZX Spectrum 磁带数据，Sinclair 1982 年发布；英国 8 位电脑；.tap/.bsc 磁带镜像；出现在 Spectrum 老软件；提取程序与游戏，英伦
+    8 位计算考古。
+- id: 3000367
+  key: fpx_96ac36393826
+  name: NIfTI-1 data format (little endian)
+  exts:
+  - nii
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 5C 01 00 00
+  - offset: 344
+    hex: 6E 2B 31 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: NIfTI-1/2 神经影像，NIH/NIfTI 2003 年发布；fMRI/MRI 研究事实标准；出现在脑影像研究数据；分析可提取扫描参数与影像，医学研究取证。
+- id: 3000368
+  key: fpx_e043b5d0ce0f
+  name: NIfTI-1 data format (big endian)
+  exts:
+  - nii
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 01 5C
+  - offset: 344
+    hex: 6E 2B 31 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: NIfTI-1/2 神经影像，NIH/NIfTI 2003 年发布；fMRI/MRI 研究事实标准；出现在脑影像研究数据；分析可提取扫描参数与影像，医学研究取证。
+- id: 3000369
+  key: fpx_e857b25605d1
+  name: Navitel 3.1 Map
+  exts:
+  - nm2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 47 4E 54 4D
+  - offset: 5
+    hex: 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DeLorme/OziExplorer/Navitel/Sygic 导航地图，各国车载/户外导航软件；出现在导航设备/手机应用数据；位置取证提取轨迹与地图缓存。
+- id: 3000370
+  key: fpx_8e2b2f17302c
+  name: Navitel 7 Map
+  exts:
+  - nm7
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 47 4E 4D 33 04 00 00 00 FF FF FF FF
+  - offset: 24
+    hex: 4E 49 44 58 52
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DeLorme/OziExplorer/Navitel/Sygic 导航地图，各国车载/户外导航软件；出现在导航设备/手机应用数据；位置取证提取轨迹与地图缓存。
+- id: 3000371
+  key: fpx_9e50c248ff3e
+  name: Normal Map
+  exts:
+  - nmf
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4E 4D 46 20
+  - offset: 7
+    hex: 00 54 52 49 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SRF/TKUY/MapLinx 地图数据（各行业自研）；出现于垂直行业软件；取证价值低，识别用。
+- id: 3000372
+  key: fpx_d2909fbda56c
+  name: Neato MediaFACE label template
+  exts:
+  - ntt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: D0 CF 11 E0 A1 B1 1A E1 00
+  - offset: 512
+    hex: 52 00 6F 00 6F 00 74 00 20 00 45 00 6E 00 74 00 72 00 79
+  - offset: 640
+    hex: 43 00 6F 00 6E 00 74 00 65 00 6E 00 74 00 73
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ACE 压缩格式，WinAce 1999 年发布，压缩率高但闭源；2000s 初网络分发常用；出现在老压缩包；分析需专用工具，已停止维护的格式常被恶意利用（WinAce
+    曾爆 RCE 漏洞 CVE-2018-20250）。
+- id: 3000373
+  key: fpx_dc807fa63f7c
+  name: Nintendo Switch Theme
+  exts:
+  - nxtheme
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 59 61 7A 30 00
+  - offset: 8
+    hex: 00 00 00 04 00 00 00 00 FF 53 41 52 43
+  - offset: 38
+    hex: 53 46 41 54
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 任天堂主机镜像家族：GameCube（2001）/Wii（2006）/3DS（2011）/Switch（2017）光盘/卡带；出现在各代游戏镜像；提取游戏与更新数据，主机游戏取证/模拟相关。
+- id: 3000374
+  key: fpx_ec15f09ba971
+  name: Sygic map
+  exts:
+  - pak
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 31 6B 61 70
+  - offset: 16
+    hex: 61 00 64 00 72 00 00 00 73 66 66 6F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DeLorme/OziExplorer/Navitel/Sygic 导航地图，各国车载/户外导航软件；出现在导航设备/手机应用数据；位置取证提取轨迹与地图缓存。
+- id: 3000375
+  key: fpx_ca6c570c60bc
+  name: DCTV Paint Palette
+  exts:
+  - pal
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 44 43 50 41
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000376
+  key: fpx_cbb82a092ec4
+  name: RIFF Palette (Extended)
+  exts:
+  - pal
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 50 41 4C 20 70 6C 74 68
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000377
+  key: fpx_85b9676ca78c
+  name: RIFF Palette
+  exts:
+  - pal
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 50 41 4C 20 64 61 74 61
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000378
+  key: fpx_d80660c9d2b9
+  name: PalmDOC text document
+  exts:
+  - pdb
+  mime: ''
+  magic:
+  - offset: 60
+    hex: 54 45 58 74 52 45 41 64
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000379
+  key: fpx_42bbca3fafbb
+  name: QuickDraw/PICT bitmap (v1)
+  exts:
+  - pct
+  - pict
+  - pic
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00
+  - offset: 522
+    hex: 11 01
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: PICT，Apple 1984 年起 Mac 图形格式；Mac 剪贴板/老软件标准；出现在老 Mac 文档；提取图形对象，Mac 考古。
+- id: 3000380
+  key: fpx_63fb9785ee57
+  name: QuickDraw/PICT bitmap (v2)
+  exts:
+  - pct
+  - pict
+  - pic
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00
+  - offset: 522
+    hex: 00 11 02 FF 0C 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: PICT，Apple 1984 年起 Mac 图形格式；Mac 剪贴板/老软件标准；出现在老 Mac 文档；提取图形对象，Mac 考古。
+- id: 3000381
+  key: fpx_52dcbb590384
+  name: OziExplorer track file
+  exts:
+  - plt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4F 7A 69 45 78 70 6C 6F 72 65 72 20 54 72 61 63 6B 20 50 6F 69 6E 74 20 46
+      69 6C 65 20 56 65 72 73 69 6F 6E 20
+  - offset: 38
+    hex: 2E
+  - offset: 40
+    hex: 0D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DeLorme/OziExplorer/Navitel/Sygic 导航地图，各国车载/户外导航软件；出现在导航设备/手机应用数据；位置取证提取轨迹与地图缓存。
+- id: 3000382
+  key: fpx_51db8c5d4e3f
+  name: DeLorme map data
+  exts:
+  - pm0
+  mime: ''
+  magic:
+  - offset: 60
+    hex: 43 4D 61 70 58 4D 61 70
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DeLorme/OziExplorer/Navitel/Sygic 导航地图，各国车载/户外导航软件；出现在导航设备/手机应用数据；位置取证提取轨迹与地图缓存。
+- id: 3000383
+  key: fpx_20669e5a7cc6
+  name: X-Plane Draped Polygon
+  exts:
+  - pol
+  mime: ''
+  magic:
+  - offset: 1
+    hex: 0A 38 35 30 0A 44 52 41 50 45 44 5F 50 4F 4C 59 47 4F 4E 0A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: X-Plane 飞行模拟（1995 起 Laminar Research）；.acf 飞机/气动文件；出现在 X-Plane 安装目录；提取飞机模型与气动参数，模拟飞行模组。
+- id: 3000384
+  key: fpx_9c8f5573c90b
+  name: Polynomial Texture Map
+  exts:
+  - ptm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 50 54 4D 5F
+  - offset: 5
+    hex: 2E
+  - offset: 7
+    hex: 0A 50 54 4D 5F 46 4F 52 4D 41 54 5F
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: PathWay/PathAway 户外导航地图，Palm/GPS 户外定位；PTM 多项式纹理（考古高光扫描）；出现在户外设备数据；位置取证。
+- id: 3000385
+  key: fpx_1ffa294f27f3
+  name: Mobipocket - PRC Palm e-Book
+  exts:
+  - mobi
+  - prc
+  mime: ''
+  magic:
+  - offset: 60
+    hex: 42 4F 4F 4B 4D 4F 42 49
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Palm 电子书家族：PalmDOC（1996）Palm 掌上电脑通用电子书，MobiPocket（2000）演化成 Kindle 格式；出现于老掌机/电子书备份；分析可提取阅读记录、批注与
+    DRM 痕迹。
+- id: 3000386
+  key: fpx_a24ddc26e96b
+  name: PathAway map
+  exts:
+  - prc
+  mime: ''
+  magic:
+  - offset: 60
+    hex: 74 42 4D 50 4B 6E 57 72
+  - offset: 78
+    hex: 54 62 6D 70
+  - offset: 88
+    hex: 44 45 53 43
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: PathWay/PathAway 户外导航地图，Palm/GPS 户外定位；PTM 多项式纹理（考古高光扫描）；出现在户外设备数据；位置取证。
+- id: 3000387
+  key: fpx_4153ac2b5ebb
+  name: C64 Exomizer compressed SFX executable (v2.0+)
+  exts:
+  - prg
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 01 08 0B 08 1E 00 9E 32 30 36 31 00 00 00 A0
+  - offset: 16
+    hex: 78 EE 30 D0 4E 11 D0 E6 01 BA BD
+  - offset: 29
+    hex: 9D FC 00 CA D0 F7 A2 05 4C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000388
+  key: fpx_24e9d5d5aa6e
+  name: Microsoft MapPoint map
+  exts:
+  - ptm
+  mime: ''
+  magic:
+  - offset: 0
+    hex: D0 CF 11 E0 A1 B1 1A E1 00
+  - offset: 1024
+    hex: 52 00 6F 00 6F 00 74 00 20 00 45 00 6E 00 74 00 72 00 79
+  - offset: 1152
+    hex: 43 00 6F 00 6E 00 74 00 65 00 6E 00 74 00 73
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 微软地图软件（MapPoint/Streets），1990s-2000s；出现在老 PC 导航数据；位置取证考古。
+- id: 3000389
+  key: fpx_7b1f5b3db50a
+  name: Poly Tracker Module
+  exts:
+  - ptm
+  mime: ''
+  magic:
+  - offset: 28
+    hex: 1A 03 02
+  - offset: 44
+    hex: 50 54 4D 46
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000390
+  key: fpx_2da620e6ddfb
+  name: RMI RIFF MIDI Music
+  exts:
+  - rmi
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 52 4D 49 44 64 61 74 61
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: RIFF 资源交换容器，微软/IBM 1991 年为 Windows 多媒体设计；WAV/AVI/MIDI/WebP/CDA 的底层容器；出现在多媒体文件中，分析可定位媒体类型/编码器/制作工具；对媒体溯源与隐写分析（如
+    WAV 内嵌数据）有直接意义。
+- id: 3000391
+  key: fpx_fc286003adb0
+  name: Magellan Raster Map
+  exts:
+  - rmp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 09 00 00 00 09 00 00 00 72 6D 70 00 00 00 00 00 00 69 6E 69
+  - offset: 40
+    hex: 00 74 6C 6D 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Garmin/Magellan 地图数据（GPS 设备）；出现在 GPS/导航设备导出；可提取航点/轨迹/地图包，位置取证还原行踪。
+- id: 3000392
+  key: fpx_d8002a80bf21
+  name: Nintendo DS ROM
+  exts:
+  - nds
+  mime: ''
+  magic:
+  - offset: 19
+    hex: '00'
+  - offset: 21
+    hex: 00 00 00 00 00 00 00
+  - offset: 31
+    hex: 00 00 40 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: NDS 卡带 ROM（2004）；.nds 标准镜像；出现在 NDS 游戏 ROM；NDS 模拟/汉化标准格式，含 ARM 双核代码。
+- id: 3000393
+  key: fpx_8653039431f7
+  name: Scream Tracker/Digiplayer sample
+  exts:
+  - s3i
+  - smp
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '01'
+  - offset: 76
+    hex: 53 43 52 53
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000394
+  key: fpx_c7347d25e680
+  name: Scream Tracker 3 module
+  exts:
+  - s3m
+  mime: ''
+  magic:
+  - offset: 43
+    hex: 00 53 43 52 4D
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000395
+  key: fpx_c911e5e62ca1
+  name: C64 Studio Solution
+  exts:
+  - s64
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 04
+  - offset: 4
+    hex: 00 00 01 04
+  - offset: 9
+    hex: 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000396
+  key: fpx_97f4fbb18081
+  name: Assassin's Creed II save game
+  exts:
+  - save
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 24 02 00 00
+  - offset: 40
+    hex: 41 00 43 00 49 00 49 00 20 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 《刺客信条》系列存档，Ubisoft 2007 年起；.save 含任务进度/玩家数据；出现在 AC 系列存档目录；存档取证/进度迁移相关。
+- id: 3000397
+  key: fpx_c54d7f61ae85
+  name: Secure Capsule firmware update
+  exts:
+  - scap
+  mime: ''
+  magic:
+  - offset: 0
+    hex: BD 86 66 3B 76 0D 30 40 B7 0E B5 51 9E 2F C5 A0 50 00 00 00 00 00 00 00 70
+      02
+  - offset: 27
+    hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      50
+  - offset: 95
+    hex: 00 D9 54 93 7A 68 04 4A 44 81 CE 0B F6 17 D8 90 DF 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: UEFI 固件更新胶囊（EFI Capsule）；BIOS 更新文件；固件安全取证（Bootkit 分析）。
+- id: 3000398
+  key: fpx_193dd29c0bdd
+  name: SuperMap World - AvisMap GIS Data Base
+  exts:
+  - sdb
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 83 83 77 83 2C A6 31 01 00 20 00 00 00 00 00 00
+  - offset: 18
+    hex: 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      00 00 00 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SuperMap GIS（中国超图），1997 年起国产 GIS 主流；出现在国内 GIS 项目；可提取空间数据，国产 GIS 取证。
+- id: 3000399
+  key: fpx_591a7d3cfeb5
+  name: SoundFX module
+  exts:
+  - sfx
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00
+  - offset: 60
+    hex: 53 4F 4E 47
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000400
+  key: fpx_e6abf1479901
+  name: SoundFX 2 module
+  exts:
+  - sfx2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00
+  - offset: 124
+    hex: 53 4F 33 31
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000401
+  key: fpx_9f90c25773c9
+  name: Sidmon II module
+  exts:
+  - sid2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00
+  - offset: 6
+    hex: 00 00 00 1C 00 00 00 04 00 00
+  - offset: 58
+    hex: 53 49 44 4D 4F 4E 20 49 49 20 2D 20 54 48 45 20 4D 49 44 49 20 56 45 52 53
+      49 4F 4E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000402
+  key: fpx_ca4412c5ff4e
+  name: Signed DJI firmware (generic)
+  exts:
+  - sig
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 49 4D 2A 48
+  - offset: 39
+    hex: 00 50 52 41 4B
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DJI 无人机固件（签名）；出现在无人机升级文件；无人机取证（飞行数据/固件分析）。
+- id: 3000403
+  key: fpx_cabf2c42dee1
+  name: SuperMap World - AvisMap GIS data
+  exts:
+  - smw
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 05 00 00 00 00 00 00 00
+  - offset: 11
+    hex: '00'
+  - offset: 14
+    hex: 00 00 78 DA
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SuperMap GIS（中国超图），1997 年起国产 GIS 主流；出现在国内 GIS 项目；可提取空间数据，国产 GIS 取证。
+- id: 3000404
+  key: fpx_51aafd5c9fff
+  name: C64 Emulator Snapshot
+  exts:
+  - s64
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 5B 43 53 5D 06
+  - offset: 11
+    hex: 89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52
+  - offset: 48
+    hex: 50 4C 54 45
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Commodore 64 平台（1982-1994）软盘镜像 D64/D71/D81；出现在 C64 老软件/模拟器；可提取磁盘目录与文件，8 位电脑考古与盗版研究基础格式。
+- id: 3000405
+  key: fpx_275f70f18a63
+  name: SRF map
+  exts:
+  - srf
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4C 53
+  - offset: 3
+    hex: '01'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SRF/TKUY/MapLinx 地图数据（各行业自研）；出现于垂直行业软件；取证价值低，识别用。
+- id: 3000406
+  key: fpx_168f765a97b4
+  name: Stacker compressed volume (v1.x)
+  exts: []
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 41 43 4B 45 52 20 20 76 65 72 73 69 6F 6E 20 20 31 2E
+  - offset: 22
+    hex: 20 76 6F 6C 75 6D 65 3A 20 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Stacker 压缩卷（1990s 磁盘压缩工具）；DOS 时代磁盘扩容；考古。
+- id: 3000407
+  key: fpx_cf556a005bd6
+  name: Stacker compressed volume (v2.x)
+  exts: []
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 41 43 4B 45 52 20 20 76 65 72 73 69 6F 6E 20 20 32
+  - offset: 22
+    hex: 20 76 6F 6C 75 6D 65 3A 20 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Stacker 压缩卷（1990s 磁盘压缩工具）；DOS 时代磁盘扩容；考古。
+- id: 3000408
+  key: fpx_a8a37200a6bc
+  name: Stacker compressed volume (v3.x)
+  exts: []
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 41 43 4B 45 52 20 20 76 65 72 73 69 6F 6E 20 20 33
+  - offset: 22
+    hex: 20 76 6F 6C 75 6D 65 3A 20 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Stacker 压缩卷（1990s 磁盘压缩工具）；DOS 时代磁盘扩容；考古。
+- id: 3000409
+  key: fpx_7fd0ff9197c9
+  name: Stacker compressed volume (generic)
+  exts: []
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 53 54 41 43 4B 45 52 20 20 76 65 72 73 69 6F 6E 20
+  - offset: 23
+    hex: 76 6F 6C 75 6D 65 3A
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Stacker 压缩卷（1990s 磁盘压缩工具）；DOS 时代磁盘扩容；考古。
+- id: 3000410
+  key: fpx_1b80cb6611c4
+  name: Scream Tracker 2 song/module (BMOD2STM)
+  exts:
+  - stm
+  mime: ''
+  magic:
+  - offset: 20
+    hex: 42 4D 4F 44 32 53 54 4D
+  - offset: 30
+    hex: '02'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000411
+  key: fpx_9bcc436c7e53
+  name: Scream Tracker 2 song/module (SWavePro)
+  exts:
+  - stm
+  mime: ''
+  magic:
+  - offset: 20
+    hex: 53 57 61 76 65 50 72 6F
+  - offset: 30
+    hex: '02'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000412
+  key: fpx_f7277b4dc530
+  name: Scream Tracker 2 song/module (Scrvrt)
+  exts:
+  - stm
+  mime: ''
+  magic:
+  - offset: 20
+    hex: 21 53 63 72 76 72 74 21
+  - offset: 30
+    hex: '02'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000413
+  key: fpx_e0de731f2b15
+  name: Scream Tracker 2 song/module (WUZAMOD)
+  exts:
+  - stm
+  mime: ''
+  magic:
+  - offset: 20
+    hex: 57 55 5A 41 4D 4F 44 21
+  - offset: 30
+    hex: '02'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000414
+  key: fpx_7239d0b53327
+  name: Scream Tracker 2 song/module
+  exts:
+  - stm
+  mime: ''
+  magic:
+  - offset: 20
+    hex: 21 53 63 72 65 61 6D 21
+  - offset: 30
+    hex: '02'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000415
+  key: fpx_e18ce6b6a5eb
+  name: Scream Tracker module
+  exts:
+  - stm
+  - stx
+  mime: ''
+  magic:
+  - offset: 20
+    hex: 21 53 63 72 65 61 6D 21
+  - offset: 30
+    hex: '01'
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Tracker 模块音乐家族（1987-1990s）：Amiga Protracker 开创采样音序（.mod），PC ScreamTracker/FastTracker
+    延续，Adlib/OPL 用 FM 合成；出现在老游戏/演示版（demoscene）资源；分析可提取音色与序列，芯片音乐考古与游戏音频取证核心。
+- id: 3000416
+  key: fpx_26bd73adad83
+  name: SuperMap - AvisMap GIS SYMbol library
+  exts:
+  - sym
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 98 F0 D3 09
+  - offset: 9
+    hex: 00 00 00
+  - offset: 22
+    hex: 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SuperMap GIS（中国超图），1997 年起国产 GIS 主流；出现在国内 GIS 项目；可提取空间数据，国产 GIS 取证。
+- id: 3000417
+  key: fpx_1e17a0e002f4
+  name: MapInfo MapBasic initial data Table
+  exts:
+  - tab
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '21'
+  - offset: 2
+    hex: 61 62 6C 65
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MapInfo GIS（.mif/.tab/.wor），Pitney Bowes 1986 年起；桌面地理信息系统；出现在 GIS 工作目录；可提取空间数据/坐标，位置取证与城市规划分析。
+- id: 3000418
+  key: fpx_5ae7286d48e5
+  name: ZX Spectrum Tape image
+  exts:
+  - tap
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 13 00 00
+  - offset: 23
+    hex: FF
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ZX Spectrum 磁带数据，Sinclair 1982 年发布；英国 8 位电脑；.tap/.bsc 磁带镜像；出现在 Spectrum 老软件；提取程序与游戏，英伦
+    8 位计算考古。
+- id: 3000419
+  key: fpx_f3cff743c8c2
+  name: ZX Spectrum Next Update
+  exts:
+  - tbu
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 54 42 55 46 49 4C 45
+  - offset: 14
+    hex: 5A 58 20 53 70 65 63 74 72 75 6D 20 4E 65 78 74
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ZX Spectrum 磁带数据，Sinclair 1982 年发布；英国 8 位电脑；.tap/.bsc 磁带镜像；出现在 Spectrum 老软件；提取程序与游戏，英伦
+    8 位计算考古。
+- id: 3000420
+  key: fpx_9f495aeb2397
+  name: TKUY map format
+  exts:
+  - tku
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 52 49 46 46
+  - offset: 8
+    hex: 54 4B 55 59
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: SRF/TKUY/MapLinx 地图数据（各行业自研）；出现于垂直行业软件；取证价值低，识别用。
+- id: 3000421
+  key: fpx_7d37533dfc7e
+  name: Westwood Studios Talk audio data
+  exts:
+  - tlk
+  mime: ''
+  magic:
+  - offset: 2
+    hex: 00 00 30 30 30 30 30 2E 56 4F 43 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Westwood 游戏媒体（命令与征服/红色警戒）：VQA 视频/TLK 语音/FNT 字体；1990s 西木自研格式；出现在西木 RTS 游戏；分析可提取过场动画与语音，游戏逆向常见。
+- id: 3000422
+  key: fpx_7d164f2a1653
+  name: Atari ST LZH SFX archive executable
+  exts:
+  - tos
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 60 1A 00 00 09
+  - offset: 10
+    hex: 00 00 04 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00 60 12 53 46 58 00 00
+      00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: LHA/LHARC 压缩，Haruyasu Yoshizaki 1988 年开发；日本互联网 90 年代默认压缩格式；出现在日系老软件/同人资源；分析可还原归档文件，日文编码文件名需注意
+    Shift-JIS。
+- id: 3000423
+  key: fpx_97095d187a36
+  name: IFF DEEP animation/bitmap
+  exts:
+  - deep
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 44 45 45 50 44 47 42 4C
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: IFF/ILBM 图像家族，Electronic Arts 1985 年为 Amiga 定义；Amiga 图形标准（含 HAM 高色深模式）；出现在
+    Amiga 老软件/演示版/游戏；可提取图像尺寸/色深/调色板，Amiga 考古与芯片图像取证核心。
+- id: 3000424
+  key: fpx_d520499fa854
+  name: Raw H.264/MPEG-4 AVC Video
+  exts:
+  - h264
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00 01 67 64 00
+  - offset: 8
+    hex: AC
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000425
+  key: fpx_daa9bad277a2
+  name: iTunes Apple iPhone Video
+  exts:
+  - m4v
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 4D 34 56 50 00 00 00 01 4D 34 56 50 4D 34
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000426
+  key: fpx_c7e28795ccff
+  name: iTunes Apple TV Video
+  exts:
+  - m4v
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 4D 34 56 48 00 00 00 01 4D 34 56 48 4D 34
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000427
+  key: fpx_25c9aef71db0
+  name: iTunes Video
+  exts:
+  - m4v
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00
+  - offset: 4
+    hex: 66 74 79 70 4D 34 56 20
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: ISO-BMFF 容器家族（MP4/M4A/MOV），源自 1990s QuickTime，2001 年标准化为 ISO 14496-12；当今视频分发主流容器；出现于几乎所有现代视频/音频文件；分析可定位编码器品牌、时间戳与元数据（拍摄设备、GPS
+    常存于此）。
+- id: 3000428
+  key: fpx_0875b7898b31
+  name: Motion JPEG 2000 video
+  exts:
+  - mj2
+  - mjp2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 00 0C 6A 50 20 20 0D 0A 87 0A
+  - offset: 16
+    hex: 66 74 79 70 6D 6A 70 32
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: JPEG 2000，ISO 2000 年标准，小波压缩；专业影像/医学/卫星图像；出现在专业摄影/医疗/遥感数据；可提取分辨率/图层，专业图像取证。
+- id: 3000429
+  key: fpx_25ea0c7b9df4
+  name: Westwood VQA multimedia format
+  exts:
+  - vqa
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 46 4F 52 4D
+  - offset: 8
+    hex: 57 56 51 41 56 51 48 44
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Westwood 游戏媒体（命令与征服/红色警戒）：VQA 视频/TLK 语音/FNT 字体；1990s 西木自研格式；出现在西木 RTS 游戏；分析可提取过场动画与语音，游戏逆向常见。
+- id: 3000430
+  key: fpx_f3a6c1c26243
+  name: Lotus Magellan Viewer (v2.x)
+  exts:
+  - vw2
+  mime: ''
+  magic:
+  - offset: 0
+    hex: F0 9C
+  - offset: 4
+    hex: 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Garmin/Magellan 地图数据（GPS 设备）；出现在 GPS/导航设备导出；可提取航点/轨迹/地图包，位置取证还原行踪。
+- id: 3000431
+  key: fpx_821069542e47
+  name: Lotus Magellan Viewer (v1.x)
+  exts:
+  - vwr
+  mime: ''
+  magic:
+  - offset: 0
+    hex: DA 9C
+  - offset: 4
+    hex: 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Garmin/Magellan 地图数据（GPS 设备）；出现在 GPS/导航设备导出；可提取航点/轨迹/地图包，位置取证还原行踪。
+- id: 3000432
+  key: fpx_aebe51e159ae
+  name: MapInfo Workspace
+  exts:
+  - wor
+  mime: ''
+  magic:
+  - offset: 0
+    hex: '21'
+  - offset: 2
+    hex: 6F 72 6B 73 70 61 63 65
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: MapInfo GIS（.mif/.tab/.wor），Pitney Bowes 1986 年起；桌面地理信息系统；出现在 GIS 工作目录；可提取空间数据/坐标，位置取证与城市规划分析。
+- id: 3000433
+  key: fpx_893c0e438448
+  name: OziExplorer Waypoint
+  exts:
+  - wpt
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4F 7A 69 45 78 70 6C 6F 72 65 72 20 57 61 79 70 6F 69 6E 74 20 46 69 6C 65
+      20 56 65 72 73 69 6F 6E 20
+  - offset: 35
+    hex: 2E
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: DeLorme/OziExplorer/Navitel/Sygic 导航地图，各国车载/户外导航软件；出现在导航设备/手机应用数据；位置取证提取轨迹与地图缓存。
+- id: 3000434
+  key: fpx_3a05e0c6b723
+  name: X-Plane plugin
+  exts:
+  - xpl
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 4D 5A
+  - offset: 3
+    hex: '00'
+  - offset: 5
+    hex: 00 00 00 04 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: X-Plane 飞行模拟（1995 起 Laminar Research）；.acf 飞机/气动文件；出现在 X-Plane 安装目录；提取飞机模型与气动参数，模拟飞行模组。
+- id: 3000435
+  key: fpx_a313563c07e8
+  name: Nintendo Switch swizzled texture
+  exts:
+  - xtx
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 44 46 76 4E 10 00 00 00 01 00 00 00 01 00 00 00 48 42 76 4E 24 00 00 00 78
+      00 00 00 00 00 00 00 24
+  - offset: 172
+    hex: 48 42 76 4E 24
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: 任天堂主机镜像家族：GameCube（2001）/Wii（2006）/3DS（2011）/Switch（2017）光盘/卡带；出现在各代游戏镜像；提取游戏与更新数据，主机游戏取证/模拟相关。
+- id: 3000436
+  key: fpx_38bc2c36efa8
+  name: ZDoom savegame
+  exts:
+  - zds
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52 00 00 00 D8
+  - offset: 33
+    hex: 00 00 00 04 67 41 4D 41
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Doom 存档，id 1993 年《DOOM》关卡存档；记录玩家状态/地图进度；出现在 Doom 安装目录/doom 玩家存档；FPS 存档格式鼻祖，还原玩家进度与关卡状态。
+- id: 3000437
+  key: fpx_f66a51ad2666
+  name: Linux kernel ARM boot executable (zImage)
+  exts: []
+  mime: ''
+  magic:
+  - offset: 0
+    hex: 00 00 A0 E1 00 00 A0 E1 00 00 A0 E1 00 00 A0 E1 00 00 A0 E1 00 00 A0 E1 00
+      00 A0 E1 00 00 A0 E1
+  - offset: 33
+    hex: 00 00 EA 18 28 6F 01 00 00 00 00
+  sources:
+  - libmagic
+  - trid
+  aux: true
+  note: Linux 内核/启动镜像（含 ARM/RISC-V zImage）；固件与磁盘镜像常见；提取内核版本/配置，逆向与版本鉴定。
+- id: 3000438
+  key: fpx_ftyp_f4v
+  name: F4V 视频（ftyp brand）
+  exts:
+  - f4v
+  - f4p
+  mime: ''
+  magic:
+  - offset: 8
+    hex: 46 34 56 20
+  - offset: 8
+    hex: 66 34 76 20
+  sources:
+  - libmagic
+  - magic-recovered
+  aux: true
+  note: Adobe Flash 视频格式（F4V，2007 年随 Flash Player 9 引入，ISO-BMFF 容器），ftyp brand 在偏移
+    8；出现在老 Flash 网站视频；分析可确认 Flash 时代视频工具链。
+- id: 3000439
+  key: fpx_nds_rom
+  name: Nintendo NDS ROM
+  exts:
+  - nds
+  mime: ''
+  magic:
+  - offset: 192
+    hex: 24 FF AE 51 69 9A A2 21
+  sources:
+  - libmagic
+  - magic-recovered
+  aux: true
+  note: 任天堂 DS 掌机游戏卡带镜像（.nds，2004-2013），0xC0 处 8 字节固定标识；含 ARM9/ARM7 双 CPU 代码与文件系统；出现在模拟器
+    ROM 目录；分析可识别游戏标题/厂商/区域码。
+- id: 3000440
+  key: fpx_gba_rom
+  name: Game Boy Advance ROM
+  exts:
+  - gba
+  mime: ''
+  magic:
+  - offset: 4
+    hex: 24 FF AE 51 69 9A A2 21
+  sources:
+  - knowledge
+  - magic-recovered
+  aux: true
+  note: 任天堂 GBA 掌机游戏卡带镜像（.gba，2001-2008）；偏移 4 起为 156 字节固定 Nintendo logo 图案（前 8 字节
+    24 FF AE 51 69 9A A2 21）；含 ARM7TDMI 代码与调色板；出现在模拟器 ROM 目录；分析可识别游戏标题/厂商码/校验值。
+- id: 3000441
+  key: fpx_gxf_packet
+  name: GXF 素材交换（SMPTE 360M）
+  exts:
+  - gxf
+  mime: ''
+  magic:
+  - offset: 14
+    hex: E1 E2
+  sources:
+  - knowledge
+  - magic-recovered
+  aux: true
+  note: GXF（General eXchange Format，SMPTE 360M）——Grass Valley 开发的广播级媒体交换容器；每个 packet
+    16 字节头，字节 14-15 固定 E1 E2；用于广播服务器与编辑系统间传输；分析可确认广播级素材来源。
+- id: 3000442
+  key: fpx_sas7bdat_hdr
+  name: SAS 数据集（sas7bdat）
+  exts:
+  - sas7bdat
+  - sas7bcat
+  mime: application/x-sas-data
+  magic:
+  - offset: 84
+    hex: 53 41 53 20 46 49 4C 45
+  sources:
+  - knowledge
+  - magic-recovered
+  aux: true
+  note: SAS 数据集（.sas7bdat，SAS Institute，1976 起）；偏移 84 起为固定文本 SAS FILE；头部含 32 字节魔数（C2
+    EA 81 60 系）+ 变量元数据；出现在统计/医学研究数据目录；分析可提取变量名/类型/记录数，注意加密标志。

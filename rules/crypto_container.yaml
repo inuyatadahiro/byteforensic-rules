@@ -1,0 +1,174 @@
+schema_version: 1
+module: crypto_container_identification
+meta:
+  purpose: 文件级加密容器身份识别——不解密，只回答「这个文件可能是什么加密容器」；命中只进辅助/备选结论，不参与主格式判定
+  layer: aux
+  design: 三层识别：magic 文本头命中(strong) > 结构/熵启发(structure) > 扩展名+词典身份(weak名分)
+  note: 本库输出的是「疑似 XX 加密容器」的定性 + 处理思路，绝不输出解密方法或密钥线索
+containers:
+- id: openssl_enc
+  name: OpenSSL 加密数据
+  ext:
+  - enc
+  - crypt
+  - dat
+  magic:
+  - 53 61 6C 74 65 64 5F 5F
+  magic_note: offset 0 文本 Salted__，其后 8 字节随机盐，密文长度不定
+  detection:
+  - offset 0 命中文本 Salted__
+  - 熵值接近 8.0（密文）
+  strength: strong
+  algorithm_hint: openssl enc 默认 AES-256-CBC；盐+口令派生密钥（EVP_BytesToKey）
+  risk: 中：载荷本身不可执行，但明文内容未知，可能为密钥/凭据/敏感文档
+  note: OpenSSL 加密数据（enc 工具，1998 起随 OpenSSL 发布）。他为什么会在这：多出现在脚本备份、自动任务加密产物、勒索或窃密外传前的混淆层。能否再见他曾经的模样：需口令+算法参数（-aes-256-cbc
+    等），引擎不代做；安全处理思路：文件来源不明时视为敏感证据，保持原样保存并记录来源，勿自行覆盖或上传。
+- id: age
+  name: age 加密文件
+  ext:
+  - age
+  magic:
+  - 61 67 65 2D 65 6E 63 72 79 70 74 69 6F 6E 2E 6F 72 67 2F 76 31
+  magic_note: offset 0 文本 age-encryption.org/v1
+  detection:
+  - offset 0 命中文本 age-encryption.org/v1
+  strength: strong
+  algorithm_hint: X25519（公钥）/ scrypt（口令）混合，ChaCha20-Poly1305 载荷
+  risk: 低：现代安全设计，无已知结构性弱点；明文内容未知
+  note: age（Actually Good Encryption，FiloSottile 2020 发布）——新一代命令行加密工具，设计目标是替代 PGP
+    的易用性。他为什么会在这：多见于开发者自动化备份、CI 密钥托管、现代运维场景。能否再见他曾经的模样：需 age 身份或口令；引擎不代做。安全处理思路：出现即提示「现代加密产物」，结合来源判断是否为正常运维文件。
+- id: pgp_armor
+  name: PGP/GPG ASCII 装甲消息
+  ext:
+  - asc
+  - pgp
+  - gpg
+  magic:
+  - 2D 2D 2D 2D 2D 42 45 47 49 4E 20 50 47 50 20
+  magic_note: 'offset 0 文本 -----BEGIN PGP '
+  detection:
+  - 'offset 0 命中 -----BEGIN PGP '
+  - 含版本行与 Base64 块
+  strength: strong
+  algorithm_hint: 内容为 Base64 装甲，内部可含对称加密(会话密钥)或公钥加密
+  risk: 中：邮件/文件中出现常为加密通信证据，也可能为恶意样本外传的装甲层
+  note: PGP ASCII 装甲（Pretty Good Privacy，1991 Phil Zimmermann）——把二进制密文转成可邮件传输的文本块。他为什么会在这：老派加密通信、邮件签名/加密、软件发布签名。能否再见他曾经的模样：GnuPG
+    可解；引擎不代做。安全处理思路：出现即提示「加密通信证据」，配合邮件/来源上下文判断。
+- id: truecrypt
+  name: TrueCrypt 卷
+  ext:
+  - tc
+  - vol
+  - img
+  magic: []
+  detection:
+  - 文件大小≈卷整数倍/扇区对齐
+  - 头部 512 字节高熵且无结构
+  - 尾部存在备份头区(最后 65536 字节含 512 字节加密头)
+  strength: structure
+  algorithm_hint: 头 512 字节 XTS 加密；AES/Serpent/Twofish 组合
+  risk: 高敏感：常用于隐蔽数据存放，取证场景重要物证
+  note: TrueCrypt 卷（2004-2014，已停止维护）——整卷加密容器，头部 512 字节用口令派生密钥加密，无任何明文魔数，内容全随机。他为什么会在这：多为用户主动存放私密数据的加密盘；也可能是旧系统迁移遗留。能否再见他曾经的模样：TrueCrypt/VeraCrypt
+    可挂载；引擎不代做。安全处理思路：高熵+扇区对齐提示「疑似加密卷」，务必原样保全，勿格式化/覆盖。
+- id: veracrypt
+  name: VeraCrypt 卷
+  ext:
+  - hc
+  - tc
+  magic: []
+  detection:
+  - 头部 512 字节高熵
+  - VeraCrypt 卷头含特定 KDF 迭代计数器(结构偏移可验)
+  - 尾部 65536 字节区含备份头
+  strength: structure
+  algorithm_hint: AES/Serpent/Twofish + XTS；PBKDF2 高迭代
+  risk: 高敏感：TrueCrypt 后继者，活跃使用的加密容器
+  note: VeraCrypt（2013 起，TrueCrypt 分支）——修复了 TrueCrypt 多项弱点，仍是活跃维护的整卷加密容器。他为什么会在这：现代用户自建加密盘、隐藏卷（Hidden
+    Volume）常见载体。能否再见他曾经的模样：VeraCrypt 可挂载；引擎不代做。安全处理思路：同 TrueCrypt——高熵+结构提示疑似卷，保全原件。
+- id: sqlcipher
+  name: SQLCipher 加密数据库
+  ext:
+  - db
+  - sqlite
+  - crypt
+  magic: []
+  detection:
+  - 前 16 字节随机盐
+  - offset 16 起非 SQLite format 3 文本（被加密）
+  - 熵高但存在页结构规律（页大小对齐）
+  strength: structure
+  algorithm_hint: AES-256-CBC + HMAC-SHA1 页级加密，PRAGMA key 派生
+  risk: 中高：移动应用加密库常用，含用户数据
+  note: SQLCipher（Zetetic 2008 起）——SQLite 的透明加密层，主流移动应用数据库加密方案。他为什么会在这：WhatsApp、Signal
+    及大量 App 的本地数据存储。能否再见他曾经的模样：需库密钥；引擎不代做。安全处理思路：识别为「加密数据库」即提示可能含聊天/凭据等高敏数据，结合 App
+    上下文取证。
+- id: whatsapp_crypt12
+  name: WhatsApp 备份（crypt12/crypt14）
+  ext:
+  - crypt12
+  - crypt14
+  magic: []
+  detection:
+  - 扩展名 crypt12/crypt14
+  - SQLCipher 结构（盐+加密页）
+  - crypt14 头部含额外元数据区
+  strength: structure
+  algorithm_hint: SQLCipher AES-256 + 设备密钥（crypt14 起加 HMAC）
+  risk: 高敏：完整聊天记录+媒体索引，隐私核心
+  note: WhatsApp 聊天备份（crypt12 2017 起 / crypt14 2021 起）——SQLCipher 加密的聊天数据库镜像。他为什么会在这：手机迁移、Google
+    Drive 本地副本、旧机备份。能否再见他曾经的模样：需设备密钥与完整备份链；引擎不代做。安全处理思路：识别即提示「聊天记录加密备份」，高隐私敏感，勿外传。
+- id: bitlocker_bek
+  name: BitLocker 恢复密钥
+  ext:
+  - bek
+  - txt
+  magic: []
+  detection:
+  - 纯文本 8 组×6 位数字（48 位恢复密钥）
+  - 可能含 BitLocker 恢复密钥 字样
+  strength: structure
+  algorithm_hint: 非加密文件本身——是 48 位恢复密钥的明文载体
+  risk: 极高敏：持有它即持有盘解锁能力，属凭据类证据
+  note: BitLocker 恢复密钥文件（Windows Vista 2006 起）——48 位数字密钥，用于解锁被 BitLocker 加密的系统盘。他为什么会在这：用户备份恢复密钥到
+    U 盘/文档；IT 管理脚本批量导出。能否再见他曾经的模样：无需工具，数字即密钥本身。安全处理思路：识别即警示「解锁凭据」，属高敏证据，勿公开/勿截图外传。
+- id: bks
+  name: BouncyCastle 密钥库（BKS）
+  ext:
+  - bks
+  magic: []
+  detection:
+  - 扩展名 bks
+  - 结构含版本号+条目+尾部 HMAC（无容器级加密）
+  - 与 JKS 结构相近但魔数不同
+  strength: weak
+  algorithm_hint: TripleDES 可加密私钥条目；整体 HMAC 完整性校验（BKS v1 仅 16 位 HMAC，CVE-2018-5382）
+  risk: 高敏：内含私钥/证书，Android App 签名与 TLS 凭据常用
+  note: BouncyCastle 密钥库（BKS，2000s 起）——Java 生态除 JKS 外的常用密钥容器，Android 开发者签名/HTTPS 双向认证常见。他为什么会在这：从
+    APK/服务器备份中提取的凭据文件。能否再见他曾经的模样：keytool/BC API 可读；引擎不代做。安全处理思路：识别即提示「私钥容器」，极高敏，勿上传公开分析平台。
+- id: ecryptfs
+  name: eCryptfs 加密文件头
+  ext:
+  - ecr
+  magic: []
+  detection:
+  - 扩展名 ecr
+  - 头部含加密元数据（eCryptfs 卷头）
+  - 内容高熵
+  strength: weak
+  algorithm_hint: AES 页级加密（Linux eCryptfs 栈式文件系统）
+  risk: 中：Linux 加密目录单文件，可能含凭据/文档
+  note: eCryptfs 加密文件（Linux 内核 2.6.19 2006 起）——栈式文件系统对单文件加密。他为什么会在这：旧 Linux 系统加密 home
+    目录迁移、加密 U 盘。能否再见他曾经的模样：需挂载口令与 eCryptfs 工具；引擎不代做。安全处理思路：识别为「Linux 加密单文件」，保全原件并记录来源路径。
+- id: yubikey_cfg
+  name: YubiKey 配置数据
+  ext:
+  - yubikey
+  magic: []
+  detection:
+  - 扩展名 yubikey
+  - 多行为键值/hex 数据混合
+  strength: weak
+  algorithm_hint: YubiKey Personalization 工具导出，含槽位配置/密钥材料
+  risk: 高敏：含硬件令牌密钥材料，凭据类
+  note: YubiKey 配置导出（YubiKey Personalization 2010s）——硬件令牌槽位配置/密钥材料的本地副本。他为什么会在这：管理员备份令牌配置、迁移设备。能否再见他曾经的模样：需
+    YubiKey 工具回写；引擎不代做。安全处理思路：识别即提示「硬件令牌密钥材料」，极高敏，与 BKS 同级处理。

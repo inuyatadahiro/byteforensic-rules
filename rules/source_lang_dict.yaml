@@ -1,0 +1,488 @@
+version: 1
+note: 源码语言 + 安全规则词典（四段式知识库）。检测用 grammar_lexicon/syntax_sig_*；本库是报告「知识库」块的源码类词条来源。family
+  区分：底层与系统语言 / 脚本与解析语言 / 构建与配置类 / 安全与网络规则类。
+entries:
+- id: lang_c
+  name: C
+  family: 底层与系统语言
+  exts:
+  - c
+  - h
+  detail:
+    是什么: 过程式底层语言，现代OS的基石。
+    历史溯源: 1972年贝尔实验室Dennis Ritchie开发，Windows/Linux内核全由它构建。
+    他为什么会在这: 正常是驱动或嵌入式固件。若出现在用户目录，可能是Rootkit源码或内存溢出POC。
+    能否告诉我更多: 这是一种诞生了半个世纪的老牌语言，至今依然在最底层不可替代。它本身是纯文本的，没有加密，你能直接读懂每一行逻辑。它并不危险，危险的是它赋予开发者的底层内存操作权限。
+- id: lang_cpp
+  name: C++
+  family: 底层与系统语言
+  exts:
+  - cpp
+  - cc
+  - hpp
+  - cxx
+  detail:
+    是什么: 在C基础上增加面向对象和泛型的语言。
+    历史溯源: 1983年Bjarne Stroustrup开发，是游戏引擎、浏览器和高频交易的主力。
+    他为什么会在这: 正常是大型工程源码。若出现在个人设备，可能是外挂源码或底层漏洞利用程序。
+    能否告诉我更多: 它属于C语言家族，是编程史上极重要的里程碑。它是纯文本格式，没有二进制混淆，任何文本编辑器都能还原其原貌。由于它赋予了开发者极高的底层控制力，恶意软件常借此调用系统级API。
+- id: lang_java
+  name: Java
+  family: 底层与系统语言
+  exts:
+  - java
+  detail:
+    是什么: 跨平台面向对象语言。
+    历史溯源: 1995年Sun Microsystems发布，企业后端与Android的核心。
+    他为什么会在这: 企业源码、Android项目。若单文件出现在终端，可能是逆向工程的反编译产物。
+    能否告诉我更多: Java是跨平台生态的霸主，至今仍在金融、电商领域不可动摇。它是人类可读的纯文本，没有加密。它常引发安全担忧，但并非语言本身的错，而是因为它庞大生态中庞大的历史依赖库（如Log4j）偶有漏洞。
+- id: lang_csharp
+  name: C#
+  family: 底层与系统语言
+  exts:
+  - cs
+  detail:
+    是什么: 微软的面向对象语言，运行于.NET。
+    历史溯源: 2000年发布，是Windows桌面与Unity游戏脚本的核心。
+    他为什么会在这: Unity源码或Windows应用。若在普通目录出现，可能是.NET恶意软件。
+    能否告诉我更多: 它是微软生态的支柱，深受Unity独立游戏开发者喜爱。源代码是纯文本可读的，语法和Java类似。它通常会编译成中间语言（IL），因此反编译起来非常方便，这也是不少恶意软件利用它来写载荷的原因。
+- id: lang_kotlin
+  name: Kotlin
+  family: 底层与系统语言
+  exts:
+  - kt
+  - kts
+  detail:
+    是什么: JVM静态语言，语法极简。
+    历史溯源: 2011年JetBrains推出，2017年成为Android官方首选。
+    他为什么会在这: Android源码或Gradle脚本。若在非开发目录，可能是恶意APK反编译后的残留。
+    能否告诉我更多: 它是现代Android开发的绝对主力，正在逐步取代Java。它本身是纯文本的，人类可以直接阅读和理解。它的出现大大降低了安卓开发的门槛，因此也常被恶意软件开发者在编写App时利用。
+- id: lang_go
+  name: Go
+  family: 底层与系统语言
+  exts:
+  - go
+  detail:
+    是什么: 高并发编译型语言。
+    历史溯源: 2009年Google发布，云原生（Docker/K8s）的赢家。
+    他为什么会在这: 云原生源码，或红队自定义的C2服务端、网络扫描器。
+    能否告诉我更多: Go是云原生时代无可争议的王者，几乎所有现代基础设施都有它的身影。它是纯文本代码，完全可读。因为其编译产物是静态且跨平台的，红队和恶意软件作者非常喜欢用它来编写一次编写、到处运行的网络工具。
+- id: lang_rust
+  name: Rust
+  family: 底层与系统语言
+  exts:
+  - rs
+  detail:
+    是什么: 注重安全与性能的系统语言。
+    历史溯源: 2010年Mozilla推出，正逐步进入Linux和Windows内核。
+    他为什么会在这: 底层或Wasm模块。若在终端出现，可能是新型勒索软件或反调试极强的恶意程序。
+    能否告诉我更多: Rust是近十年崛起的新星，被开发者票选为最受喜爱语言。它是纯文本的，语法极其严谨，没有任何不可读的乱码。它正在慢慢侵蚀C/C++的底层地盘，由于其内存安全的特性，目前多用于安全的底层开发。
+- id: lang_swift
+  name: Swift
+  family: 底层与系统语言
+  exts:
+  - swift
+  detail:
+    是什么: 苹果现代编程语言。
+    历史溯源: 2014年WWDC发布，替代Objective-C。
+    他为什么会在这: iOS/macOS源码。若出现在Android/Windows，可能是跨平台恶意脚本或逆向样本。
+    能否告诉我更多: 这是苹果生态的官方语言，开源且跨平台。它是纯文本，完全可读。如今iOS逆向工程中，大量原始业务逻辑都能通过它的反编译产物清晰还原。
+- id: lang_batch
+  name: BAT
+  family: 脚本与解析语言
+  exts:
+  - bat
+  - cmd
+  detail:
+    是什么: Windows批处理脚本。
+    历史溯源: 1985年随MS-DOS引入，古老但至今仍被钓鱼利用。
+    他为什么会在这: 安装包，或恶意宏释放的落地文件。
+    能否告诉我更多: 它是DOS时代的活化石，至今仍存在于每一个Windows系统里。这是纯文本文件，没有任何加密，打开就能看懂。它本身无害，但由于它可以直接调用系统命令，一直是钓鱼邮件附件和网络蠕虫的经典载体。
+- id: lang_perl
+  name: Perl
+  family: 脚本与解析语言
+  exts:
+  - pl/.pm
+  detail:
+    是什么: 极强文本处理能力的脚本语言。
+    历史溯源: 1987年Larry Wall发布，Web早期（CGI时代）的霸主。
+    他为什么会在这: 老式运维脚本，或Web目录里的古老一句话木马。
+    能否告诉我更多: Perl是早期互联网构建者最钟爱的语言，如今虽已退居二线，但依然活跃在系统管理和生物信息领域。它的代码是纯文本，人类可读。由于其历史地位，许多老旧的服务器中依然能找到它编写的一句话木马。
+- id: lang_lua
+  name: Lua
+  family: 脚本与解析语言
+  exts:
+  - lua
+  detail:
+    是什么: 轻量级嵌入式脚本语言。
+    历史溯源: 1993年巴西PUC-Rio团队开发，游戏、Nginx、Redis扩展的核心。
+    他为什么会在这: 游戏Mod、插件，或Mirai变种僵尸网络、Redis未授权写入的WebShell。
+    能否告诉我更多: Lua在游戏开发和嵌入式领域中拥有不可撼动的地位。它是纯文本的，可读性极强，没有乱码。虽然它本身无害，但在物联网僵尸网络（如Mirai）和游戏外挂中，它是实现恶意逻辑最常用的脚本引擎。
+- id: lang_r
+  name: R
+  family: 脚本与解析语言
+  exts:
+  - r
+  detail:
+    是什么: 统计计算语言。
+    历史溯源: 1993年发布，学术界与数据分析主流。
+    他为什么会在这: 科研数据或统计脚本。
+    能否告诉我更多: R是学术界的宠儿，尤其在生物统计和数据分析领域。它是纯文本的，可读性非常好。你几乎不会把它和恶意软件联系到一起，它的受众主要是纯粹的科研人员。
+- id: lang_matlab
+  name: MATLAB
+  family: 脚本与解析语言
+  exts:
+  - m
+  detail:
+    是什么: 数值计算与仿真语言。
+    历史溯源: 1984年MathWorks发布。
+    他为什么会在这: 科研计算与工程仿真。
+    能否告诉我更多: 这是工程与科研领域的官方语言，贯穿了全球的大学实验室。它是纯文本的，人类可读。它存在于你的设备上，通常意味着你或你的同事在从事正儿八经的科学计算工作，极少有恶意软件会用它来写载荷。
+- id: lang_scala
+  name: Scala
+  family: 脚本与解析语言
+  exts:
+  - scala
+  detail:
+    是什么: JVM多范式语言。
+    历史溯源: 2004年Martin Odersky发布，大数据生态（Spark/Kafka）核心。
+    他为什么会在这: 大数据组件源码。
+    能否告诉我更多: Scala是大数据时代的桥梁，将函数式编程与JVM生态完美结合。它是纯文本的，无加密。它通常在大型数据平台的后端源码中出现，普通终端用户极少直接接触。
+- id: lang_sql
+  name: SQL
+  family: 脚本与解析语言
+  exts:
+  - sql
+  detail:
+    是什么: 关系数据库标准语言。
+    历史溯源: 1974年IBM开发。
+    他为什么会在这: 数据库导出脚本，或SQL注入Payload。
+    能否告诉我更多: SQL是数据和关系型数据库的灵魂，历久弥新。它是纯文本，完全可读。它本身安全，但若是在网站后台或流量日志中截获它，往往意味着有人正在尝试利用它来“拖库”或篡改数据库。
+- id: lang_smali
+  name: Smali
+  family: 脚本与解析语言
+  exts:
+  - smali
+  detail:
+    是什么: Android DEX字节码反汇编语言。
+    历史溯源: JesusFreke创建，APK逆向的中间产物。
+    他为什么会在这: APK反编译、恶意软件分析。
+    能否告诉我更多: 这不是人类直接写的语言，而是Dalvik虚拟机的反汇编产物。它是纯文本的，可读性中等（包含大量字节码指令）。你看到它，说明有人正在对某个安卓应用进行逆向分析或二次打包，它本身就是解剖台上的证据。
+- id: lang_groovy
+  name: Groovy
+  family: 脚本与解析语言
+  exts:
+  - groovy
+  detail:
+    是什么: JVM敏捷开发语言。
+    历史溯源: 2003年发布，常用于Gradle和Jenkins。
+    他为什么会在这: 构建脚本或CI/CD流水线。
+    能否告诉我更多: Groovy是Java的敏捷搭档，大幅简化了脚本编写。它是纯文本的，完全可读。它出现在你的设备上，大多意味着你在处理自动化构建和交付流水线。
+- id: lang_haskell
+  name: Haskell
+  family: 脚本与解析语言
+  exts:
+  - hs
+  detail:
+    是什么: 纯函数式编程语言。
+    历史溯源: 1990年发布，类型系统极强。
+    他为什么会在这: 学术研究。在普通设备出现极其罕见。
+    能否告诉我更多: Haskell是函数式编程的象牙塔，极度严谨，受众极小。它是纯文本的，但语法对普通人来说可能像“天书”。它出现在这里，你大概率可以放心，这要么是学术文档，要么是某个纯极客的小工具。
+- id: lang_erlang
+  name: Erlang
+  family: 脚本与解析语言
+  exts:
+  - erl
+  detail:
+    是什么: 并发容错函数式语言。
+    历史溯源: 1986年爱立信开发，RabbitMQ底层。
+    他为什么会在这: 高并发通信系统源码，或物联网僵尸网络节点。
+    能否告诉我更多: Erlang是电信级的语言，天生为高并发和容错而生。它是纯文本的，人类可读。它在通信基础设施中极其可靠，极少成为恶意软件本身，但可能被用来编写极具破坏力的网络扫描或并发攻击工具。
+- id: lang_clojure
+  name: Clojure
+  family: 脚本与解析语言
+  exts:
+  - clj
+  detail:
+    是什么: JVM上的Lisp方言。
+    历史溯源: 2007年Rich Hickey发布。
+    他为什么会在这: 函数式后端服务。
+    能否告诉我更多: Clojure是Lisp在Java平台的重生，有着极其独特的括号语法。它是纯文本的，但如果你不熟悉Lisp，可能会觉得它像乱码。它几乎只存在于极客或极高安全性要求的后端项目中。
+- id: lang_dart
+  name: Dart
+  family: 脚本与解析语言
+  exts:
+  - dart
+  detail:
+    是什么: 谷歌面向对象语言。
+    历史溯源: 2011年发布，Flutter框架核心。
+    他为什么会在这: Flutter跨平台APP源码。
+    能否告诉我更多: Dart是Flutter崛起背后的无名英雄。它是纯文本的，完全可读，语法类似Java和JavaScript。它正在成为跨平台移动开发的重要力量，你看到它，多半是在某个Flutter项目的源码里。
+- id: lang_julia
+  name: Julia
+  family: 脚本与解析语言
+  exts:
+  - jl
+  detail:
+    是什么: 高性能科学计算语言。
+    历史溯源: 2012年发布。
+    他为什么会在这: 科研计算或机器学习。
+    能否告诉我更多: Julia试图结合Python的易用性和C的性能，是科研计算的新星。它是纯文本的，完全可读。它出现在这里，通常与数据科学家或学术研究者有关。
+- id: lang_nim
+  name: Nim
+  family: 脚本与解析语言
+  exts:
+  - nim
+  detail:
+    是什么: 静态系统编程语言。
+    历史溯源: 2008年Andreas Rumpf发布。
+    他为什么会在这: 系统底层或嵌入式脚本。
+    能否告诉我更多: Nim极其小众但性能极高，语法优雅。它是纯文本的，可读性好。你几乎不会在主流软件中看到它，它出现的地方往往是某些硬核逆向工具或底层性能敏感模块。
+- id: lang_fortran
+  name: Fortran
+  family: 脚本与解析语言
+  exts:
+  - f
+  - f90
+  - f95
+  - for
+  detail:
+    是什么: 最早的高级编程语言。
+    历史溯源: 1957年IBM开发。
+    他为什么会在这: 老旧气象模型或物理仿真。
+    能否告诉我更多: Fortran是编程界的活化石，至今仍在超算和气象领域运行。它是纯文本的，人类可读。它出现在你的设备上，大概率是科研机构或气象部门的历史遗留代码。
+- id: lang_pascal
+  name: Pascal
+  family: 脚本与解析语言
+  exts:
+  - pas
+  detail:
+    是什么: 结构化编程语言。
+    历史溯源: 1970年Niklaus Wirth发布。
+    他为什么会在这: 老式Windows软件或Delphi源码。
+    能否告诉我更多: Pascal是编程教育的经典语言，如今已退出主流。它是纯文本的，可读性极佳。它属于上世纪的老派软件生态，出现它，通常意味着你在处理旧时代的企业软件或老式游戏修改器。
+- id: lang_delphi
+  name: Delphi
+  family: 脚本与解析语言
+  exts:
+  - dpr
+  - dpk
+  detail:
+    是什么: 基于Object Pascal的IDE。
+    历史溯源: 1995年Borland发布。
+    他为什么会在这: 老式企业软件或游戏修改器。
+    能否告诉我更多: Delphi曾是Windows快速开发的王者，如今在复古软件和特定商业领域续命。它是纯文本的，结构清晰。它与Pascal同宗同源，是上世纪九十年代至千禧年初软件产业的重要印记。
+- id: lang_verilog
+  name: Verilog
+  family: 脚本与解析语言
+  exts:
+  - v
+  - sv
+  detail:
+    是什么: 硬件描述语言（HDL）。
+    历史溯源: 1984年推出。
+    他为什么会在这: FPGA开发或芯片RTL源码。
+    能否告诉我更多: Verilog是芯片设计的语言，写在代码里，最终会变成硅片上的电路。它是纯文本的，可读性中等。你几乎只会在硬件工程师的电脑或芯片开发环境中看到它。
+- id: lang_makefile
+  name: Makefile
+  family: 构建与配置类
+  exts:
+  - mk
+  - makefile
+  detail:
+    是什么: 构建自动化工具make的配置文件。
+    历史溯源: 1976年贝尔实验室Stuart Feldman开发。
+    他为什么会在这: C/C++项目编译脚本。
+    能否告诉我更多: Makefile是Unix时代自动化构建的遗产，至今仍是C/C++项目的标配。它是纯文本的，人类可读。它没有加密，包含的是编译指令。看到它，说明有人正在编译或构建底层软件。
+- id: lang_cmake
+  name: CMake
+  family: 构建与配置类
+  exts:
+  - cmake
+  detail:
+    是什么: 跨平台构建系统生成器。
+    历史溯源: 2000年Kitware开发。
+    他为什么会在这: 现代C++项目构建配置。
+    能否告诉我更多: CMake解决了Makefile无法跨平台的痛点，是现代C++项目的事实标准。它是纯文本的，结构清晰。它本身只是个配置脚本，没有任何执行能力，出现在这里说明这是一个正在开发中的C++工程。
+- id: lang_gradle
+  name: Gradle
+  family: 构建与配置类
+  exts:
+  - gradle
+  detail:
+    是什么: 基于JVM的构建工具。
+    历史溯源: 2007年发布。
+    他为什么会在这: Android项目构建脚本。
+    能否告诉我更多: Gradle是Android开发的标配，基于Groovy或Kotlin DSL。它是纯文本，人类可读。它负责管理依赖和编译，出现在这里意味着你正在处理安卓工程的构建。
+- id: lang_dockerfile
+  name: Dockerfile
+  family: 构建与配置类
+  exts:
+  - dockerfile
+  detail:
+    是什么: 构建Docker镜像的脚本。
+    历史溯源: 2013年Docker发布。
+    他为什么会在这: 云原生项目或容器化部署。
+    能否告诉我更多: Dockerfile定义了容器的“食谱”。它是纯文本的，语言极其简单（FROM、RUN、CMD）。它本身无害，但若被篡改，可能会在构建镜像时植入后门，是供应链安全的重要检查点。
+- id: lang_gitconfig
+  name: gitconfig
+  family: 构建与配置类
+  exts:
+  - gitconfig
+  detail:
+    是什么: Git全局或项目级配置。
+    历史溯源: 2005年Linus Torvalds开发Git时引入。
+    他为什么会在这: 开发环境配置或版本控制。
+    能否告诉我更多: 它记录了开发者的Git环境偏好（用户名、邮箱、代理）。它是纯文本INI格式，可直接阅读。通常无害，但如果被恶意篡改，可能被用来劫持代码提交或泄露开发者身份。
+- id: lang_k8s_yaml
+  name: K8s YAML
+  family: 构建与配置类
+  exts:
+  - yaml
+  - yml
+  detail:
+    是什么: Kubernetes资源清单文件。
+    历史溯源: 2014年K8s开源后成容器编排标准。
+    他为什么会在这: 云原生部署配置，或被利用来部署挖矿Pod。
+    能否告诉我更多: K8s YAML是云原生时代的“部署蓝图”。它是纯文本的，人类可读。它本身无毒，但攻击者常篡改它来部署加密货币挖矿容器或窃取集群权限。
+- id: lang_terraform
+  name: Terraform
+  family: 构建与配置类
+  exts:
+  - tf
+  detail:
+    是什么: 基础设施即代码（IaC）工具。
+    历史溯源: 2014年HashiCorp发布。
+    他为什么会在这: 云资源编排或DevOps流水线。
+    能否告诉我更多: Terraform用代码来管理云服务器、数据库和网络。它是纯文本的，结构严谨。它是现代运维的基石，但若被恶意利用，可以快速在云上部署攻击基础设施。
+- id: lang_ansible_yaml
+  name: Ansible YAML
+  family: 构建与配置类
+  exts:
+  - yml
+  - yaml
+  detail:
+    是什么: Ansible自动化运维剧本。
+    历史溯源: 2012年发布。
+    他为什么会在这: 服务器批量配置管理，或被用于内网横向移动。
+    能否告诉我更多: Ansible通过YAML剧本管理成百上千台服务器。它是纯文本，非常直观。它本是运维利器，但在安全事件中，经常被攻击者用来在内网批量执行恶意命令。
+- id: lang_diff_patch
+  name: diff/patch
+  family: 构建与配置类
+  exts:
+  - diff
+  - patch
+  detail:
+    是什么: 代码差异对比与补丁文件。
+    历史溯源: 1974年Unix diff引入。
+    他为什么会在这: 代码合并或漏洞修复补丁。
+    能否告诉我更多: 它记录了文件修改前后的差异。这是纯文本，可读性极高。在开源社区，它是协作的桥梁；但在安全分析中，它也是查看攻击者如何修改代码（后门植入）的绝佳证据。
+- id: lang_properties
+  name: properties
+  family: 构建与配置类
+  exts:
+  - properties
+  detail:
+    是什么: Java生态键值对配置。
+    历史溯源: Java诞生之初引入。
+    他为什么会在这: Java项目或Android资源配置。
+    能否告诉我更多: 这是Java世界最经典的配置文件格式，以键值对存在。它是纯文本，完全可读。它通常无害，但有时会被攻击者篡改，用来劫持日志输出或配置代理，在复杂的系统中不易被察觉。
+- id: lang_po
+  name: po
+  family: 构建与配置类
+  exts:
+  - po
+  detail:
+    是什么: GNU gettext翻译源文件。
+    历史溯源: 1995年GNU项目引入。
+    他为什么会在这: 软件国际化翻译文件。
+    能否告诉我更多: 它存储着软件界面的多语言翻译字符串。这是纯文本，人类可读。它极少成为攻击目标，但若翻译文件被供应链攻击篡改，可能在软件界面上注入钓鱼信息或恶意链接。
+- id: lang_nessus
+  name: Nessus 漏洞扫描报告
+  family: 安全 / 网络规则类
+  exts:
+  - nessus
+  detail:
+    是什么: Tenable Nessus 漏洞扫描器的标准报告格式，本质是 XML。
+    历史溯源: 1998年由 Renaud Deraison 开发，是商业漏洞扫描领域的绝对霸主。2005年后被 Tenable 公司收购并商业化。
+    他为什么会在这: 常见于企业安全评估、渗透测试的交付物。如果出现在个人设备或非安全人员的目录中，大概率是内网被渗透或扫描结果被窃取。
+    能否告诉我更多: 纯 XML 文本，可直接阅读。重点查看 `<ReportHost>` 标签内的 IP 地址和 `<ReportItem>` 里的漏洞等级（Critical/High）。如果报告内包含大量内网
+      IP 和 `CVE-XXXX` 编号，说明这是一份内部资产的风险暴露清单。
+- id: lang_metasploit
+  name: Metasploit 模块
+  family: 安全 / 网络规则类
+  exts:
+  - rb
+  detail:
+    是什么: Metasploit 框架的模块文件，本质是 Ruby 脚本。
+    历史溯源: 2003年由 HD Moore 创建，2010年被 Rapid7 收购。它把漏洞利用代码化，是渗透测试的“军火库”。
+    他为什么会在这: 正常是安全研究员的本地武器库。如果出现在服务器 Web 目录或临时文件夹中，极大概率是攻击者上传的 Exp（漏洞利用脚本）或后渗透模块。
+    能否告诉我更多: 文本打开，查找 `class MetasploitModule`、`def exploit` 或 `def run`。如果代码中包含 `payload`、`RHOSTS`、`RPORT`，这就是一个正在配置的攻击武器。务必在隔离环境分析其
+      Payload 载荷。
+- id: lang_yara
+  name: YARA 规则
+  family: 安全 / 网络规则类
+  exts:
+  - yar
+  - yara
+  detail:
+    是什么: 用于恶意软件特征匹配的规则引擎。
+    历史溯源: 2008年由 Victor Alvarez 开发，现已成为全球安全团队威胁狩猎（Threat Hunting）的通用标准。
+    他为什么会在这: 常见于安全研究员的取证工具包、SIEM 规则库，或恶意软件分析报告中。
+    能否告诉我更多: 纯文本规则。查找 `rule`、`strings:` 和 `condition:` 三个核心块。`strings` 里是恶意软件的特征码（比如某个
+      C2 的域名或硬编码字符串），`condition` 是匹配逻辑。它本身无害，但能告诉你这台设备正在防御什么类型的威胁。
+- id: lang_suricata
+  name: Suricata 规则
+  family: 安全 / 网络规则类
+  exts:
+  - rules
+  detail:
+    是什么: Suricata 入侵检测/防御系统（IDS/IPS）的规则文件。
+    历史溯源: 2009年由开放信息安全基金会（OISF）开发，是 Snort 的有力竞争者，支持多线程和硬件加速。
+    他为什么会在这: 常见于企业边界防火墙、网络监控服务器，或安全分析师的流量分析环境。
+    能否告诉我更多: 纯文本规则。查找 `alert`、`drop`、`sid:`。`alert` 后面的协议（tcp/udp/icmp）和端口会告诉你它监控什么流量。如果是
+      `drop`，说明这是主动拦截规则。里面的 `content:"..."` 字段藏着攻击特征的 Payload 片段。
+- id: lang_snort
+  name: Snort 规则
+  family: 安全 / 网络规则类
+  exts:
+  - rules
+  detail:
+    是什么: 经典的 IDS/IPS 规则格式。
+    历史溯源: 1998年由 Marty Roesch 开发，是网络安全界最古老的规则标准，Suricata 兼容了其大部分语法。
+    他为什么会在这: 常见于老式防火墙、IDS 设备或传统的网络监控环境。
+    能否告诉我更多: 纯文本。查找 `alert tcp`、`msg:`。跟 Suricata 类似，但语法相对简单。如果规则里包含 `flow:to_server`
+      和大量 `content:` 匹配，说明它在防御具体的 Web 攻击（如 SQL 注入、XSS）。
+- id: lang_burp
+  name: Burp Suite 工程
+  family: 安全 / 网络规则类
+  exts:
+  - burp
+  detail:
+    是什么: Web 渗透测试工具 Burp Suite 的工程文件。
+    历史溯源: 2003年由 PortSwigger 开发，是 Web 安全测试的工业标准。
+    他为什么会在这: 常见于 Web 安全工程师的本地目录。如果出现在服务器中，可能是被窃取的渗透测试过程记录，里面包含大量 HTTP 请求/响应和漏洞利用细节。
+    能否告诉我更多: 二进制或 XML 格式，需 Burp Suite 打开。里面包含所有抓包记录、扫描结果和 Payload。如果文件中包含 `Cookie`、`Authorization`
+      等头部，说明这是敏感的凭证窃取或会话劫持记录。
+- id: lang_hashcat
+  name: Hashcat 掩码
+  family: 安全 / 网络规则类
+  exts:
+  - hcmask
+  detail:
+    是什么: Hashcat 密码破解工具的掩码规则文件。
+    历史溯源: 2009年发布，是 GPU 加速密码破解领域的标杆工具。
+    他为什么会在这: 常见于渗透测试、红队评估或密码审计场景。
+    能否告诉我更多: 纯文本。查找 `?l?d?s` 等掩码符号（`?l` 小写字母、`?d` 数字、`?s` 特殊字符）。每行代表一种密码生成的规则。如果掩码很复杂（如
+      `?u?l?l?l?d?d?s`），说明攻击者正在尝试针对某类强密码策略进行定向破解。
+- id: lang_john
+  name: John the Ripper 规则
+  family: 安全 / 网络规则类
+  exts:
+  - rules
+  detail:
+    是什么: John the Ripper 密码破解工具的规则文件。
+    历史溯源: 1996年发布，是密码破解领域的常青树，与 Hashcat 并称双雄。
+    他为什么会在这: 常见于密码审计、取证和渗透测试环境。
+    能否告诉我更多: 纯文本。查找 `[List.Rules]` 或 `[List.Rules:Wordlist]`。规则部分使用简单的变形语法（如 `c` 首字母大写、`$1`
+      追加数字）。它告诉你攻击者在生成候选密码字典时，打算如何对基础单词进行变种。

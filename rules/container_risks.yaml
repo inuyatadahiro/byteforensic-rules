@@ -1,0 +1,130 @@
+# =====================================================================
+# container_risks.yaml —— 容器/归档风险信号词典 v1
+# 序列法医引擎 | 2026-09-16
+#
+# 【SCHEMA】与 maldoc_signals.yaml 一致（冻结候选）：
+#   analyzer/family/gate/signals[id,name,scope,risk,where,note]
+#   risk 四档 + INFO（仅信息，不告警）
+#   scope: zip | tar | generic（zip 含 apk/jar/ooxml 子类，用 name 区分）
+#   family: [archive]
+#   gate: "L2"
+# 引擎提示：ZIP 家族解析已由 ContainerProbe 完成（中央目录已读），
+#   本词典只提供信号判定与解释；压缩比计算需条目压缩前/后大小，零成本。
+# =====================================================================
+
+analyzer: container_risks
+family: [archive]
+gate: "L2"
+
+signals:
+  # ======================= ZIP 家族 =======================
+  - id: zip_bomb_ratio
+    name: "ZIP 炸弹（整体压缩比异常）"
+    scope: zip
+    risk: "CRITICAL"
+    where: "Σ解压大小 / Σ压缩大小 > 100"
+    note: "这是什么：压缩包整体解压体积是压缩体积百倍以上——极端的冗余数据压缩。\n历史渊源：ZIP bomb 是 2000s 起的经典攻击：几十 KB 的压缩包解压出数 GB，耗尽解压目标的内存/磁盘（反病毒引擎首当其冲）。\n为何在此：正常压缩包（文档/代码/图片）压缩比通常 < 20；超百倍几乎必为攻击构造。\n如何处理：报告预估解压总量；禁止自动解压，只展示条目清单与大小声明。"
+  - id: zip_bomb_entry
+    name: "ZIP 炸弹（单条目压缩比异常）"
+    scope: zip
+    risk: "CRITICAL"
+    where: "单条目解压/压缩比 > 1000"
+    note: "这是什么：单个条目解压后体积是压缩态千倍以上。\n历史渊源：炸弹常用\"高压缩比单文件\"（如全零数据）实现最大杀伤；检测整体比会漏掉单点炸弹。\n为何在此：合法文件不会出现千倍压缩比（除非极特化数据）。\n如何处理：点名异常条目（路径/声明大小）；连同整体比一起输出。"
+  - id: zip_path_traversal
+    name: "ZIP 路径穿越（ZIP Slip）"
+    scope: zip
+    risk: "HIGH"
+    where: "条目名含 ../ 或绝对路径"
+    note: "这是什么：压缩包条目名包含 ../ 或绝对路径，解压时可写入目标目录之外。\n历史渊源：ZIP Slip 是 2018 年系统性披露的漏洞族（CVE-2018-14662 等），影响几乎所有语言与工具；利用它可在解压时覆写任意文件（常用于 webshell 与持久化）。\n为何在此：合法压缩包条目名绝不越界；出现即写入攻击设计。\n如何处理：列出全部越界条目与目标路径；提示解压器必须拒绝。"
+  - id: zip_nested
+    name: "ZIP 嵌套压缩"
+    scope: zip
+    risk: "MEDIUM"
+    where: "条目本身是压缩包（zip/rar/7z/gz 魔数）"
+    note: "这是什么：压缩包内嵌压缩包。\n历史渊源：攻击者用嵌套压缩增加静态扫描深度成本（扫描器默认不深入多层）；也用于藏 payload。\n为何在此：正常打包（软件发行）偶有嵌套，但多层嵌套（>3 层）必可疑。\n如何处理：列出嵌套链深度与每层条目数；深层嵌套按混淆处理。"
+  - id: zip_encrypted
+    name: "ZIP 加密条目"
+    scope: zip
+    risk: "MEDIUM"
+    where: "条目通用位标记加密（位 0）/ AES 加密标志"
+    note: "这是什么：ZIP 条目以传统口令或 AES 加密，无口令无法读取内容。\n历史渊源：加密 ZIP 用于合法分发与数据保护；恶意样本用它藏载荷、拖延静态分析。\n为何在此：加密本身不违法；加密 + 可执行条目 = 高可疑组合。\n如何处理：列出加密条目数与算法（ZipCrypto/AES）；提示需口令或动态分析。"
+  - id: zip_sfx
+    name: "ZIP 自解压（SFX）"
+    scope: zip
+    risk: "MEDIUM"
+    where: "ZIP 头前存在可执行 stub（MZ/ELF 魔数）"
+    note: "这是什么：SFX 自解压包 = 可执行 stub + 压缩数据，双击即自动解压并可能执行。\n历史渊源：1990s 起的合法分发形态（软件安装包）；恶意样本用 SFX 实现\"双击即执行\"（下载器/勒索）。\n为何在此：SFX 出现即\"解压后执行\"行为面；与可疑条目组合高可疑。\n如何处理：提取 stub 类型与解压配置；列出 SFX 运行参数（自解压后执行命令）。"
+  - id: zip_comment_payload
+    name: "ZIP 注释/额外字段藏数据"
+    scope: zip
+    risk: "MEDIUM"
+    where: "中央目录注释或条目 extra 字段非空且非标准"
+    note: "这是什么：ZIP 中央目录支持注释字段与每条目 extra 字段，可自由写入数据。\n历史渊源：隐写常用 ZIP 注释藏信息；恶意样本用 extra 字段做标记/指纹。\n为何在此：正常 ZIP 注释极短（工具签名）；异常长度/编码 = 藏数据信号。\n如何处理：提取注释与 extra 原始字节；对其做字符串/熵检查。"
+  - id: zip_size_mismatch
+    name: "ZIP 声明大小与实际不符"
+    scope: zip
+    risk: "HIGH"
+    where: "中央目录声明大小 ≠ 局部头/实际数据大小"
+    note: "这是什么：压缩包内条目声明的压缩/解压大小与实际数据不一致。\n历史渊源：手工构造或损坏产物；攻击者篡改大小字段可诱发解压器溢出/解压错误。\n为何在此：合法工具生成的自洽；不一致 = 人工构造痕迹。\n如何处理：列出冲突条目（声明 vs 实际）；按构造样本处理。"
+  - id: zip_many_files
+    name: "ZIP 海量条目"
+    scope: zip
+    risk: "LOW"
+    where: "条目数 > 5000"
+    note: "这是什么：压缩包内含极大量小文件。\n历史渊源：合法场景（node_modules 打包、固件）可见；恶意场景用于拖慢扫描/制造 IO 压力。\n为何在此：海量条目 + 高整体压缩比 = 攻击组合。\n如何处理：作为资源消耗提示；与炸弹信号组合定级。"
+  - id: apk_identity
+    name: "APK 容器识别"
+    scope: zip
+    risk: "INFO"
+    where: "含 AndroidManifest.xml + classes.dex + resources.arsc"
+    note: "这是什么：ZIP 内存在安卓应用结构（清单、DEX、资源表）即为 APK。\n历史渊源：APK 本质是 ZIP（2010s 起安卓分发标准）；识别它才能进入 DEX/清单分析。\n为何在此：身份识别是分发前置；APK 内再嵌 APK = 双重打包攻击。\n如何处理：识别后提示走 APK 分析路径；检查是否嵌第二层 APK。"
+  - id: apk_unsigned
+    name: "APK 缺少签名"
+    scope: zip
+    risk: "MEDIUM"
+    where: "META-INF 无 CERT.RSA/CERT.SF 且无 v2/v3 签名块"
+    note: "这是什么：APK 未签名（或仅 debug 签名）。\n历史渊源：安卓 8+ 强制 v2 签名；无签名 APK 无法正常安装，多用于中间产物/恶意改造。\n为何在此：正式分发必签名；无签名 = 未完成或改造痕迹。\n如何处理：报告签名方案缺失；提示检查是否为重打包产物。"
+  - id: jar_identity
+    name: "JAR 容器识别"
+    scope: zip
+    risk: "INFO"
+    where: "含 META-INF/MANIFEST.MF + .class 条目"
+    note: "这是什么：ZIP 内含 Java 清单与类文件即为 JAR。\n历史渊源：1997 年起 Java 分发标准；恶意 JAR（jar 挖矿、jar 加载器）至今活跃。\n为何在此：识别后可进 class 分析；JAR 内嵌可执行 stub 是隐藏手法。\n如何处理：识别后提示走 JAR 分析路径；列出主类与清单属性。"
+  - id: ooxml_identity
+    name: "OOXML 文档识别"
+    scope: zip
+    risk: "INFO"
+    where: "含 [Content_Types].xml + word/document.xml（或 xl/ ppt/）"
+    note: "这是什么：ZIP 内含 Office Open XML 结构即为 docx/xlsx/pptx。\n历史渊源：Office 2007 起的标准格式；恶意宏藏于 vbaProject.bin（见 maldoc 词典）。\n为何在此：身份识别是分发前置；伪装扩展名的 OOXML 是钓鱼附件常客。\n如何处理：识别后提示走文档分析路径；检查 vbaProject.bin 与外部关系。"
+  - id: apk_dual_pack
+    name: "APK 内嵌第二层包"
+    scope: zip
+    risk: "MEDIUM"
+    where: "APK 条目内含另一个 APK/JAR/DEX"
+    note: "这是什么：APK 内再打包 APK/DEX。\n历史渊源：加固/动态加载（合法）、恶意双包（藏载荷）；应用市场恶意样本常内嵌。\n为何在此：内嵌层常是真正 payload，外层只是壳。\n如何处理：提取内嵌包独立分析；提示\"外层逻辑可能非真实行为\"。"
+  # ======================= tar =======================
+  - id: tar_path_traversal
+    name: "tar 路径穿越"
+    scope: tar
+    risk: "HIGH"
+    where: "tar 条目名含 ../ 或绝对路径"
+    note: "这是什么：tar 条目名越界（../ 或 / 开头）。\n历史渊源：tar 无路径白名单，历史上多次出现越界条目（解压覆写）；同 ZIP Slip 一类。\n为何在此：合法 tar 条目名不越界；出现即写入攻击设计。\n如何处理：列出越界条目；提示解压器必须拒绝。"
+  - id: tar_type_anomaly
+    name: "tar 类型字段异常"
+    scope: tar
+    risk: "MEDIUM"
+    where: "条目 typeflag 非标准（0/5/2 之外）或大小声明矛盾"
+    note: "这是什么：tar 头部 typeflag 声明条目类型（普通/目录/链接/设备等）。\n历史渊源：老格式兼容性导致工具差异；恶意样本手工构造时字段常错。\n为何在此：合法 tar 类型字段标准；异常 = 构造痕迹。\n如何处理：列出异常条目与声明类型；按构造样本处理。"
+  # ======================= 通用 =======================
+  - id: archive_ext_mismatch
+    name: "容器扩展名与内部结构不符"
+    scope: generic
+    risk: "HIGH"
+    where: "魔数/结构判定格式 ≠ 扩展名声明的格式"
+    note: "这是什么：容器真实格式与扩展名不一致（ZIP 改 apk、rar 改 zip 等）。\n历史渊源：钓鱼附件与恶意分发的经典伪装；用户按扩展名信任。\n为何在此：伪装是社工第一环；命中即提示按真实格式处理。\n如何处理：报告真实格式与扩展名对照；可执行/脚本真实格式直接高危。"
+  - id: archive_high_entropy_entry
+    name: "容器内高熵条目"
+    scope: generic
+    risk: "MEDIUM"
+    where: "条目内容熵 > 7.5"
+    note: "这是什么：容器内存在高熵（加密/压缩/随机）条目。\n历史渊源：恶意载荷（shellcode/加密配置/挖矿程序）多为高熵；正常条目（文本/代码/图片）熵较低。\n为何在此：高熵条目本身正常（压缩内再压缩），但可执行条目高熵 = 加密载荷信号。\n如何处理：输出高熵条目清单（路径/熵值）；与可执行识别组合定级。"
