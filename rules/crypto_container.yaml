@@ -78,7 +78,7 @@ containers:
   magic: []
   detection:
   - 头部 512 字节高熵
-  - VeraCrypt 卷头含特定 KDF 迭代计数器(结构偏移可验)
+  - 文件大小为 512 字节扇区的整数倍（卷尺寸对齐）
   - 尾部 65536 字节区含备份头
   strength: structure
   algorithm_hint: AES/Serpent/Twofish + XTS；PBKDF2 高迭代
