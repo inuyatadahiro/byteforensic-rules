@@ -18,7 +18,7 @@ detection_methods:
     how: "读文件里的 JUMBF 容器，取出内嵌的 C2PA manifest"
     strength: "high"
     explain: "C2PA（内容来源与真实性联盟）是一套开放标准，让生成工具在产出文件时写入一份可验证的来源声明，记录由谁生成、用什么工具生成、经过哪些编辑。Gemini、DALL-E、Firefly 等主流生成器都已接入。这份声明被塞在一个叫 JUMBF 的容器里，挂在图片的元数据区——JPEG 放在 APP11 段，PNG 放在 caBX 块。"
-    why: "这不是我们猜的，是生成器自己写进去的自述。"
+    why: "_"
 
   -
     id: c2pa_assertion
